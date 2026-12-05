@@ -1,0 +1,120 @@
+{
+ "task": "reacher",
+ "wm": "ckpt/realwm/lewm_reacher",
+ "feats": "feats/lewm_reacher.npz",
+ "seed": 2,
+ "episodes": 200,
+ "horizon": 10,
+ "tolerance": [
+  0.2,
+  1.0
+ ],
+ "theta_names": [
+  "arm_mass",
+  "hand_mass",
+  "damping"
+ ],
+ "n_sub": 2,
+ "theta_r2": {
+  "probe": {
+   "arm_mass": -0.17991273284613052,
+   "hand_mass": 0.25072704146263347,
+   "damping": 0.9388353001917045
+  },
+  "fit": {
+   "arm_mass": -1.0452614927658588,
+   "hand_mass": 0.21016528593248884,
+   "damping": 0.8480782391898531
+  }
+ },
+ "check_solver_vs_mujoco": {
+  "max": 2.5210742487657876,
+  "median": 4.119298056826093e-07,
+  "frac_above_1e-3": 0.025
+ },
+ "results": {
+  "true": {
+   "open": {
+    "success": 0.98,
+    "pos_err_median": 1.0485786787750584e-06
+   },
+   "closed": {
+    "success": 0.995,
+    "pos_err_median": 0.00016260147094726562
+   }
+  },
+  "default": {
+   "open": {
+    "success": 0.17,
+    "pos_err_median": 0.5676416562377558
+   },
+   "closed": {
+    "success": 0.78,
+    "pos_err_median": 0.0749579668045044
+   }
+  },
+  "probe": {
+   "open": {
+    "success": 0.625,
+    "pos_err_median": 0.13645278919260218
+   },
+   "closed": {
+    "success": 0.975,
+    "pos_err_median": 0.02188432216644287
+   }
+  },
+  "fit": {
+   "open": {
+    "success": 0.76,
+    "pos_err_median": 0.005078970140234285
+   },
+   "closed": {
+    "success": 0.945,
+    "pos_err_median": 0.0010762214660644531
+   }
+  },
+  "probe_minus_default": {
+   "open": {
+    "mean": 0.455,
+    "lo": 0.375,
+    "hi": 0.535,
+    "sig": true
+   },
+   "closed": {
+    "mean": 0.195,
+    "lo": 0.145,
+    "hi": 0.25,
+    "sig": true
+   }
+  },
+  "true_minus_probe": {
+   "open": {
+    "mean": 0.355,
+    "lo": 0.285,
+    "hi": 0.42,
+    "sig": true
+   },
+   "closed": {
+    "mean": 0.02,
+    "lo": 0.0,
+    "hi": 0.045,
+    "sig": false
+   }
+  },
+  "fit_minus_probe": {
+   "open": {
+    "mean": 0.135,
+    "lo": 0.06,
+    "hi": 0.215,
+    "sig": true
+   },
+   "closed": {
+    "mean": -0.03,
+    "lo": -0.07,
+    "hi": 0.005,
+    "sig": false
+   }
+  }
+ },
+ "seconds": 393.6
+}

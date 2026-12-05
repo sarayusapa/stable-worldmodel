@@ -1,0 +1,49 @@
+{
+ "task": "reacher",
+ "wm": "pixels",
+ "feats": "feats/pixels_reacher.npz",
+ "seed": 0,
+ "theta_names": [
+  "arm_mass",
+  "hand_mass",
+  "damping"
+ ],
+ "n_windows": {
+  "train": 7200,
+  "val": 543
+ },
+ "default": 0.2971964180469513,
+ "true_theta": 2.651450188295712e-07,
+ "best_fit": {
+  "error": 0.004744809120893478,
+  "r2_log_theta": {
+   "arm_mass": 0.9579890370368958,
+   "hand_mass": 0.9882162809371948,
+   "damping": 0.9865337610244751
+  },
+  "r2_split": {
+   "scale": 0.9859467148780823,
+   "ratios": 0.9740058183670044
+  }
+ },
+ "probe": {
+  "error": 0.19121667742729187,
+  "shuffled": 0.3655787706375122,
+  "default_minus_probe": {
+   "mean": 0.10597975032736803,
+   "lo": 0.09223723720028502,
+   "hi": 0.11966899060464119,
+   "sig": true
+  },
+  "r2_log_theta": {
+   "arm_mass": -0.25586163997650146,
+   "hand_mass": -0.4660038948059082,
+   "damping": 0.6690632700920105
+  },
+  "r2_split": {
+   "scale": -0.04296243190765381,
+   "ratios": -0.016783992449442547
+  }
+ },
+ "seconds": 47.8
+}

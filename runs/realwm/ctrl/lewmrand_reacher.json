@@ -1,0 +1,49 @@
+{
+ "task": "reacher",
+ "wm": "lewm",
+ "feats": "feats/lewmrand_reacher.npz",
+ "seed": 0,
+ "theta_names": [
+  "arm_mass",
+  "hand_mass",
+  "damping"
+ ],
+ "n_windows": {
+  "train": 7200,
+  "val": 543
+ },
+ "default": 0.2971964180469513,
+ "true_theta": 2.651450188295712e-07,
+ "best_fit": {
+  "error": 0.004744809120893478,
+  "r2_log_theta": {
+   "arm_mass": 0.9579890370368958,
+   "hand_mass": 0.9882162809371948,
+   "damping": 0.9865337610244751
+  },
+  "r2_split": {
+   "scale": 0.9859467148780823,
+   "ratios": 0.9740058183670044
+  }
+ },
+ "probe": {
+  "error": 0.297080934047699,
+  "shuffled": 0.340446412563324,
+  "default_minus_probe": {
+   "mean": 0.00011549730876093632,
+   "lo": -0.014072300169383678,
+   "hi": 0.014219159884875711,
+   "sig": false
+  },
+  "r2_log_theta": {
+   "arm_mass": -0.19664573669433594,
+   "hand_mass": -0.48072361946105957,
+   "damping": -0.11360085010528564
+  },
+  "r2_split": {
+   "scale": -0.3043290376663208,
+   "ratios": -0.25299322605133057
+  }
+ },
+ "seconds": 47.8
+}

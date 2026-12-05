@@ -18,9 +18,13 @@ from .build import (
 )
 from .data import (
     EpisodeWindowDataset,
+    PendulumSim,
     PokeWorldSim,
     collect_stats,
     env_episodes,
+    pendulum_episodes,
+    cartpole_mass_episodes,
+    reacher_episodes,
     pokeworld_episodes,
     swm_dataset_episodes,
 )
@@ -38,6 +42,7 @@ from .solvers import (
     SOLVERS,
     CartpoleSolver,
     PhysicsSolver,
+    PendulumSolver,
     PokeWorldSolver,
     PushTSolver,
     build_solver,
@@ -53,6 +58,11 @@ __all__ = [
     'Normalizer',
     'PhysWM',
     'PhysicsSolver',
+    'PendulumSim',
+    'PendulumSolver',
+    'pendulum_episodes',
+    'cartpole_mass_episodes',
+    'reacher_episodes',
     'PokeWorldSim',
     'PokeWorldSolver',
     'PushTSolver',

@@ -1,0 +1,602 @@
+(* = 95% bootstrap CI excludes 0; errors: lower is better)
+
+## dinowm_cartpole_s0  (world model dinowm, task cartpole, 600 test windows)
+- E0 equation: copy 0.9543 | default theta 0.1457 | true theta 0.000001 | best fit from context 0.0002
+    best-fit R2 log theta: cart_mass 1.00, pole_mass 0.93; best possible precision (8 steps): cart_mass +-0.5%, pole_mass +-6.9%
+- E1 world model: Path A 0.4550 vs copy 0.9543 (ratio 0.48); decoder floor 0.1897
+    decoder floor per state dim: x 0.18, cos 0.10, sin 0.12, xdot 0.31, qdot 0.33
+- E2 theta readout R2 (log theta, linear):
+    single_frame_z: cart_mass 0.04, pole_mass -0.03
+    context_mean_z: cart_mass 0.10, pole_mass -0.02
+    context_mean_zhat: cart_mass 0.23, pole_mass -0.07
+    context_mean_residual: cart_mass 0.28, pole_mass -0.05
+    all: cart_mass 0.28, pole_mass -0.07
+- E3 Path A follows theta? corr 0.017, slope 0.045 (decoder floor corr 0.441); theta effect 0.1769 vs Path A error 0.5150
+- E3b decoder-free (latent space): corr 0.210, slope 0.472; theta effect 0.2470 vs prediction error 0.5574 (re-render noise 0.0409)
+- E4 probe through the equation (error; default - probe; R2 log theta):
+    latent_target_data: 0.1257 (shuffled 0.1895); +0.0200 [+0.0101, +0.0298]*; cart_mass 0.17, pole_mass -0.27
+    latent_target_data_logmse: 0.1459 (shuffled 0.1747); -0.0003 [-0.0091, +0.0085]; cart_mass -0.17, pole_mass -0.04
+    latent_target_path_a: 0.1874 (shuffled 0.2087); -0.0417 [-0.0499, -0.0338]*; cart_mass -0.18, pole_mass -9.96
+    states_target_data: 0.0242 (shuffled 0.1996); +0.1214 [+0.1140, +0.1285]*; cart_mass 0.98, pole_mass -0.12
+    decoded_states_target_data: 0.0614 (shuffled 0.1897); +0.0843 [+0.0768, +0.0919]*; cart_mass 0.80, pole_mass -0.12
+    Path A target - data target: +0.0617 [+0.0513, +0.0720]*
+- E5 refinement (probe start vs default start):
+    K=10: 0.0415 vs 0.0420; default - probe +0.0005 [-0.0043, +0.0053]
+    K=50: 0.0075 vs 0.0092; default - probe +0.0017 [+0.0007, +0.0028]*
+    K=200: 0.0006 vs 0.0007; default - probe +0.0001 [-0.0001, +0.0002] 
+
+## dinowm_cartpole_s1  (world model dinowm, task cartpole, 600 test windows)
+- E0 equation: copy 0.9543 | default theta 0.1457 | true theta 0.000001 | best fit from context 0.0002
+    best-fit R2 log theta: cart_mass 1.00, pole_mass 0.93; best possible precision (8 steps): cart_mass +-0.5%, pole_mass +-6.9%
+- E1 world model: Path A 0.4512 vs copy 0.9543 (ratio 0.47); decoder floor 0.1918
+    decoder floor per state dim: x 0.18, cos 0.09, sin 0.12, xdot 0.31, qdot 0.34
+- E2 theta readout R2 (log theta, linear):
+    single_frame_z: cart_mass 0.04, pole_mass -0.03
+    context_mean_z: cart_mass 0.10, pole_mass -0.02
+    context_mean_zhat: cart_mass 0.23, pole_mass -0.07
+    context_mean_residual: cart_mass 0.28, pole_mass -0.05
+    all: cart_mass 0.28, pole_mass -0.07
+- E3 Path A follows theta? corr 0.012, slope 0.032 (decoder floor corr 0.420); theta effect 0.1769 vs Path A error 0.5111
+- E3b decoder-free (latent space): corr 0.210, slope 0.472; theta effect 0.2470 vs prediction error 0.5574 (re-render noise 0.0409)
+- E4 probe through the equation (error; default - probe; R2 log theta):
+    latent_target_data: 0.1268 (shuffled 0.1902); +0.0188 [+0.0086, +0.0287]*; cart_mass 0.14, pole_mass -0.26
+    latent_target_data_logmse: 0.1459 (shuffled 0.1758); -0.0002 [-0.0092, +0.0087]; cart_mass -0.19, pole_mass -0.03
+    latent_target_path_a: 0.1895 (shuffled 0.2107); -0.0438 [-0.0526, -0.0354]*; cart_mass -0.19, pole_mass -10.22
+    states_target_data: 0.0239 (shuffled 0.1997); +0.1217 [+0.1142, +0.1289]*; cart_mass 0.98, pole_mass -0.10
+    decoded_states_target_data: 0.0608 (shuffled 0.1881); +0.0848 [+0.0774, +0.0923]*; cart_mass 0.81, pole_mass -0.10
+    Path A target - data target: +0.0627 [+0.0510, +0.0734]*
+- E5 refinement (probe start vs default start):
+    K=10: 0.0420 vs 0.0420; default - probe -0.0000 [-0.0051, +0.0048]
+    K=50: 0.0077 vs 0.0092; default - probe +0.0015 [+0.0005, +0.0026]*
+    K=200: 0.0007 vs 0.0007; default - probe -0.0000 [-0.0002, +0.0002] 
+
+## dinowm_cartpole_s2  (world model dinowm, task cartpole, 600 test windows)
+- E0 equation: copy 0.9543 | default theta 0.1457 | true theta 0.000001 | best fit from context 0.0002
+    best-fit R2 log theta: cart_mass 1.00, pole_mass 0.93; best possible precision (8 steps): cart_mass +-0.5%, pole_mass +-6.9%
+- E1 world model: Path A 0.4658 vs copy 0.9543 (ratio 0.49); decoder floor 0.1892
+    decoder floor per state dim: x 0.18, cos 0.10, sin 0.13, xdot 0.31, qdot 0.32
+- E2 theta readout R2 (log theta, linear):
+    single_frame_z: cart_mass 0.04, pole_mass -0.03
+    context_mean_z: cart_mass 0.10, pole_mass -0.02
+    context_mean_zhat: cart_mass 0.23, pole_mass -0.07
+    context_mean_residual: cart_mass 0.28, pole_mass -0.05
+    all: cart_mass 0.28, pole_mass -0.07
+- E3 Path A follows theta? corr 0.019, slope 0.055 (decoder floor corr 0.443); theta effect 0.1769 vs Path A error 0.5301
+- E3b decoder-free (latent space): corr 0.210, slope 0.472; theta effect 0.2470 vs prediction error 0.5574 (re-render noise 0.0409)
+- E4 probe through the equation (error; default - probe; R2 log theta):
+    latent_target_data: 0.1285 (shuffled 0.1916); +0.0172 [+0.0076, +0.0268]*; cart_mass 0.15, pole_mass -0.23
+    latent_target_data_logmse: 0.1455 (shuffled 0.1762); +0.0001 [-0.0087, +0.0091]; cart_mass -0.18, pole_mass -0.03
+    latent_target_path_a: 0.1927 (shuffled 0.2108); -0.0470 [-0.0563, -0.0383]*; cart_mass -0.23, pole_mass -10.11
+    states_target_data: 0.0237 (shuffled 0.1997); +0.1219 [+0.1145, +0.1291]*; cart_mass 0.98, pole_mass -0.11
+    decoded_states_target_data: 0.0596 (shuffled 0.1898); +0.0861 [+0.0786, +0.0937]*; cart_mass 0.81, pole_mass -0.10
+    Path A target - data target: +0.0642 [+0.0530, +0.0753]*
+- E5 refinement (probe start vs default start):
+    K=10: 0.0421 vs 0.0420; default - probe -0.0001 [-0.0048, +0.0045]
+    K=50: 0.0078 vs 0.0092; default - probe +0.0014 [+0.0004, +0.0024]*
+    K=200: 0.0006 vs 0.0007; default - probe +0.0001 [-0.0001, +0.0002] 
+
+## dinowm_pendulum_s0  (world model dinowm, task pendulum, 600 test windows)
+- E0 equation: copy 0.8382 | default theta 0.0442 | true theta 0.000000 | best fit from context 0.0003
+    best-fit R2 log theta: pole_mass 1.00, damping 1.00; best possible precision (8 steps): pole_mass +-2.0%, damping +-5.3%
+- E1 world model: Path A 0.0926 vs copy 0.8382 (ratio 0.11); decoder floor 0.0261
+    decoder floor per state dim: cos 0.01, sin 0.01, qdot 0.05
+- E2 theta readout R2 (log theta, linear):
+    single_frame_z: pole_mass 0.01, damping 0.04
+    context_mean_z: pole_mass 0.02, damping 0.11
+    context_mean_zhat: pole_mass 0.20, damping 0.25
+    context_mean_residual: pole_mass 0.01, damping 0.27
+    all: pole_mass 0.01, damping 0.26
+- E3 Path A follows theta? corr -0.177, slope -0.244 (decoder floor corr 0.842); theta effect 0.0527 vs Path A error 0.1012
+- E3b decoder-free (latent space): corr 0.313, slope 0.411; theta effect 0.3271 vs prediction error 0.4511 (re-render noise 0.0452)
+- E4 probe through the equation (error; default - probe; R2 log theta):
+    latent_target_data: 0.0412 (shuffled 0.0571); +0.0030 [+0.0006, +0.0054]*; pole_mass 0.03, damping 0.07
+    latent_target_data_logmse: 0.0391 (shuffled 0.0497); +0.0050 [+0.0029, +0.0072]*; pole_mass 0.05, damping 0.13
+    latent_target_path_a: 0.0541 (shuffled 0.0571); -0.0099 [-0.0120, -0.0080]*; pole_mass -0.35, damping -0.89
+    states_target_data: 0.0176 (shuffled 0.0579); +0.0265 [+0.0246, +0.0285]*; pole_mass 0.83, damping 0.31
+    decoded_states_target_data: 0.0213 (shuffled 0.0567); +0.0228 [+0.0209, +0.0248]*; pole_mass 0.73, damping 0.31
+    Path A target - data target: +0.0129 [+0.0101, +0.0158]*
+- E5 refinement (probe start vs default start):
+    K=10: 0.0146 vs 0.0139; default - probe -0.0007 [-0.0022, +0.0007]
+    K=50: 0.0023 vs 0.0025; default - probe +0.0002 [-0.0001, +0.0005]
+    K=200: 0.0003 vs 0.0003; default - probe -0.0000 [-0.0000, +0.0000] 
+
+## dinowm_pendulum_s1  (world model dinowm, task pendulum, 600 test windows)
+- E0 equation: copy 0.8382 | default theta 0.0442 | true theta 0.000000 | best fit from context 0.0003
+    best-fit R2 log theta: pole_mass 1.00, damping 1.00; best possible precision (8 steps): pole_mass +-2.0%, damping +-5.3%
+- E1 world model: Path A 0.0932 vs copy 0.8382 (ratio 0.11); decoder floor 0.0258
+    decoder floor per state dim: cos 0.01, sin 0.01, qdot 0.05
+- E2 theta readout R2 (log theta, linear):
+    single_frame_z: pole_mass 0.01, damping 0.04
+    context_mean_z: pole_mass 0.02, damping 0.11
+    context_mean_zhat: pole_mass 0.20, damping 0.25
+    context_mean_residual: pole_mass 0.01, damping 0.27
+    all: pole_mass 0.01, damping 0.26
+- E3 Path A follows theta? corr -0.190, slope -0.256 (decoder floor corr 0.845); theta effect 0.0527 vs Path A error 0.1025
+- E3b decoder-free (latent space): corr 0.313, slope 0.411; theta effect 0.3271 vs prediction error 0.4511 (re-render noise 0.0452)
+- E4 probe through the equation (error; default - probe; R2 log theta):
+    latent_target_data: 0.0410 (shuffled 0.0569); +0.0032 [+0.0007, +0.0055]*; pole_mass 0.06, damping -0.01
+    latent_target_data_logmse: 0.0394 (shuffled 0.0502); +0.0047 [+0.0026, +0.0069]*; pole_mass 0.06, damping 0.06
+    latent_target_path_a: 0.0555 (shuffled 0.0562); -0.0113 [-0.0136, -0.0092]*; pole_mass -0.34, damping -0.88
+    states_target_data: 0.0176 (shuffled 0.0579); +0.0265 [+0.0247, +0.0285]*; pole_mass 0.84, damping 0.32
+    decoded_states_target_data: 0.0213 (shuffled 0.0571); +0.0228 [+0.0209, +0.0248]*; pole_mass 0.73, damping 0.29
+    Path A target - data target: +0.0145 [+0.0116, +0.0174]*
+- E5 refinement (probe start vs default start):
+    K=10: 0.0145 vs 0.0139; default - probe -0.0007 [-0.0021, +0.0006]
+    K=50: 0.0023 vs 0.0025; default - probe +0.0002 [-0.0001, +0.0005]
+    K=200: 0.0003 vs 0.0003; default - probe -0.0000 [-0.0000, +0.0000] 
+
+## dinowm_pendulum_s2  (world model dinowm, task pendulum, 600 test windows)
+- E0 equation: copy 0.8382 | default theta 0.0442 | true theta 0.000000 | best fit from context 0.0003
+    best-fit R2 log theta: pole_mass 1.00, damping 1.00; best possible precision (8 steps): pole_mass +-2.0%, damping +-5.3%
+- E1 world model: Path A 0.0940 vs copy 0.8382 (ratio 0.11); decoder floor 0.0261
+    decoder floor per state dim: cos 0.01, sin 0.01, qdot 0.05
+- E2 theta readout R2 (log theta, linear):
+    single_frame_z: pole_mass 0.01, damping 0.04
+    context_mean_z: pole_mass 0.02, damping 0.11
+    context_mean_zhat: pole_mass 0.20, damping 0.25
+    context_mean_residual: pole_mass 0.01, damping 0.27
+    all: pole_mass 0.01, damping 0.26
+- E3 Path A follows theta? corr -0.190, slope -0.268 (decoder floor corr 0.842); theta effect 0.0527 vs Path A error 0.1029
+- E3b decoder-free (latent space): corr 0.313, slope 0.411; theta effect 0.3271 vs prediction error 0.4511 (re-render noise 0.0452)
+- E4 probe through the equation (error; default - probe; R2 log theta):
+    latent_target_data: 0.0393 (shuffled 0.0571); +0.0049 [+0.0026, +0.0073]*; pole_mass 0.10, damping 0.07
+    latent_target_data_logmse: 0.0393 (shuffled 0.0508); +0.0048 [+0.0028, +0.0070]*; pole_mass 0.03, damping 0.11
+    latent_target_path_a: 0.0556 (shuffled 0.0568); -0.0114 [-0.0136, -0.0094]*; pole_mass -0.30, damping -0.96
+    states_target_data: 0.0181 (shuffled 0.0579); +0.0261 [+0.0242, +0.0281]*; pole_mass 0.83, damping 0.30
+    decoded_states_target_data: 0.0209 (shuffled 0.0569); +0.0233 [+0.0214, +0.0252]*; pole_mass 0.74, damping 0.30
+    Path A target - data target: +0.0163 [+0.0135, +0.0192]*
+- E5 refinement (probe start vs default start):
+    K=10: 0.0141 vs 0.0139; default - probe -0.0003 [-0.0016, +0.0011]
+    K=50: 0.0022 vs 0.0025; default - probe +0.0003 [+0.0001, +0.0006]*
+    K=200: 0.0003 vs 0.0003; default - probe -0.0000 [-0.0000, +0.0000] 
+
+## dinowm_reacher_s0  (world model dinowm, task reacher, 543 test windows)
+- E0 equation: copy 1.0138 | default theta 0.2972 | true theta 0.000000 | best fit from context 0.0047
+    best-fit R2 log theta: arm_mass 0.96, hand_mass 0.99, damping 0.99; best possible precision (8 steps): arm_mass +-4.9%, hand_mass +-1.2%, damping +-0.2%
+- E1 world model: Path A 0.3385 vs copy 1.0138 (ratio 0.33); decoder floor 0.1515
+    decoder floor per state dim: cos1 0.07, sin1 0.07, cos2 0.08, sin2 0.12, q1dot 0.23, q2dot 0.27
+- E2 theta readout R2 (log theta, linear):
+    single_frame_z: arm_mass -0.05, hand_mass -0.00, damping -0.04
+    context_mean_z: arm_mass -0.04, hand_mass -0.03, damping 0.02
+    context_mean_zhat: arm_mass -0.10, hand_mass -0.02, damping 0.82
+    context_mean_residual: arm_mass -0.06, hand_mass -0.01, damping 0.61
+    all: arm_mass -0.10, hand_mass -0.01, damping 0.64
+- E3 Path A follows theta? corr 0.433, slope 0.407 (decoder floor corr 0.885); theta effect 0.3402 vs Path A error 0.3520
+- E3b decoder-free (latent space): corr 0.543, slope 0.490; theta effect 0.6230 vs prediction error 0.5693 (re-render noise 0.0369)
+- E4 probe through the equation (error; default - probe; R2 log theta):
+    latent_target_data: 0.1854 (shuffled 0.3544); +0.1118 [+0.0983, +0.1264]*; arm_mass -0.15, hand_mass -0.29, damping 0.67
+    latent_target_data_logmse: 0.2136 (shuffled 0.3560); +0.0836 [+0.0693, +0.0981]*; arm_mass -0.09, hand_mass -0.26, damping 0.48
+    latent_target_path_a: 0.2109 (shuffled 0.3219); +0.0863 [+0.0758, +0.0973]*; arm_mass -1.56, hand_mass -0.26, damping 0.52
+    states_target_data: 0.0654 (shuffled 0.3815); +0.2318 [+0.2190, +0.2455]*; arm_mass -0.07, hand_mass 0.56, damping 0.98
+    decoded_states_target_data: 0.1473 (shuffled 0.3411); +0.1499 [+0.1389, +0.1614]*; arm_mass -0.17, hand_mass 0.01, damping 0.82
+    Path A target - data target: +0.0255 [+0.0168, +0.0344]*
+- E5 refinement (probe start vs default start):
+    K=10: 0.0593 vs 0.0980; default - probe +0.0387 [+0.0317, +0.0460]*
+    K=50: 0.0118 vs 0.0196; default - probe +0.0078 [+0.0056, +0.0103]*
+    K=200: 0.0030 vs 0.0051; default - probe +0.0022 [+0.0004, +0.0045]* 
+
+## dinowm_reacher_s1  (world model dinowm, task reacher, 543 test windows)
+- E0 equation: copy 1.0138 | default theta 0.2972 | true theta 0.000000 | best fit from context 0.0047
+    best-fit R2 log theta: arm_mass 0.96, hand_mass 0.99, damping 0.99; best possible precision (8 steps): arm_mass +-4.9%, hand_mass +-1.2%, damping +-0.2%
+- E1 world model: Path A 0.3361 vs copy 1.0138 (ratio 0.33); decoder floor 0.1521
+    decoder floor per state dim: cos1 0.07, sin1 0.07, cos2 0.08, sin2 0.13, q1dot 0.23, q2dot 0.27
+- E2 theta readout R2 (log theta, linear):
+    single_frame_z: arm_mass -0.05, hand_mass -0.00, damping -0.04
+    context_mean_z: arm_mass -0.04, hand_mass -0.03, damping 0.02
+    context_mean_zhat: arm_mass -0.10, hand_mass -0.02, damping 0.82
+    context_mean_residual: arm_mass -0.06, hand_mass -0.01, damping 0.61
+    all: arm_mass -0.10, hand_mass -0.01, damping 0.64
+- E3 Path A follows theta? corr 0.438, slope 0.408 (decoder floor corr 0.884); theta effect 0.3402 vs Path A error 0.3496
+- E3b decoder-free (latent space): corr 0.543, slope 0.490; theta effect 0.6230 vs prediction error 0.5693 (re-render noise 0.0369)
+- E4 probe through the equation (error; default - probe; R2 log theta):
+    latent_target_data: 0.1846 (shuffled 0.3585); +0.1126 [+0.0988, +0.1274]*; arm_mass -0.18, hand_mass -0.23, damping 0.66
+    latent_target_data_logmse: 0.2158 (shuffled 0.3541); +0.0814 [+0.0673, +0.0962]*; arm_mass -0.12, hand_mass -0.24, damping 0.46
+    latent_target_path_a: 0.2132 (shuffled 0.3242); +0.0840 [+0.0733, +0.0953]*; arm_mass -2.29, hand_mass -0.30, damping 0.51
+    states_target_data: 0.0664 (shuffled 0.3818); +0.2308 [+0.2178, +0.2444]*; arm_mass -0.07, hand_mass 0.55, damping 0.98
+    decoded_states_target_data: 0.1434 (shuffled 0.3402); +0.1538 [+0.1430, +0.1655]*; arm_mass -0.17, hand_mass 0.05, damping 0.83
+    Path A target - data target: +0.0286 [+0.0203, +0.0370]*
+- E5 refinement (probe start vs default start):
+    K=10: 0.0604 vs 0.0980; default - probe +0.0376 [+0.0305, +0.0450]*
+    K=50: 0.0121 vs 0.0196; default - probe +0.0075 [+0.0056, +0.0097]*
+    K=200: 0.0033 vs 0.0051; default - probe +0.0018 [+0.0004, +0.0037]* 
+
+## dinowm_reacher_s2  (world model dinowm, task reacher, 543 test windows)
+- E0 equation: copy 1.0138 | default theta 0.2972 | true theta 0.000000 | best fit from context 0.0047
+    best-fit R2 log theta: arm_mass 0.96, hand_mass 0.99, damping 0.99; best possible precision (8 steps): arm_mass +-4.9%, hand_mass +-1.2%, damping +-0.2%
+- E1 world model: Path A 0.3367 vs copy 1.0138 (ratio 0.33); decoder floor 0.1534
+    decoder floor per state dim: cos1 0.07, sin1 0.07, cos2 0.08, sin2 0.12, q1dot 0.23, q2dot 0.27
+- E2 theta readout R2 (log theta, linear):
+    single_frame_z: arm_mass -0.05, hand_mass -0.00, damping -0.04
+    context_mean_z: arm_mass -0.04, hand_mass -0.03, damping 0.02
+    context_mean_zhat: arm_mass -0.10, hand_mass -0.02, damping 0.82
+    context_mean_residual: arm_mass -0.06, hand_mass -0.01, damping 0.61
+    all: arm_mass -0.10, hand_mass -0.01, damping 0.64
+- E3 Path A follows theta? corr 0.437, slope 0.409 (decoder floor corr 0.884); theta effect 0.3402 vs Path A error 0.3499
+- E3b decoder-free (latent space): corr 0.543, slope 0.490; theta effect 0.6230 vs prediction error 0.5693 (re-render noise 0.0369)
+- E4 probe through the equation (error; default - probe; R2 log theta):
+    latent_target_data: 0.1894 (shuffled 0.3615); +0.1078 [+0.0939, +0.1228]*; arm_mass -0.18, hand_mass -0.32, damping 0.65
+    latent_target_data_logmse: 0.2153 (shuffled 0.3532); +0.0819 [+0.0679, +0.0965]*; arm_mass -0.08, hand_mass -0.27, damping 0.47
+    latent_target_path_a: 0.2130 (shuffled 0.3210); +0.0842 [+0.0738, +0.0955]*; arm_mass -1.82, hand_mass -0.27, damping 0.52
+    states_target_data: 0.0638 (shuffled 0.3820); +0.2334 [+0.2205, +0.2472]*; arm_mass -0.08, hand_mass 0.58, damping 0.98
+    decoded_states_target_data: 0.1465 (shuffled 0.3416); +0.1507 [+0.1398, +0.1624]*; arm_mass -0.16, hand_mass 0.04, damping 0.82
+    Path A target - data target: +0.0235 [+0.0146, +0.0329]*
+- E5 refinement (probe start vs default start):
+    K=10: 0.0628 vs 0.0980; default - probe +0.0352 [+0.0277, +0.0431]*
+    K=50: 0.0125 vs 0.0196; default - probe +0.0071 [+0.0048, +0.0099]*
+    K=200: 0.0028 vs 0.0051; default - probe +0.0023 [+0.0004, +0.0048]* 
+
+## lewm_cartpole_s0  (world model lewm, task cartpole, 600 test windows)
+- E0 equation: copy 0.9543 | default theta 0.1457 | true theta 0.000001 | best fit from context 0.0002
+    best-fit R2 log theta: cart_mass 1.00, pole_mass 0.93; best possible precision (8 steps): cart_mass +-0.5%, pole_mass +-6.9%
+- E1 world model: Path A 0.2407 vs copy 0.9543 (ratio 0.25); decoder floor 0.1135
+    decoder floor per state dim: x 0.08, cos 0.06, sin 0.12, xdot 0.20, qdot 0.19
+- E2 theta readout R2 (log theta, linear):
+    single_frame_z: cart_mass 0.05, pole_mass -0.02
+    context_mean_z: cart_mass 0.12, pole_mass -0.02
+    context_mean_zhat: cart_mass 0.12, pole_mass -0.04
+    context_mean_residual: cart_mass 0.36, pole_mass -0.03
+    all: cart_mass 0.36, pole_mass -0.02
+- E3 Path A follows theta? corr 0.021, slope 0.027 (decoder floor corr 0.667); theta effect 0.1769 vs Path A error 0.2823
+- E3b decoder-free (latent space): corr -0.017, slope -0.035; theta effect 0.0463 vs prediction error 0.1069 (re-render noise 0.0093)
+- E4 probe through the equation (error; default - probe; R2 log theta):
+    latent_target_data: 0.1156 (shuffled 0.1901); +0.0301 [+0.0211, +0.0393]*; cart_mass 0.29, pole_mass -0.37
+    latent_target_data_logmse: 0.1435 (shuffled 0.1754); +0.0022 [-0.0067, +0.0108]; cart_mass -0.11, pole_mass -0.12
+    latent_target_path_a: 0.1488 (shuffled 0.1678); -0.0032 [-0.0087, +0.0025]; cart_mass 0.07, pole_mass -3.27
+    states_target_data: 0.0242 (shuffled 0.1996); +0.1214 [+0.1140, +0.1285]*; cart_mass 0.98, pole_mass -0.12
+    decoded_states_target_data: 0.0429 (shuffled 0.1993); +0.1027 [+0.0952, +0.1102]*; cart_mass 0.91, pole_mass -0.10
+    Path A target - data target: +0.0332 [+0.0245, +0.0416]*
+- E5 refinement (probe start vs default start):
+    K=10: 0.0370 vs 0.0420; default - probe +0.0050 [+0.0013, +0.0090]*
+    K=50: 0.0073 vs 0.0092; default - probe +0.0019 [+0.0010, +0.0030]*
+    K=200: 0.0006 vs 0.0007; default - probe +0.0001 [-0.0001, +0.0002] 
+
+## lewm_cartpole_s1  (world model lewm, task cartpole, 600 test windows)
+- E0 equation: copy 0.9543 | default theta 0.1457 | true theta 0.000001 | best fit from context 0.0002
+    best-fit R2 log theta: cart_mass 1.00, pole_mass 0.93; best possible precision (8 steps): cart_mass +-0.5%, pole_mass +-6.9%
+- E1 world model: Path A 0.2413 vs copy 0.9543 (ratio 0.25); decoder floor 0.1128
+    decoder floor per state dim: x 0.09, cos 0.06, sin 0.12, xdot 0.20, qdot 0.18
+- E2 theta readout R2 (log theta, linear):
+    single_frame_z: cart_mass 0.05, pole_mass -0.02
+    context_mean_z: cart_mass 0.12, pole_mass -0.02
+    context_mean_zhat: cart_mass 0.12, pole_mass -0.04
+    context_mean_residual: cart_mass 0.36, pole_mass -0.03
+    all: cart_mass 0.36, pole_mass -0.02
+- E3 Path A follows theta? corr 0.022, slope 0.028 (decoder floor corr 0.671); theta effect 0.1769 vs Path A error 0.2827
+- E3b decoder-free (latent space): corr -0.017, slope -0.035; theta effect 0.0463 vs prediction error 0.1069 (re-render noise 0.0093)
+- E4 probe through the equation (error; default - probe; R2 log theta):
+    latent_target_data: 0.1146 (shuffled 0.1909); +0.0310 [+0.0217, +0.0406]*; cart_mass 0.30, pole_mass -0.42
+    latent_target_data_logmse: 0.1424 (shuffled 0.1755); +0.0032 [-0.0054, +0.0118]; cart_mass -0.11, pole_mass -0.20
+    latent_target_path_a: 0.1491 (shuffled 0.1689); -0.0034 [-0.0085, +0.0019]; cart_mass 0.06, pole_mass -3.48
+    states_target_data: 0.0239 (shuffled 0.1997); +0.1217 [+0.1142, +0.1289]*; cart_mass 0.98, pole_mass -0.10
+    decoded_states_target_data: 0.0430 (shuffled 0.1991); +0.1027 [+0.0952, +0.1101]*; cart_mass 0.91, pole_mass -0.10
+    Path A target - data target: +0.0344 [+0.0260, +0.0430]*
+- E5 refinement (probe start vs default start):
+    K=10: 0.0369 vs 0.0420; default - probe +0.0051 [+0.0010, +0.0093]*
+    K=50: 0.0071 vs 0.0092; default - probe +0.0022 [+0.0013, +0.0031]*
+    K=200: 0.0006 vs 0.0007; default - probe +0.0001 [-0.0001, +0.0002] 
+
+## lewm_cartpole_s2  (world model lewm, task cartpole, 600 test windows)
+- E0 equation: copy 0.9543 | default theta 0.1457 | true theta 0.000001 | best fit from context 0.0002
+    best-fit R2 log theta: cart_mass 1.00, pole_mass 0.93; best possible precision (8 steps): cart_mass +-0.5%, pole_mass +-6.9%
+- E1 world model: Path A 0.2410 vs copy 0.9543 (ratio 0.25); decoder floor 0.1132
+    decoder floor per state dim: x 0.09, cos 0.06, sin 0.11, xdot 0.20, qdot 0.19
+- E2 theta readout R2 (log theta, linear):
+    single_frame_z: cart_mass 0.05, pole_mass -0.02
+    context_mean_z: cart_mass 0.12, pole_mass -0.02
+    context_mean_zhat: cart_mass 0.12, pole_mass -0.04
+    context_mean_residual: cart_mass 0.36, pole_mass -0.03
+    all: cart_mass 0.36, pole_mass -0.02
+- E3 Path A follows theta? corr 0.026, slope 0.033 (decoder floor corr 0.671); theta effect 0.1769 vs Path A error 0.2824
+- E3b decoder-free (latent space): corr -0.017, slope -0.035; theta effect 0.0463 vs prediction error 0.1069 (re-render noise 0.0093)
+- E4 probe through the equation (error; default - probe; R2 log theta):
+    latent_target_data: 0.1163 (shuffled 0.1911); +0.0293 [+0.0201, +0.0386]*; cart_mass 0.29, pole_mass -0.42
+    latent_target_data_logmse: 0.1426 (shuffled 0.1769); +0.0031 [-0.0056, +0.0119]; cart_mass -0.10, pole_mass -0.21
+    latent_target_path_a: 0.1497 (shuffled 0.1698); -0.0040 [-0.0093, +0.0014]; cart_mass 0.05, pole_mass -3.67
+    states_target_data: 0.0237 (shuffled 0.1997); +0.1219 [+0.1145, +0.1291]*; cart_mass 0.98, pole_mass -0.11
+    decoded_states_target_data: 0.0427 (shuffled 0.1994); +0.1030 [+0.0955, +0.1105]*; cart_mass 0.91, pole_mass -0.10
+    Path A target - data target: +0.0334 [+0.0246, +0.0419]*
+- E5 refinement (probe start vs default start):
+    K=10: 0.0375 vs 0.0420; default - probe +0.0045 [+0.0004, +0.0086]*
+    K=50: 0.0072 vs 0.0092; default - probe +0.0020 [+0.0010, +0.0031]*
+    K=200: 0.0006 vs 0.0007; default - probe +0.0001 [-0.0001, +0.0002] 
+
+## lewm_pendulum_s0  (world model lewm, task pendulum, 600 test windows)
+- E0 equation: copy 0.8382 | default theta 0.0442 | true theta 0.000000 | best fit from context 0.0003
+    best-fit R2 log theta: pole_mass 1.00, damping 1.00; best possible precision (8 steps): pole_mass +-2.0%, damping +-5.3%
+- E1 world model: Path A 0.0600 vs copy 0.8382 (ratio 0.07); decoder floor 0.0225
+    decoder floor per state dim: cos 0.01, sin 0.00, qdot 0.04
+- E2 theta readout R2 (log theta, linear):
+    single_frame_z: pole_mass 0.01, damping 0.04
+    context_mean_z: pole_mass 0.03, damping 0.11
+    context_mean_zhat: pole_mass 0.15, damping 0.18
+    context_mean_residual: pole_mass 0.03, damping 0.19
+    all: pole_mass 0.08, damping 0.22
+- E3 Path A follows theta? corr -0.009, slope -0.007 (decoder floor corr 0.887); theta effect 0.0527 vs Path A error 0.0715
+- E3b decoder-free (latent space): corr 0.132, slope 0.114; theta effect 0.2291 vs prediction error 0.2827 (re-render noise 0.0208)
+- E4 probe through the equation (error; default - probe; R2 log theta):
+    latent_target_data: 0.0390 (shuffled 0.0569); +0.0052 [+0.0028, +0.0075]*; pole_mass 0.10, damping 0.04
+    latent_target_data_logmse: 0.0400 (shuffled 0.0506); +0.0042 [+0.0020, +0.0063]*; pole_mass 0.00, damping 0.11
+    latent_target_path_a: 0.0486 (shuffled 0.0468); -0.0044 [-0.0065, -0.0023]*; pole_mass -0.25, damping -0.95
+    states_target_data: 0.0176 (shuffled 0.0579); +0.0265 [+0.0246, +0.0285]*; pole_mass 0.83, damping 0.31
+    decoded_states_target_data: 0.0206 (shuffled 0.0575); +0.0236 [+0.0216, +0.0255]*; pole_mass 0.75, damping 0.32
+    Path A target - data target: +0.0096 [+0.0068, +0.0123]*
+- E5 refinement (probe start vs default start):
+    K=10: 0.0137 vs 0.0139; default - probe +0.0001 [-0.0012, +0.0014]
+    K=50: 0.0023 vs 0.0025; default - probe +0.0002 [-0.0001, +0.0005]
+    K=200: 0.0003 vs 0.0003; default - probe -0.0000 [-0.0000, +0.0000] 
+
+## lewm_pendulum_s1  (world model lewm, task pendulum, 600 test windows)
+- E0 equation: copy 0.8382 | default theta 0.0442 | true theta 0.000000 | best fit from context 0.0003
+    best-fit R2 log theta: pole_mass 1.00, damping 1.00; best possible precision (8 steps): pole_mass +-2.0%, damping +-5.3%
+- E1 world model: Path A 0.0600 vs copy 0.8382 (ratio 0.07); decoder floor 0.0224
+    decoder floor per state dim: cos 0.01, sin 0.00, qdot 0.04
+- E2 theta readout R2 (log theta, linear):
+    single_frame_z: pole_mass 0.01, damping 0.04
+    context_mean_z: pole_mass 0.03, damping 0.11
+    context_mean_zhat: pole_mass 0.15, damping 0.18
+    context_mean_residual: pole_mass 0.03, damping 0.19
+    all: pole_mass 0.08, damping 0.22
+- E3 Path A follows theta? corr -0.012, slope -0.010 (decoder floor corr 0.889); theta effect 0.0527 vs Path A error 0.0714
+- E3b decoder-free (latent space): corr 0.132, slope 0.114; theta effect 0.2291 vs prediction error 0.2827 (re-render noise 0.0208)
+- E4 probe through the equation (error; default - probe; R2 log theta):
+    latent_target_data: 0.0380 (shuffled 0.0565); +0.0061 [+0.0038, +0.0084]*; pole_mass 0.14, damping 0.08
+    latent_target_data_logmse: 0.0398 (shuffled 0.0509); +0.0044 [+0.0021, +0.0065]*; pole_mass 0.02, damping 0.09
+    latent_target_path_a: 0.0491 (shuffled 0.0475); -0.0050 [-0.0070, -0.0030]*; pole_mass -0.30, damping -0.93
+    states_target_data: 0.0176 (shuffled 0.0579); +0.0265 [+0.0247, +0.0285]*; pole_mass 0.84, damping 0.32
+    decoded_states_target_data: 0.0202 (shuffled 0.0577); +0.0239 [+0.0220, +0.0259]*; pole_mass 0.76, damping 0.30
+    Path A target - data target: +0.0111 [+0.0084, +0.0137]*
+- E5 refinement (probe start vs default start):
+    K=10: 0.0130 vs 0.0139; default - probe +0.0008 [-0.0005, +0.0021]
+    K=50: 0.0022 vs 0.0025; default - probe +0.0004 [+0.0001, +0.0007]*
+    K=200: 0.0003 vs 0.0003; default - probe -0.0000 [-0.0000, +0.0000] 
+
+## lewm_pendulum_s2  (world model lewm, task pendulum, 600 test windows)
+- E0 equation: copy 0.8382 | default theta 0.0442 | true theta 0.000000 | best fit from context 0.0003
+    best-fit R2 log theta: pole_mass 1.00, damping 1.00; best possible precision (8 steps): pole_mass +-2.0%, damping +-5.3%
+- E1 world model: Path A 0.0600 vs copy 0.8382 (ratio 0.07); decoder floor 0.0225
+    decoder floor per state dim: cos 0.01, sin 0.00, qdot 0.04
+- E2 theta readout R2 (log theta, linear):
+    single_frame_z: pole_mass 0.01, damping 0.04
+    context_mean_z: pole_mass 0.03, damping 0.11
+    context_mean_zhat: pole_mass 0.15, damping 0.18
+    context_mean_residual: pole_mass 0.03, damping 0.19
+    all: pole_mass 0.08, damping 0.22
+- E3 Path A follows theta? corr -0.010, slope -0.008 (decoder floor corr 0.887); theta effect 0.0527 vs Path A error 0.0714
+- E3b decoder-free (latent space): corr 0.132, slope 0.114; theta effect 0.2291 vs prediction error 0.2827 (re-render noise 0.0208)
+- E4 probe through the equation (error; default - probe; R2 log theta):
+    latent_target_data: 0.0392 (shuffled 0.0564); +0.0050 [+0.0025, +0.0073]*; pole_mass 0.10, damping 0.05
+    latent_target_data_logmse: 0.0401 (shuffled 0.0506); +0.0041 [+0.0019, +0.0062]*; pole_mass 0.00, damping 0.10
+    latent_target_path_a: 0.0487 (shuffled 0.0472); -0.0046 [-0.0067, -0.0026]*; pole_mass -0.28, damping -0.84
+    states_target_data: 0.0181 (shuffled 0.0579); +0.0261 [+0.0242, +0.0281]*; pole_mass 0.83, damping 0.30
+    decoded_states_target_data: 0.0203 (shuffled 0.0574); +0.0239 [+0.0220, +0.0258]*; pole_mass 0.76, damping 0.31
+    Path A target - data target: +0.0095 [+0.0069, +0.0121]*
+- E5 refinement (probe start vs default start):
+    K=10: 0.0139 vs 0.0139; default - probe -0.0000 [-0.0014, +0.0013]
+    K=50: 0.0022 vs 0.0025; default - probe +0.0003 [+0.0000, +0.0006]*
+    K=200: 0.0003 vs 0.0003; default - probe -0.0000 [-0.0000, +0.0000] 
+
+## lewm_reacher_s0  (world model lewm, task reacher, 543 test windows)
+- E0 equation: copy 1.0138 | default theta 0.2972 | true theta 0.000000 | best fit from context 0.0047
+    best-fit R2 log theta: arm_mass 0.96, hand_mass 0.99, damping 0.99; best possible precision (8 steps): arm_mass +-4.9%, hand_mass +-1.2%, damping +-0.2%
+- E1 world model: Path A 0.2331 vs copy 1.0138 (ratio 0.23); decoder floor 0.1019
+    decoder floor per state dim: cos1 0.04, sin1 0.05, cos2 0.06, sin2 0.07, q1dot 0.18, q2dot 0.16
+- E2 theta readout R2 (log theta, linear):
+    single_frame_z: arm_mass -0.03, hand_mass -0.01, damping -0.04
+    context_mean_z: arm_mass -0.03, hand_mass -0.04, damping -0.00
+    context_mean_zhat: arm_mass -0.07, hand_mass -0.06, damping 0.38
+    context_mean_residual: arm_mass -0.04, hand_mass -0.03, damping 0.22
+    all: arm_mass -0.11, hand_mass -0.10, damping 0.33
+- E3 Path A follows theta? corr 0.682, slope 0.549 (decoder floor corr 0.949); theta effect 0.3402 vs Path A error 0.2523
+- E3b decoder-free (latent space): corr 0.629, slope 0.516; theta effect 0.2733 vs prediction error 0.2189 (re-render noise 0.0101)
+- E4 probe through the equation (error; default - probe; R2 log theta):
+    latent_target_data: 0.2093 (shuffled 0.3712); +0.0879 [+0.0726, +0.1038]*; arm_mass -0.32, hand_mass -0.32, damping 0.53
+    latent_target_data_logmse: 0.2218 (shuffled 0.3569); +0.0754 [+0.0605, +0.0905]*; arm_mass -0.16, hand_mass -0.24, damping 0.42
+    latent_target_path_a: 0.2129 (shuffled 0.3349); +0.0843 [+0.0726, +0.0966]*; arm_mass -0.34, hand_mass -0.15, damping 0.52
+    states_target_data: 0.0654 (shuffled 0.3815); +0.2318 [+0.2190, +0.2455]*; arm_mass -0.07, hand_mass 0.56, damping 0.98
+    decoded_states_target_data: 0.1016 (shuffled 0.3705); +0.1956 [+0.1828, +0.2090]*; arm_mass -0.11, hand_mass 0.16, damping 0.95
+    Path A target - data target: +0.0036 [-0.0047, +0.0114]
+- E5 refinement (probe start vs default start):
+    K=10: 0.0708 vs 0.0980; default - probe +0.0272 [+0.0195, +0.0352]*
+    K=50: 0.0137 vs 0.0196; default - probe +0.0060 [+0.0038, +0.0085]*
+    K=200: 0.0030 vs 0.0051; default - probe +0.0021 [+0.0005, +0.0044]* 
+
+## lewm_reacher_s1  (world model lewm, task reacher, 543 test windows)
+- E0 equation: copy 1.0138 | default theta 0.2972 | true theta 0.000000 | best fit from context 0.0047
+    best-fit R2 log theta: arm_mass 0.96, hand_mass 0.99, damping 0.99; best possible precision (8 steps): arm_mass +-4.9%, hand_mass +-1.2%, damping +-0.2%
+- E1 world model: Path A 0.2329 vs copy 1.0138 (ratio 0.23); decoder floor 0.1018
+    decoder floor per state dim: cos1 0.04, sin1 0.04, cos2 0.06, sin2 0.07, q1dot 0.18, q2dot 0.17
+- E2 theta readout R2 (log theta, linear):
+    single_frame_z: arm_mass -0.03, hand_mass -0.01, damping -0.04
+    context_mean_z: arm_mass -0.03, hand_mass -0.04, damping -0.00
+    context_mean_zhat: arm_mass -0.07, hand_mass -0.06, damping 0.38
+    context_mean_residual: arm_mass -0.04, hand_mass -0.03, damping 0.22
+    all: arm_mass -0.11, hand_mass -0.10, damping 0.33
+- E3 Path A follows theta? corr 0.683, slope 0.551 (decoder floor corr 0.949); theta effect 0.3402 vs Path A error 0.2518
+- E3b decoder-free (latent space): corr 0.629, slope 0.516; theta effect 0.2733 vs prediction error 0.2189 (re-render noise 0.0101)
+- E4 probe through the equation (error; default - probe; R2 log theta):
+    latent_target_data: 0.2098 (shuffled 0.3757); +0.0874 [+0.0717, +0.1035]*; arm_mass -0.23, hand_mass -0.30, damping 0.53
+    latent_target_data_logmse: 0.2186 (shuffled 0.3585); +0.0786 [+0.0637, +0.0935]*; arm_mass -0.19, hand_mass -0.24, damping 0.44
+    latent_target_path_a: 0.2125 (shuffled 0.3361); +0.0847 [+0.0730, +0.0969]*; arm_mass -0.37, hand_mass -0.13, damping 0.53
+    states_target_data: 0.0664 (shuffled 0.3818); +0.2308 [+0.2178, +0.2444]*; arm_mass -0.07, hand_mass 0.55, damping 0.98
+    decoded_states_target_data: 0.1040 (shuffled 0.3697); +0.1932 [+0.1805, +0.2071]*; arm_mass -0.11, hand_mass 0.16, damping 0.94
+    Path A target - data target: +0.0027 [-0.0056, +0.0109]
+- E5 refinement (probe start vs default start):
+    K=10: 0.0707 vs 0.0980; default - probe +0.0273 [+0.0187, +0.0357]*
+    K=50: 0.0147 vs 0.0196; default - probe +0.0049 [+0.0030, +0.0071]*
+    K=200: 0.0037 vs 0.0051; default - probe +0.0014 [+0.0001, +0.0031]* 
+
+## lewm_reacher_s2  (world model lewm, task reacher, 543 test windows)
+- E0 equation: copy 1.0138 | default theta 0.2972 | true theta 0.000000 | best fit from context 0.0047
+    best-fit R2 log theta: arm_mass 0.96, hand_mass 0.99, damping 0.99; best possible precision (8 steps): arm_mass +-4.9%, hand_mass +-1.2%, damping +-0.2%
+- E1 world model: Path A 0.2340 vs copy 1.0138 (ratio 0.23); decoder floor 0.1023
+    decoder floor per state dim: cos1 0.04, sin1 0.04, cos2 0.06, sin2 0.07, q1dot 0.18, q2dot 0.17
+- E2 theta readout R2 (log theta, linear):
+    single_frame_z: arm_mass -0.03, hand_mass -0.01, damping -0.04
+    context_mean_z: arm_mass -0.03, hand_mass -0.04, damping -0.00
+    context_mean_zhat: arm_mass -0.07, hand_mass -0.06, damping 0.38
+    context_mean_residual: arm_mass -0.04, hand_mass -0.03, damping 0.22
+    all: arm_mass -0.11, hand_mass -0.10, damping 0.33
+- E3 Path A follows theta? corr 0.681, slope 0.551 (decoder floor corr 0.949); theta effect 0.3402 vs Path A error 0.2530
+- E3b decoder-free (latent space): corr 0.629, slope 0.516; theta effect 0.2733 vs prediction error 0.2189 (re-render noise 0.0101)
+- E4 probe through the equation (error; default - probe; R2 log theta):
+    latent_target_data: 0.2079 (shuffled 0.3738); +0.0893 [+0.0741, +0.1050]*; arm_mass -0.26, hand_mass -0.28, damping 0.55
+    latent_target_data_logmse: 0.2211 (shuffled 0.3545); +0.0761 [+0.0612, +0.0909]*; arm_mass -0.17, hand_mass -0.20, damping 0.41
+    latent_target_path_a: 0.2115 (shuffled 0.3382); +0.0857 [+0.0741, +0.0976]*; arm_mass -0.34, hand_mass -0.13, damping 0.53
+    states_target_data: 0.0638 (shuffled 0.3820); +0.2334 [+0.2205, +0.2472]*; arm_mass -0.08, hand_mass 0.58, damping 0.98
+    decoded_states_target_data: 0.1039 (shuffled 0.3687); +0.1933 [+0.1805, +0.2071]*; arm_mass -0.12, hand_mass 0.15, damping 0.94
+    Path A target - data target: +0.0036 [-0.0044, +0.0118]
+- E5 refinement (probe start vs default start):
+    K=10: 0.0693 vs 0.0980; default - probe +0.0287 [+0.0208, +0.0366]*
+    K=50: 0.0137 vs 0.0196; default - probe +0.0059 [+0.0039, +0.0082]*
+    K=200: 0.0032 vs 0.0051; default - probe +0.0019 [+0.0005, +0.0038]* 
+
+## lewmft_reacher_s0  (world model lewm, task reacher, 543 test windows)
+- E0 equation: copy 1.0138 | default theta 0.2972 | true theta 0.000000 | best fit from context 0.0047
+    best-fit R2 log theta: arm_mass 0.96, hand_mass 0.99, damping 0.99; best possible precision (8 steps): arm_mass +-4.9%, hand_mass +-1.2%, damping +-0.2%
+- E1 world model: Path A 0.2639 vs copy 1.0138 (ratio 0.26); decoder floor 0.0950
+    decoder floor per state dim: cos1 0.03, sin1 0.03, cos2 0.04, sin2 0.04, q1dot 0.18, q2dot 0.17
+- E2 theta readout R2 (log theta, linear):
+    single_frame_z: arm_mass -0.02, hand_mass -0.01, damping -0.03
+    context_mean_z: arm_mass -0.02, hand_mass -0.02, damping -0.00
+    context_mean_zhat: arm_mass -0.08, hand_mass -0.05, damping 0.56
+    context_mean_residual: arm_mass -0.08, hand_mass -0.09, damping 0.49
+    all: arm_mass -0.15, hand_mass -0.09, damping 0.51
+- E3 Path A follows theta? corr 0.541, slope 0.352 (decoder floor corr 0.953); theta effect 0.3402 vs Path A error 0.2887
+- E3b decoder-free (latent space): corr 0.520, slope 0.347; theta effect 0.3127 vs prediction error 0.2712 (re-render noise 0.0037)
+- E4 probe through the equation (error; default - probe; R2 log theta):
+    latent_target_data: 0.1946 (shuffled 0.3734); +0.1026 [+0.0878, +0.1178]*; arm_mass -0.34, hand_mass -0.32, damping 0.63
+    latent_target_data_logmse: 0.2229 (shuffled 0.3559); +0.0742 [+0.0600, +0.0889]*; arm_mass -0.17, hand_mass -0.22, damping 0.41
+    latent_target_path_a: 0.2316 (shuffled 0.3192); +0.0655 [+0.0570, +0.0743]*; arm_mass -0.36, hand_mass -0.16, damping 0.43
+    states_target_data: 0.0654 (shuffled 0.3815); +0.2318 [+0.2190, +0.2455]*; arm_mass -0.07, hand_mass 0.56, damping 0.98
+    decoded_states_target_data: 0.1035 (shuffled 0.3691); +0.1937 [+0.1809, +0.2069]*; arm_mass -0.10, hand_mass 0.16, damping 0.94
+    Path A target - data target: +0.0371 [+0.0266, +0.0473]*
+- E5 refinement (probe start vs default start):
+    K=10: 0.0638 vs 0.0980; default - probe +0.0342 [+0.0270, +0.0417]*
+    K=50: 0.0128 vs 0.0196; default - probe +0.0068 [+0.0046, +0.0095]*
+    K=200: 0.0028 vs 0.0051; default - probe +0.0023 [+0.0006, +0.0048]* 
+
+## lewmft_reacher_s1  (world model lewm, task reacher, 543 test windows)
+- E0 equation: copy 1.0138 | default theta 0.2972 | true theta 0.000000 | best fit from context 0.0047
+    best-fit R2 log theta: arm_mass 0.96, hand_mass 0.99, damping 0.99; best possible precision (8 steps): arm_mass +-4.9%, hand_mass +-1.2%, damping +-0.2%
+- E1 world model: Path A 0.2649 vs copy 1.0138 (ratio 0.26); decoder floor 0.0957
+    decoder floor per state dim: cos1 0.03, sin1 0.03, cos2 0.04, sin2 0.04, q1dot 0.18, q2dot 0.16
+- E2 theta readout R2 (log theta, linear):
+    single_frame_z: arm_mass -0.02, hand_mass -0.01, damping -0.03
+    context_mean_z: arm_mass -0.02, hand_mass -0.02, damping -0.00
+    context_mean_zhat: arm_mass -0.08, hand_mass -0.05, damping 0.56
+    context_mean_residual: arm_mass -0.08, hand_mass -0.09, damping 0.49
+    all: arm_mass -0.15, hand_mass -0.09, damping 0.51
+- E3 Path A follows theta? corr 0.538, slope 0.352 (decoder floor corr 0.953); theta effect 0.3402 vs Path A error 0.2894
+- E3b decoder-free (latent space): corr 0.520, slope 0.347; theta effect 0.3127 vs prediction error 0.2712 (re-render noise 0.0037)
+- E4 probe through the equation (error; default - probe; R2 log theta):
+    latent_target_data: 0.1959 (shuffled 0.3741); +0.1013 [+0.0866, +0.1166]*; arm_mass -0.21, hand_mass -0.30, damping 0.62
+    latent_target_data_logmse: 0.2219 (shuffled 0.3538); +0.0753 [+0.0609, +0.0900]*; arm_mass -0.13, hand_mass -0.19, damping 0.42
+    latent_target_path_a: 0.2310 (shuffled 0.3170); +0.0662 [+0.0577, +0.0749]*; arm_mass -0.38, hand_mass -0.16, damping 0.43
+    states_target_data: 0.0664 (shuffled 0.3818); +0.2308 [+0.2178, +0.2444]*; arm_mass -0.07, hand_mass 0.55, damping 0.98
+    decoded_states_target_data: 0.1028 (shuffled 0.3699); +0.1944 [+0.1818, +0.2079]*; arm_mass -0.12, hand_mass 0.16, damping 0.95
+    Path A target - data target: +0.0351 [+0.0248, +0.0456]*
+- E5 refinement (probe start vs default start):
+    K=10: 0.0661 vs 0.0980; default - probe +0.0319 [+0.0247, +0.0396]*
+    K=50: 0.0134 vs 0.0196; default - probe +0.0062 [+0.0043, +0.0084]*
+    K=200: 0.0034 vs 0.0051; default - probe +0.0017 [+0.0002, +0.0036]* 
+
+## lewmft_reacher_s2  (world model lewm, task reacher, 543 test windows)
+- E0 equation: copy 1.0138 | default theta 0.2972 | true theta 0.000000 | best fit from context 0.0047
+    best-fit R2 log theta: arm_mass 0.96, hand_mass 0.99, damping 0.99; best possible precision (8 steps): arm_mass +-4.9%, hand_mass +-1.2%, damping +-0.2%
+- E1 world model: Path A 0.2644 vs copy 1.0138 (ratio 0.26); decoder floor 0.0961
+    decoder floor per state dim: cos1 0.03, sin1 0.03, cos2 0.04, sin2 0.04, q1dot 0.18, q2dot 0.16
+- E2 theta readout R2 (log theta, linear):
+    single_frame_z: arm_mass -0.02, hand_mass -0.01, damping -0.03
+    context_mean_z: arm_mass -0.02, hand_mass -0.02, damping -0.00
+    context_mean_zhat: arm_mass -0.08, hand_mass -0.05, damping 0.56
+    context_mean_residual: arm_mass -0.08, hand_mass -0.09, damping 0.49
+    all: arm_mass -0.15, hand_mass -0.09, damping 0.51
+- E3 Path A follows theta? corr 0.539, slope 0.351 (decoder floor corr 0.953); theta effect 0.3402 vs Path A error 0.2892
+- E3b decoder-free (latent space): corr 0.520, slope 0.347; theta effect 0.3127 vs prediction error 0.2712 (re-render noise 0.0037)
+- E4 probe through the equation (error; default - probe; R2 log theta):
+    latent_target_data: 0.1961 (shuffled 0.3707); +0.1011 [+0.0861, +0.1164]*; arm_mass -0.32, hand_mass -0.36, damping 0.62
+    latent_target_data_logmse: 0.2171 (shuffled 0.3537); +0.0801 [+0.0658, +0.0948]*; arm_mass -0.16, hand_mass -0.20, damping 0.44
+    latent_target_path_a: 0.2299 (shuffled 0.3163); +0.0673 [+0.0588, +0.0764]*; arm_mass -0.35, hand_mass -0.15, damping 0.44
+    states_target_data: 0.0638 (shuffled 0.3820); +0.2334 [+0.2205, +0.2472]*; arm_mass -0.08, hand_mass 0.58, damping 0.98
+    decoded_states_target_data: 0.1027 (shuffled 0.3666); +0.1945 [+0.1818, +0.2083]*; arm_mass -0.11, hand_mass 0.17, damping 0.94
+    Path A target - data target: +0.0337 [+0.0231, +0.0443]*
+- E5 refinement (probe start vs default start):
+    K=10: 0.0649 vs 0.0980; default - probe +0.0331 [+0.0257, +0.0407]*
+    K=50: 0.0131 vs 0.0196; default - probe +0.0065 [+0.0044, +0.0090]*
+    K=200: 0.0030 vs 0.0051; default - probe +0.0021 [+0.0004, +0.0044]* 
+
+## lewmpre_reacher_s0  (world model lewm, task reacher, 543 test windows)
+- E0 equation: copy 1.0138 | default theta 0.2972 | true theta 0.000000 | best fit from context 0.0047
+    best-fit R2 log theta: arm_mass 0.96, hand_mass 0.99, damping 0.99; best possible precision (8 steps): arm_mass +-4.9%, hand_mass +-1.2%, damping +-0.2%
+- E1 world model: Path A 1.1531 vs copy 1.0138 (ratio 1.14); decoder floor 0.1194
+    decoder floor per state dim: cos1 0.04, sin1 0.04, cos2 0.07, sin2 0.11, q1dot 0.20, q2dot 0.19
+- E2 theta readout R2 (log theta, linear):
+    single_frame_z: arm_mass -0.01, hand_mass -0.01, damping -0.03
+    context_mean_z: arm_mass -0.02, hand_mass -0.01, damping -0.01
+    context_mean_zhat: arm_mass -0.02, hand_mass -0.02, damping -0.02
+    context_mean_residual: arm_mass -0.02, hand_mass -0.00, damping -0.01
+    all: arm_mass -0.03, hand_mass -0.02, damping -0.01
+- E3 Path A follows theta? corr 0.009, slope 0.028 (decoder floor corr 0.929); theta effect 0.3402 vs Path A error 1.1626
+- E3b decoder-free (latent space): corr 0.011, slope 0.037; theta effect 0.3871 vs prediction error 1.3735 (re-render noise 0.0058)
+- E4 probe through the equation (error; default - probe; R2 log theta):
+    latent_target_data: 0.1865 (shuffled 0.3689); +0.1107 [+0.0962, +0.1259]*; arm_mass -0.20, hand_mass -0.33, damping 0.67
+    latent_target_data_logmse: 0.1960 (shuffled 0.3527); +0.1012 [+0.0883, +0.1148]*; arm_mass -0.14, hand_mass -0.24, damping 0.60
+    latent_target_path_a: 0.4440 (shuffled 0.4015); -0.1468 [-0.1683, -0.1250]*; arm_mass -6.95, hand_mass -3.16, damping -1.46
+    states_target_data: 0.0654 (shuffled 0.3815); +0.2318 [+0.2190, +0.2455]*; arm_mass -0.07, hand_mass 0.56, damping 0.98
+    decoded_states_target_data: 0.1119 (shuffled 0.3637); +0.1853 [+0.1726, +0.1988]*; arm_mass -0.10, hand_mass 0.14, damping 0.92
+    Path A target - data target: +0.2575 [+0.2315, +0.2840]*
+- E5 refinement (probe start vs default start):
+    K=10: 0.0587 vs 0.0980; default - probe +0.0393 [+0.0321, +0.0467]*
+    K=50: 0.0115 vs 0.0196; default - probe +0.0081 [+0.0057, +0.0110]*
+    K=200: 0.0026 vs 0.0051; default - probe +0.0025 [+0.0007, +0.0051]* 
+
+## lewmpre_reacher_s1  (world model lewm, task reacher, 543 test windows)
+- E0 equation: copy 1.0138 | default theta 0.2972 | true theta 0.000000 | best fit from context 0.0047
+    best-fit R2 log theta: arm_mass 0.96, hand_mass 0.99, damping 0.99; best possible precision (8 steps): arm_mass +-4.9%, hand_mass +-1.2%, damping +-0.2%
+- E1 world model: Path A 1.1299 vs copy 1.0138 (ratio 1.11); decoder floor 0.1184
+    decoder floor per state dim: cos1 0.04, sin1 0.04, cos2 0.07, sin2 0.10, q1dot 0.20, q2dot 0.19
+- E2 theta readout R2 (log theta, linear):
+    single_frame_z: arm_mass -0.01, hand_mass -0.01, damping -0.03
+    context_mean_z: arm_mass -0.02, hand_mass -0.01, damping -0.01
+    context_mean_zhat: arm_mass -0.02, hand_mass -0.02, damping -0.02
+    context_mean_residual: arm_mass -0.02, hand_mass -0.00, damping -0.01
+    all: arm_mass -0.03, hand_mass -0.02, damping -0.01
+- E3 Path A follows theta? corr 0.009, slope 0.028 (decoder floor corr 0.930); theta effect 0.3402 vs Path A error 1.1385
+- E3b decoder-free (latent space): corr 0.011, slope 0.037; theta effect 0.3871 vs prediction error 1.3735 (re-render noise 0.0058)
+- E4 probe through the equation (error; default - probe; R2 log theta):
+    latent_target_data: 0.1846 (shuffled 0.3686); +0.1126 [+0.0979, +0.1275]*; arm_mass -0.29, hand_mass -0.43, damping 0.69
+    latent_target_data_logmse: 0.1945 (shuffled 0.3530); +0.1027 [+0.0899, +0.1162]*; arm_mass -0.15, hand_mass -0.34, damping 0.61
+    latent_target_path_a: 0.4352 (shuffled 0.4046); -0.1381 [-0.1601, -0.1168]*; arm_mass -5.64, hand_mass -3.41, damping -1.26
+    states_target_data: 0.0664 (shuffled 0.3818); +0.2308 [+0.2178, +0.2444]*; arm_mass -0.07, hand_mass 0.55, damping 0.98
+    decoded_states_target_data: 0.1128 (shuffled 0.3626); +0.1844 [+0.1720, +0.1980]*; arm_mass -0.11, hand_mass 0.14, damping 0.93
+    Path A target - data target: +0.2507 [+0.2252, +0.2762]*
+- E5 refinement (probe start vs default start):
+    K=10: 0.0599 vs 0.0980; default - probe +0.0381 [+0.0310, +0.0457]*
+    K=50: 0.0125 vs 0.0196; default - probe +0.0071 [+0.0049, +0.0097]*
+    K=200: 0.0030 vs 0.0051; default - probe +0.0021 [+0.0004, +0.0044]* 
+
+## lewmpre_reacher_s2  (world model lewm, task reacher, 543 test windows)
+- E0 equation: copy 1.0138 | default theta 0.2972 | true theta 0.000000 | best fit from context 0.0047
+    best-fit R2 log theta: arm_mass 0.96, hand_mass 0.99, damping 0.99; best possible precision (8 steps): arm_mass +-4.9%, hand_mass +-1.2%, damping +-0.2%
+- E1 world model: Path A 1.1508 vs copy 1.0138 (ratio 1.14); decoder floor 0.1180
+    decoder floor per state dim: cos1 0.04, sin1 0.04, cos2 0.07, sin2 0.10, q1dot 0.20, q2dot 0.19
+- E2 theta readout R2 (log theta, linear):
+    single_frame_z: arm_mass -0.01, hand_mass -0.01, damping -0.03
+    context_mean_z: arm_mass -0.02, hand_mass -0.01, damping -0.01
+    context_mean_zhat: arm_mass -0.02, hand_mass -0.02, damping -0.02
+    context_mean_residual: arm_mass -0.02, hand_mass -0.00, damping -0.01
+    all: arm_mass -0.03, hand_mass -0.02, damping -0.01
+- E3 Path A follows theta? corr 0.011, slope 0.035 (decoder floor corr 0.931); theta effect 0.3402 vs Path A error 1.1593
+- E3b decoder-free (latent space): corr 0.011, slope 0.037; theta effect 0.3871 vs prediction error 1.3735 (re-render noise 0.0058)
+- E4 probe through the equation (error; default - probe; R2 log theta):
+    latent_target_data: 0.1859 (shuffled 0.3673); +0.1113 [+0.0967, +0.1263]*; arm_mass -0.20, hand_mass -0.35, damping 0.67
+    latent_target_data_logmse: 0.1975 (shuffled 0.3509); +0.0997 [+0.0869, +0.1133]*; arm_mass -0.15, hand_mass -0.26, damping 0.58
+    latent_target_path_a: 0.4428 (shuffled 0.4118); -0.1456 [-0.1686, -0.1231]*; arm_mass -5.77, hand_mass -3.33, damping -1.28
+    states_target_data: 0.0638 (shuffled 0.3820); +0.2334 [+0.2205, +0.2472]*; arm_mass -0.08, hand_mass 0.58, damping 0.98
+    decoded_states_target_data: 0.1118 (shuffled 0.3636); +0.1854 [+0.1730, +0.1991]*; arm_mass -0.12, hand_mass 0.13, damping 0.92
+    Path A target - data target: +0.2568 [+0.2307, +0.2839]*
+- E5 refinement (probe start vs default start):
+    K=10: 0.0592 vs 0.0980; default - probe +0.0388 [+0.0317, +0.0463]*
+    K=50: 0.0117 vs 0.0196; default - probe +0.0079 [+0.0053, +0.0111]*
+    K=200: 0.0024 vs 0.0051; default - probe +0.0027 [+0.0006, +0.0056]* 
+

@@ -1,0 +1,46 @@
+{
+ "task": "cartpole",
+ "wm": "pixels",
+ "feats": "feats/pixels_cartpole.npz",
+ "seed": 0,
+ "theta_names": [
+  "cart_mass",
+  "pole_mass"
+ ],
+ "n_windows": {
+  "train": 7200,
+  "val": 600
+ },
+ "default": 0.14565429091453552,
+ "true_theta": 5.952289257038501e-07,
+ "best_fit": {
+  "error": 0.00024890017812140286,
+  "r2_log_theta": {
+   "cart_mass": 0.9999784231185913,
+   "pole_mass": 0.9322397708892822
+  },
+  "r2_split": {
+   "scale": 0.9637829065322876,
+   "ratios": 0.9627302289009094
+  }
+ },
+ "probe": {
+  "error": 0.10980840027332306,
+  "shuffled": 0.20154668390750885,
+  "default_minus_probe": {
+   "mean": 0.035845882801028586,
+   "lo": 0.025491168031274963,
+   "hi": 0.04580955191018681,
+   "sig": true
+  },
+  "r2_log_theta": {
+   "cart_mass": 0.3494151830673218,
+   "pole_mass": -0.2770458459854126
+  },
+  "r2_split": {
+   "scale": 0.07174187898635864,
+   "ratios": -0.0506170392036438
+  }
+ },
+ "seconds": 99.6
+}

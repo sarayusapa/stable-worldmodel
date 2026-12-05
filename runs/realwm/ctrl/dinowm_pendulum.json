@@ -1,0 +1,74 @@
+{
+ "task": "pendulum",
+ "wm": "dinowm",
+ "feats": "feats/dinowm_pendulum.npz",
+ "seed": 0,
+ "theta_names": [
+  "pole_mass",
+  "damping"
+ ],
+ "n_windows": {
+  "train": 7200,
+  "val": 600
+ },
+ "default": 0.044162873178720474,
+ "true_theta": 3.607056555665622e-07,
+ "best_fit": {
+  "error": 0.0003138139145448804,
+  "r2_log_theta": {
+   "pole_mass": 0.9995074272155762,
+   "damping": 0.9987002611160278
+  },
+  "r2_split": {
+   "scale": 0.9987775683403015,
+   "ratios": 0.9993541836738586
+  }
+ },
+ "probe": {
+  "error": 0.03147212043404579,
+  "shuffled": 0.0572754442691803,
+  "default_minus_probe": {
+   "mean": 0.012690750835463404,
+   "lo": 0.010292539734276943,
+   "hi": 0.01496085056187197,
+   "sig": true
+  },
+  "r2_log_theta": {
+   "pole_mass": 0.2617865800857544,
+   "damping": 0.36476564407348633
+  },
+  "r2_split": {
+   "scale": 0.1108243465423584,
+   "ratios": 0.5189251005649567
+  }
+ },
+ "dummy": {
+  "name": "gravity",
+  "true_value": 1.0,
+  "start_value": 2.0,
+  "error": 0.029093263670802116,
+  "error_at_start": 0.5036676526069641,
+  "error_true_all": 3.607056555665622e-07,
+  "value_median": 1.0000990629196167,
+  "value_iqr": [
+   0.9951189756393433,
+   1.0050232410430908
+  ],
+  "log_value_std": 0.00767157506197691,
+  "corr_with_real_log_theta": {
+   "pole_mass": 0.11678460167462858,
+   "damping": -0.03571477914867886
+  },
+  "r2_log_theta_real": {
+   "pole_mass": 0.423772931098938,
+   "damping": 0.38039231300354004
+  },
+  "minus_normal_probe": {
+   "mean": 0.002378857061266899,
+   "lo": 0.0011054858045827132,
+   "hi": 0.0036805378631009572,
+   "sig": true
+  }
+ },
+ "seconds": 32.3
+}

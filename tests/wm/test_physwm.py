@@ -593,3 +593,70 @@ def test_theta_r2_is_nan_for_a_constant_parameter():
 def test_theta_r2_rejects_mismatched_shapes():
     with pytest.raises(AssertionError, match='shape mismatch'):
         theta_r2(torch.randn(8, 3), torch.randn(8, 4), ('a', 'b', 'c'))
+
+
+# ---------------------------------------------------------------------
+# JEPA objective (plan-v2 Phase D): no state label reaches the trunk
+# ---------------------------------------------------------------------
+
+
+def _trunk_grad(model):
+    return sum(
+        p.grad.abs().sum().item()
+        for m in (model.encoder, model.predictor)
+        for p in m.parameters()
+        if p.grad is not None
+    )
+
+
+def test_jepa_readout_loss_never_reaches_the_trunk():
+    model = make_model(objective='jepa')
+    out = model(make_batch(model))
+    (out['state_a'] - out['target']).pow(2).mean().backward()
+    assert _trunk_grad(model) == 0.0
+    assert any(p.grad is not None for p in model.state_decoder.parameters())
+
+
+def test_jepa_latent_and_physics_losses_shape_the_trunk():
+    model = make_model(objective='jepa')
+    out = model(make_batch(model))
+    (out['jepa_loss'] + out['sigreg_loss']).backward()
+    assert _trunk_grad(model) > 0.0
+
+    model.zero_grad(set_to_none=True)
+    out = model(make_batch(model))
+    (out['state_b'] - out['state_a'].detach()).pow(2).mean().backward()
+    assert model.predictor.out_proj.weight.grad.abs().sum() > 0
+
+
+def test_jepa_terms_enter_the_total_loss():
+    model = make_model(objective='jepa')
+    out = model(make_batch(model))
+    parts = physwm_loss(out, alpha=0.0, jepa_weight=1.0, sigreg_weight=0.5)
+    expected = parts['loss_a'] + parts['loss_jepa'] + 0.5 * parts['loss_sigreg']
+    assert torch.allclose(parts['loss'], expected)
+
+
+def test_state_objective_has_no_jepa_terms():
+    model = make_model()
+    out = model(make_batch(model))
+    assert 'jepa_loss' not in out and 'sigreg_loss' not in out
+
+
+@pytest.mark.parametrize('name,sim_cls,dt,sub', [
+    ('cartpole_m', 'CartpoleMassSim', 0.01, 2),
+    ('reacher', 'ReacherSim', 0.002, 10),
+])
+def test_new_sims_match_solver_exactly(name, sim_cls, dt, sub):
+    import numpy as np
+    from stable_worldmodel.wm.physwm import data as D
+    from stable_worldmodel.wm.physwm.solvers import build_solver
+    sim = getattr(D, sim_cls)()
+    sol = build_solver(name, dt=dt, substeps=sub)
+    rng = np.random.default_rng(0)
+    s, a, th = sim.rollout(rng, 24)
+    S, A = torch.tensor(s)[None], torch.tensor(a)[None]
+    pred = sol(S[:, :-1], A[:, :-1], torch.tensor(th)[None])
+    assert torch.allclose(pred, S[:, 1:], atol=1e-4)
+    img = sim.render(s, a, 32)
+    assert img.shape == (24, 3, 32, 32)

@@ -1,0 +1,46 @@
+{
+ "task": "pendulum",
+ "wm": "pixels",
+ "feats": "feats/pixels_pendulum.npz",
+ "seed": 0,
+ "theta_names": [
+  "pole_mass",
+  "damping"
+ ],
+ "n_windows": {
+  "train": 7200,
+  "val": 600
+ },
+ "default": 0.044162873178720474,
+ "true_theta": 3.607056555665622e-07,
+ "best_fit": {
+  "error": 0.0003138139145448804,
+  "r2_log_theta": {
+   "pole_mass": 0.9995074272155762,
+   "damping": 0.9987002611160278
+  },
+  "r2_split": {
+   "scale": 0.9987775683403015,
+   "ratios": 0.9993541836738586
+  }
+ },
+ "probe": {
+  "error": 0.034139737486839294,
+  "shuffled": 0.05847206711769104,
+  "default_minus_probe": {
+   "mean": 0.010023134800527866,
+   "lo": 0.007747355789479721,
+   "hi": 0.012150087092692654,
+   "sig": true
+  },
+  "r2_log_theta": {
+   "pole_mass": 0.30722373723983765,
+   "damping": 0.1617550253868103
+  },
+  "r2_split": {
+   "scale": 0.007333040237426758,
+   "ratios": 0.4434882700443268
+  }
+ },
+ "seconds": 17.1
+}

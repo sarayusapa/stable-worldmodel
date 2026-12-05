@@ -1,0 +1,46 @@
+{
+ "task": "cartpole",
+ "wm": "lewm",
+ "feats": "feats/lewmshuf_cartpole.npz",
+ "seed": 0,
+ "theta_names": [
+  "cart_mass",
+  "pole_mass"
+ ],
+ "n_windows": {
+  "train": 7200,
+  "val": 600
+ },
+ "default": 0.14565429091453552,
+ "true_theta": 5.952289257038501e-07,
+ "best_fit": {
+  "error": 0.00024890017812140286,
+  "r2_log_theta": {
+   "cart_mass": 0.9999784231185913,
+   "pole_mass": 0.9322397708892822
+  },
+  "r2_split": {
+   "scale": 0.9637829065322876,
+   "ratios": 0.9627302289009094
+  }
+ },
+ "probe": {
+  "error": 0.15767107903957367,
+  "shuffled": 0.1936463713645935,
+  "default_minus_probe": {
+   "mean": -0.01201679864898324,
+   "lo": -0.02368618021858856,
+   "hi": -0.0009178441934830799,
+   "sig": true
+  },
+  "r2_log_theta": {
+   "cart_mass": -0.20851385593414307,
+   "pole_mass": -0.3566319942474365
+  },
+  "r2_split": {
+   "scale": -0.28725385665893555,
+   "ratios": -0.2903558611869812
+  }
+ },
+ "seconds": 100.3
+}

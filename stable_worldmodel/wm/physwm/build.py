@@ -13,6 +13,9 @@ from .data import (
     EpisodeWindowDataset,
     env_episodes,
     fetch_episodes,
+    pendulum_episodes,
+    cartpole_mass_episodes,
+    reacher_episodes,
     pokeworld_episodes,
     pusht_randomized_episodes,
 )
@@ -38,6 +41,30 @@ BENCHMARKS = {
         # fed to the encoder as an extra token: the pixels are identical
         # across theta, so without it the probe cannot resolve k, m and c
         'tactile_index': 4,
+        'action_dim': 2,
+        'has_theta_true': True,
+    },
+    # torque pendulum; state = [cos, sin, omega]; theta = (mass, damping).
+    # The torque is a known force -> mass identifiable from motion alone.
+    'pendulum': {
+        'solver': 'pendulum',
+        'state_dim': 3,
+        'action_dim': 1,
+        'has_theta_true': True,
+    },
+    # force-driven cart-pole (dm_control geometry); theta = (cart mass,
+    # pole mass, cart damping); state = [x, cos, sin, x_dot, angle_dot]
+    'cartpole_m': {
+        'solver': 'cartpole_m',
+        'state_dim': 5,
+        'action_dim': 1,
+        'has_theta_true': True,
+    },
+    # two-link torque arm (dm_control reacher geometry); theta = (arm mass,
+    # hand mass, joint damping); state = [cos1, sin1, cos2, sin2, w1, w2]
+    'reacher': {
+        'solver': 'reacher',
+        'state_dim': 6,
         'action_dim': 2,
         'has_theta_true': True,
     },
@@ -182,6 +209,7 @@ def build_physwm(cfg, state_dim: int, action_dim: int) -> PhysWM:
         quantize=probe_cfg.get('quantize', False),
         num_codes=probe_cfg.get('num_codes', 64),
         commitment_beta=probe_cfg.get('commitment_beta', 0.25),
+        time_pool=probe_cfg.get('time_pool', 'mean'),
     )
     probe.init_from_solver(solver)
 
@@ -205,6 +233,9 @@ def build_physwm(cfg, state_dim: int, action_dim: int) -> PhysWM:
         tactile_index=tactile_index,
         tactile_embed_dim=embed_dim,
         loss_state_indices=loss_state_indices,
+        objective=cfg.get('objective', 'state'),
+        sigreg_kwargs=cfg.get('jepa', {}).get('sigreg_kwargs'),
+        sigreg_mode=cfg.get('jepa', {}).get('sigreg_mode', 'pooled'),
     )
 
 
@@ -221,7 +252,7 @@ def build_episodes(cfg, seed: int):
             length=d['episode_length'],
             seed=seed,
             render=render,
-            image_size=cfg['encoder'].get('image_size', 64),
+            image_size=cfg['encoder'].get('render_size', cfg['encoder'].get('image_size', 64)),
             **d.get('sim', {}),
         )
         val, _ = pokeworld_episodes(
@@ -229,22 +260,33 @@ def build_episodes(cfg, seed: int):
             length=d['episode_length'],
             seed=seed + 10_000,
             render=render,
-            image_size=cfg['encoder'].get('image_size', 64),
+            image_size=cfg['encoder'].get('render_size', cfg['encoder'].get('image_size', 64)),
             **d.get('sim', {}),
         )
+        return train, val
+
+    if name in ('pendulum', 'cartpole_m', 'reacher'):
+        gen = {'pendulum': pendulum_episodes,
+               'cartpole_m': cartpole_mass_episodes,
+               'reacher': reacher_episodes}[name]
+        kw = dict(length=d['episode_length'], render=render,
+                  image_size=cfg['encoder'].get('render_size', cfg['encoder'].get('image_size', 64)),
+                  **d.get('sim', {}))
+        train, _ = gen(d['num_episodes'], seed=seed, **kw)
+        val, _ = gen(max(1, d['num_episodes'] // 4), seed=seed + 10_000, **kw)
         return train, val
 
     if name == 'pusht_rand':
         train = pusht_randomized_episodes(
             num_episodes=d['num_episodes'], length=d['episode_length'],
             seed=seed, frameskip=d.get('frameskip', 1),
-            image_size=cfg['encoder'].get('image_size', 64), render=render,
+            image_size=cfg['encoder'].get('render_size', cfg['encoder'].get('image_size', 64)), render=render,
         )[0]
         val = pusht_randomized_episodes(
             num_episodes=max(1, d['num_episodes'] // 4),
             length=d['episode_length'], seed=seed + 10_000,
             frameskip=d.get('frameskip', 1),
-            image_size=cfg['encoder'].get('image_size', 64), render=render,
+            image_size=cfg['encoder'].get('render_size', cfg['encoder'].get('image_size', 64)), render=render,
         )[0]
         return train, val
 
@@ -252,13 +294,13 @@ def build_episodes(cfg, seed: int):
         train = fetch_episodes(
             num_episodes=d['num_episodes'], length=d['episode_length'],
             seed=seed, frameskip=d.get('frameskip', 1),
-            image_size=cfg['encoder'].get('image_size', 64), render=render,
+            image_size=cfg['encoder'].get('render_size', cfg['encoder'].get('image_size', 64)), render=render,
         )[0]
         val = fetch_episodes(
             num_episodes=max(1, d['num_episodes'] // 4),
             length=d['episode_length'], seed=seed + 10_000,
             frameskip=d.get('frameskip', 1),
-            image_size=cfg['encoder'].get('image_size', 64), render=render,
+            image_size=cfg['encoder'].get('render_size', cfg['encoder'].get('image_size', 64)), render=render,
         )[0]
         return train, val
 
@@ -266,7 +308,7 @@ def build_episodes(cfg, seed: int):
         'env_id': spec['env_id'],
         'length': d['episode_length'],
         'frameskip': d.get('frameskip', 1),
-        'image_size': cfg['encoder'].get('image_size', 64),
+        'image_size': cfg['encoder'].get('render_size', cfg['encoder'].get('image_size', 64)),
         'render': render,
     }
     train = env_episodes(num_episodes=d['num_episodes'], seed=seed, **kwargs)

@@ -107,6 +107,11 @@ class DinoV2Encoder(nn.Module):
 
     def forward(self, pixels):
         ctx = torch.no_grad() if self.frozen else torch.enable_grad()
+        if pixels.shape[-1] != self.image_size:
+            # data may be rendered small (e.g. 64x64) to keep the episode
+            # buffer in RAM; upsample per batch instead of storing 224x224
+            pixels = F.interpolate(pixels, size=self.image_size,
+                                   mode='bilinear', align_corners=False)
         with ctx:
             out = self.backbone(pixels, interpolate_pos_encoding=True)
         # drop the CLS token: DINO-WM predicts over patch tokens
@@ -339,9 +344,11 @@ class ThetaProbe(nn.Module):
         quantize: bool = False,
         num_codes: int = 64,
         commitment_beta: float = 0.25,
+        time_pool: str = 'mean',
     ):
         super().__init__()
         assert mode in ('episode', 'step'), f'bad probe mode {mode!r}'
+        assert time_pool in ('mean', 'attn'), f'bad time_pool {time_pool!r}'
         assert 0 <= tactile_tokens < num_tokens, (
             f'tactile_tokens {tactile_tokens} outside num_tokens {num_tokens}'
         )
@@ -358,6 +365,17 @@ class ThetaProbe(nn.Module):
         # low-capacity.
         dim = _pooled_dim(embed_dim, num_tokens - tactile_tokens, pool)
         dim += embed_dim * tactile_tokens
+        # Episode mode pools over TIME. 'mean' averages every context frame
+        # (contact frames, where stiffness/mass are visible, are ~5% and get
+        # diluted ~20x). 'attn' learns one score per frame and takes a
+        # softmax-weighted sum, so the probe can choose which frames carry
+        # physics; the weights are kept in ``last_attn`` for analysis.
+        self.time_pool = time_pool
+        self.attn = nn.Linear(dim, 1) if time_pool == 'attn' else None
+        if self.attn is not None:
+            nn.init.zeros_(self.attn.weight)  # starts as a plain mean
+            nn.init.zeros_(self.attn.bias)
+        self.last_attn = None
 
         if hidden_dim and hidden_dim > 0:
             self.net = nn.Sequential(
@@ -439,7 +457,12 @@ class ThetaProbe(nn.Module):
         else:
             h = _pool_tokens(z, self.pool)
         if self.mode == 'episode':
-            h = h.mean(dim=1)
+            if self.attn is not None:
+                w = torch.softmax(self.attn(h).squeeze(-1).float(), dim=1)
+                self.last_attn = w.detach()
+                h = (w.unsqueeze(-1).to(h.dtype) * h).sum(dim=1)
+            else:
+                h = h.mean(dim=1)
         return h
 
     def forward(self, z):

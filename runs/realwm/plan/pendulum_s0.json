@@ -1,0 +1,117 @@
+{
+ "task": "pendulum",
+ "wm": "ckpt/realwm/lewm_pendulum",
+ "feats": "feats/lewm_pendulum.npz",
+ "seed": 0,
+ "episodes": 200,
+ "horizon": 10,
+ "tolerance": [
+  0.2,
+  1.0
+ ],
+ "theta_names": [
+  "pole_mass",
+  "damping"
+ ],
+ "n_sub": 2,
+ "theta_r2": {
+  "probe": {
+   "pole_mass": 0.7123280133040933,
+   "damping": 0.49898363000905
+  },
+  "fit": {
+   "pole_mass": 0.9986073887370008,
+   "damping": 0.9948361083947884
+  }
+ },
+ "check_solver_vs_mujoco": {
+  "max": 1.9963558651192592e-05,
+  "median": 1.4811011887772008e-06,
+  "frac_above_1e-3": 0.0
+ },
+ "results": {
+  "true": {
+   "open": {
+    "success": 0.39,
+    "pos_err_median": 0.3338326091504682
+   },
+   "closed": {
+    "success": 0.4,
+    "pos_err_median": 0.32817673683166504
+   }
+  },
+  "default": {
+   "open": {
+    "success": 0.195,
+    "pos_err_median": 0.5270608078351691
+   },
+   "closed": {
+    "success": 0.36,
+    "pos_err_median": 0.36521685123443604
+   }
+  },
+  "probe": {
+   "open": {
+    "success": 0.305,
+    "pos_err_median": 0.43092911771613274
+   },
+   "closed": {
+    "success": 0.38,
+    "pos_err_median": 0.3744852542877197
+   }
+  },
+  "fit": {
+   "open": {
+    "success": 0.385,
+    "pos_err_median": 0.35797049558682925
+   },
+   "closed": {
+    "success": 0.405,
+    "pos_err_median": 0.32594001293182373
+   }
+  },
+  "probe_minus_default": {
+   "open": {
+    "mean": 0.11,
+    "lo": 0.065,
+    "hi": 0.155,
+    "sig": true
+   },
+   "closed": {
+    "mean": 0.02,
+    "lo": 0.005,
+    "hi": 0.04,
+    "sig": true
+   }
+  },
+  "true_minus_probe": {
+   "open": {
+    "mean": 0.085,
+    "lo": 0.045,
+    "hi": 0.125,
+    "sig": true
+   },
+   "closed": {
+    "mean": 0.02,
+    "lo": 0.0,
+    "hi": 0.045,
+    "sig": false
+   }
+  },
+  "fit_minus_probe": {
+   "open": {
+    "mean": 0.08,
+    "lo": 0.04,
+    "hi": 0.12,
+    "sig": true
+   },
+   "closed": {
+    "mean": 0.025,
+    "lo": 0.005,
+    "hi": 0.05,
+    "sig": true
+   }
+  }
+ },
+ "seconds": 145.3
+}

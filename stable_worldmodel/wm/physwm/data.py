@@ -43,6 +43,14 @@ class PokeWorldSim:
     :class:`PokeWorldSolver` models exactly. Set ``p != 1`` to introduce
     deliberate structural mismatch between the data and the solver.
 
+    ``contact_exponent`` ``q`` defaults to 1 (linear spring contact, also
+    exact for the solver). ``q != 1`` gives a Hertz-like law
+    ``k * overlap * (overlap / contact_ref) ** (q - 1)``; normalizing by
+    ``contact_ref`` (a typical penetration depth) keeps the force magnitude
+    comparable to the linear case so only the *shape* of the law changes.
+    These two knobs are the mismatch axis of the structure map
+    (``notes/plan-v2.md``).
+
     Parameter ranges and the observability structure follow the reference
     PokeWorld (``latent-world-model-identifiability``): the three
     parameters span a deliberate observability spectrum -- drag is chiefly
@@ -74,6 +82,8 @@ class PokeWorldSim:
         substeps: int = 20,
         world_size: float = 1.0,
         drag_exponent: float = 1.0,
+        contact_exponent: float = 1.0,
+        contact_ref: float = 0.02,
         mass_range=(0.5, 3.0),
         stiffness_range=(500.0, 6000.0),
         drag_range=(0.5, 4.0),
@@ -84,6 +94,8 @@ class PokeWorldSim:
         self.substeps = substeps
         self.world_size = world_size
         self.drag_exponent = drag_exponent
+        self.contact_exponent = contact_exponent
+        self.contact_ref = contact_ref
         self.mass_range = mass_range
         self.stiffness_range = stiffness_range
         self.drag_range = drag_range
@@ -151,7 +163,13 @@ class PokeWorldSim:
                 delta = pos - poker
                 dist = max(np.linalg.norm(delta), 1e-6)
                 overlap = max(contact - dist, 0.0)
-                f_contact = k * overlap * (delta / dist)
+                if self.contact_exponent != 1.0 and overlap > 0.0:
+                    shape = (overlap / self.contact_ref) ** (
+                        self.contact_exponent - 1.0
+                    )
+                else:
+                    shape = 1.0
+                f_contact = k * overlap * shape * (delta / dist)
                 touch = max(touch, float(np.linalg.norm(f_contact)))
                 speed = np.linalg.norm(vel)
                 f = f_contact - c * (speed ** (self.drag_exponent - 1.0)) * vel
@@ -216,6 +234,263 @@ def pokeworld_episodes(
             ep['pixels'] = sim.render(states, actions, image_size)
         episodes.append(ep)
     return episodes, sim
+
+
+# ----------------------------------------------------------------------
+# Pendulum: torque-driven, theta visible through the action response
+# ----------------------------------------------------------------------
+
+
+class PendulumSim:
+    """Numpy twin of :class:`PendulumSolver` (exact by construction).
+
+    theta = (mass, damping) drawn per episode. ``damping_exponent != 1``
+    makes the true damping torque ``b * |omega|^p * sign(omega)`` while the
+    solver assumes linear damping (a controllable solver mismatch).
+    Policy: smooth random torques (OU), strong enough to swing.
+    """
+
+    gain = 2.0
+    gravity = 9.81
+    length = 1.0
+
+    def __init__(self, dt=0.01, substeps=5, mass_range=(0.5, 3.0),
+                 damping_range=(0.05, 1.0), damping_exponent=1.0):
+        self.dt, self.substeps = dt, substeps
+        self.mass_range, self.damping_range = mass_range, damping_range
+        self.damping_exponent = damping_exponent
+
+    def rollout(self, rng, length):
+        m = rng.uniform(*self.mass_range)
+        b = rng.uniform(*self.damping_range)
+        theta = np.array([m, b], dtype=np.float32)
+        ang = rng.uniform(-np.pi, np.pi)
+        om = rng.uniform(-1.0, 1.0)
+        u = rng.uniform(-1, 1)
+        states = np.zeros((length, 3), dtype=np.float32)
+        actions = np.zeros((length, 1), dtype=np.float32)
+        p = self.damping_exponent
+        for t in range(length):
+            states[t] = (np.cos(ang), np.sin(ang), om)
+            u = float(np.clip(0.7 * u + 0.6 * rng.normal(), -1.0, 1.0))
+            actions[t, 0] = u
+            for _ in range(self.substeps):
+                damp = b * np.sign(om) * abs(om) ** p if p != 1.0 else b * om
+                torque = (self.gain * u - damp
+                          - m * self.gravity * self.length * np.sin(ang))
+                om = om + self.dt * torque / (m * self.length ** 2)
+                ang = ang + self.dt * om
+        return states, actions, theta
+
+    def render(self, states, actions, size: int = 64):
+        """Rod + bob on a blank field; the torque is NOT drawn."""
+        T = states.shape[0]
+        ax = np.linspace(-1.3, 1.3, size)
+        gy, gx = np.meshgrid(ax, ax, indexing='ij')
+        img = np.zeros((T, 3, size, size), dtype=np.float32)
+        ts = np.linspace(0, 1, 12)
+        for t in range(T):
+            # angle 0 = hanging down (+y): bob at (sin, cos)
+            bx, by = float(states[t, 1]), float(states[t, 0])
+            rod = np.zeros((size, size), dtype=np.float32)
+            for s_ in ts:
+                d2 = (gx - s_ * bx) ** 2 + (gy - s_ * by) ** 2
+                rod = np.maximum(rod, np.exp(-d2 / (2 * 0.04 ** 2)))
+            bob = np.exp(-((gx - bx) ** 2 + (gy - by) ** 2) / (2 * 0.1 ** 2))
+            img[t, 0] = bob
+            img[t, 1] = rod
+        return np.clip(img, 0.0, 1.0)
+
+
+def pendulum_episodes(num_episodes, length, seed=0, render=True,
+                      image_size=64, **sim_kwargs):
+    """Generate torque-pendulum episodes with ground-truth theta."""
+    sim = PendulumSim(**sim_kwargs)
+    rng = np.random.default_rng(seed)
+    episodes = []
+    for _ in range(num_episodes):
+        states, actions, theta = sim.rollout(rng, length)
+        ep = {'state': states, 'action': actions, 'theta_true': theta}
+        if render:
+            ep['pixels'] = sim.render(states, actions, image_size)
+        episodes.append(ep)
+    return episodes, sim
+
+
+def _segments(gx, gy, x0, y0, x1, y1, sigma, n=12):
+    """Max-of-gaussians rasterisation of segments, vectorised over T."""
+    ts = np.linspace(0.0, 1.0, n)[None, :, None, None]
+    px = (x0[:, None, None, None] + ts * (x1 - x0)[:, None, None, None])
+    py = (y0[:, None, None, None] + ts * (y1 - y0)[:, None, None, None])
+    d2 = (gx[None, None] - px) ** 2 + (gy[None, None] - py) ** 2
+    return np.exp(-d2 / (2 * sigma ** 2)).max(axis=1)
+
+
+def _blob(gx, gy, x, y, sigma):
+    d2 = (gx[None] - x[:, None, None]) ** 2 + (gy[None] - y[:, None, None]) ** 2
+    return np.exp(-d2 / (2 * sigma ** 2))
+
+
+def _ou(rng, u, dim):
+    return np.clip(0.7 * u + 0.6 * rng.normal(size=dim), -1.0, 1.0)
+
+
+class CartpoleMassSim:
+    """Numpy twin of :class:`CartpoleMassSolver` (exact by construction).
+
+    theta = (cart_mass, pole_mass, cart_damping) per episode.
+    ``damping_exponent != 1`` makes the true cart friction
+    ``c * |x_dot|^p * sign(x_dot)`` while the solver assumes linear.
+    Policy: OU force plus a weak centring term so the cart stays in view
+    (the policy is not part of the dynamics; the solver gets the action).
+    """
+
+    gain, gravity, half_length = 10.0, 9.81, 0.5
+
+    def __init__(self, dt=0.01, substeps=2, cart_mass_range=(0.5, 2.0),
+                 pole_mass_range=(0.1, 1.0), damping_range=(0.05, 1.0),
+                 damping_exponent=1.0):
+        self.dt, self.substeps = dt, substeps
+        self.cart_mass_range, self.pole_mass_range = cart_mass_range, pole_mass_range
+        self.damping_range, self.damping_exponent = damping_range, damping_exponent
+
+    def rollout(self, rng, length):
+        mc = rng.uniform(*self.cart_mass_range)
+        mp = rng.uniform(*self.pole_mass_range)
+        c = rng.uniform(*self.damping_range)
+        theta = np.array([mc, mp, c], dtype=np.float32)
+        x, th = rng.uniform(-0.5, 0.5), rng.uniform(-np.pi, np.pi)
+        xd, thd = 0.0, rng.uniform(-1.0, 1.0)
+        u = np.zeros(1)
+        states = np.zeros((length, 5), dtype=np.float32)
+        actions = np.zeros((length, 1), dtype=np.float32)
+        p, ell, g = self.damping_exponent, self.half_length, self.gravity
+        for t in range(length):
+            states[t] = (x, np.cos(th), np.sin(th), xd, thd)
+            u = _ou(rng, u, 1)
+            a = float(np.clip(u[0] - 0.4 * x - 0.2 * xd, -1.0, 1.0))
+            actions[t, 0] = a
+            for _ in range(self.substeps):
+                fr = c * np.sign(xd) * abs(xd) ** p if p != 1.0 else c * xd
+                total = mc + mp
+                cs, sn = np.cos(th), np.sin(th)
+                temp = (self.gain * a - fr + mp * ell * thd ** 2 * sn) / total
+                thdd = (g * sn - cs * temp) / (ell * (4.0 / 3.0 - mp * cs ** 2 / total))
+                xdd = temp - mp * ell * thdd * cs / total
+                xd = xd + self.dt * xdd
+                thd = thd + self.dt * thdd
+                x = x + self.dt * xd
+                th = th + self.dt * thd
+        return states, actions, theta
+
+    def render(self, states, actions, size: int = 64):
+        """Cart (box blob) and pole (segment) on a rail; force not drawn."""
+        ax = np.linspace(-2.0, 2.0, size)
+        gy, gx = np.meshgrid(-ax, ax, indexing='ij')  # +y up
+        x = states[:, 0].astype(np.float64)
+        cs, sn = states[:, 1].astype(np.float64), states[:, 2].astype(np.float64)
+        img = np.zeros((len(states), 3, size, size), dtype=np.float32)
+        img[:, 0] = _blob(gx, gy * 2.5, x, np.zeros_like(x), 0.18)  # flat cart
+        img[:, 1] = _segments(gx, gy, x, 0 * x, x + 2 * self.half_length * sn,
+                              2 * self.half_length * cs, 0.06)
+        img[:, 2] = np.exp(-(gy[None] ** 2) / (2 * 0.03 ** 2)) * 0.5  # rail
+        return np.clip(img, 0.0, 1.0)
+
+
+class ReacherSim:
+    """Numpy twin of :class:`ReacherSolver` (exact by construction).
+
+    theta = (arm_mass, hand_mass, damping) per episode. ``damping_exponent
+    != 1`` makes joint damping ``b * |w|^p * sign(w)`` (solver: linear).
+    Policy: independent OU torques on both joints.
+    """
+
+    gear, l1, l2 = 0.05, 0.12, 0.12
+
+    def __init__(self, dt=0.002, substeps=10, arm_mass_range=(0.02, 0.08),
+                 hand_mass_range=(0.02, 0.08), damping_range=(0.004, 0.02),
+                 damping_exponent=1.0):
+        self.dt, self.substeps = dt, substeps
+        self.arm_mass_range, self.hand_mass_range = arm_mass_range, hand_mass_range
+        self.damping_range, self.damping_exponent = damping_range, damping_exponent
+
+    def rollout(self, rng, length):
+        m1 = rng.uniform(*self.arm_mass_range)
+        m2 = rng.uniform(*self.hand_mass_range)
+        b = rng.uniform(*self.damping_range)
+        theta = np.array([m1, m2, b], dtype=np.float32)
+        q1, q2 = rng.uniform(-np.pi, np.pi, size=2)
+        w1 = w2 = 0.0
+        u = np.zeros(2)
+        states = np.zeros((length, 6), dtype=np.float32)
+        actions = np.zeros((length, 2), dtype=np.float32)
+        p, l1, l2 = self.damping_exponent, self.l1, self.l2
+        c1, c2 = l1 / 2, l2 / 2
+        i1, i2 = m1 * l1 ** 2 / 12, m2 * l2 ** 2 / 12
+        a = i2 + m2 * c2 ** 2
+
+        def damp(w):
+            return b * np.sign(w) * abs(w) ** p if p != 1.0 else b * w
+
+        for t in range(length):
+            states[t] = (np.cos(q1), np.sin(q1), np.cos(q2), np.sin(q2), w1, w2)
+            u = _ou(rng, u, 2)
+            actions[t] = u
+            for _ in range(self.substeps):
+                cq, sq = np.cos(q2), np.sin(q2)
+                m11 = i1 + m1 * c1 ** 2 + a + m2 * (l1 ** 2 + 2 * l1 * c2 * cq)
+                m12 = a + m2 * l1 * c2 * cq
+                h = m2 * l1 * c2 * sq
+                t1 = self.gear * u[0] - damp(w1) + h * (2 * w1 * w2 + w2 * w2)
+                t2 = self.gear * u[1] - damp(w2) - h * w1 * w1
+                det = m11 * a - m12 * m12
+                w1n = w1 + self.dt * (a * t1 - m12 * t2) / det
+                w2n = w2 + self.dt * (m11 * t2 - m12 * t1) / det
+                w1, w2 = w1n, w2n
+                q1, q2 = q1 + self.dt * w1, q2 + self.dt * w2
+        return states, actions, theta
+
+    def render(self, states, actions, size: int = 64):
+        """Upper arm (red), forearm (green), fingertip (blue); top view."""
+        ax = np.linspace(-0.27, 0.27, size)
+        gy, gx = np.meshgrid(-ax, ax, indexing='ij')
+        s = states.astype(np.float64)
+        q1 = np.arctan2(s[:, 1], s[:, 0])
+        q12 = q1 + np.arctan2(s[:, 3], s[:, 2])
+        ex, ey = self.l1 * np.cos(q1), self.l1 * np.sin(q1)
+        tx, ty = ex + self.l2 * np.cos(q12), ey + self.l2 * np.sin(q12)
+        z = np.zeros_like(ex)
+        img = np.zeros((len(states), 3, size, size), dtype=np.float32)
+        img[:, 0] = _segments(gx, gy, z, z, ex, ey, 0.010)
+        img[:, 1] = _segments(gx, gy, ex, ey, tx, ty, 0.010)
+        img[:, 2] = _blob(gx, gy, tx, ty, 0.015)
+        return np.clip(img, 0.0, 1.0)
+
+
+def _sim_episodes(sim, num_episodes, length, seed, render, image_size):
+    rng = np.random.default_rng(seed)
+    episodes = []
+    for _ in range(num_episodes):
+        states, actions, theta = sim.rollout(rng, length)
+        ep = {'state': states, 'action': actions, 'theta_true': theta}
+        if render:
+            ep['pixels'] = sim.render(states, actions, image_size)
+        episodes.append(ep)
+    return episodes, sim
+
+
+def cartpole_mass_episodes(num_episodes, length, seed=0, render=True,
+                           image_size=64, **sim_kwargs):
+    """Force-driven cart-pole episodes with ground-truth masses/damping."""
+    return _sim_episodes(CartpoleMassSim(**sim_kwargs), num_episodes, length,
+                         seed, render, image_size)
+
+
+def reacher_episodes(num_episodes, length, seed=0, render=True,
+                     image_size=64, **sim_kwargs):
+    """Two-link torque arm episodes with ground-truth masses/damping."""
+    return _sim_episodes(ReacherSim(**sim_kwargs), num_episodes, length,
+                         seed, render, image_size)
 
 
 # ----------------------------------------------------------------------
@@ -784,6 +1059,8 @@ __all__ = [
     'env_episodes',
     'fetch_episodes',
     'pokeworld_episodes',
+    'PendulumSim',
+    'pendulum_episodes',
     'pusht_randomized_episodes',
     'pusht_contact_policy',
     'swm_dataset_episodes',

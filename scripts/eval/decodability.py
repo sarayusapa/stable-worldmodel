@@ -71,6 +71,9 @@ def encoder_cfg(name: str) -> dict:
         return {
             'name': 'dinov2',
             'model_name': 'facebook/dinov2-small',
+            # render at 64 and upsample per batch in the encoder: rendering
+            # at 224 needs ~59 GB for 2048 episodes (OOM on omen, r6)
+            'render_size': 64,
             'frozen': True,
             'image_size': 224,
             'patch_size': 14,
@@ -133,6 +136,9 @@ def bench_cfg(
         # from scripts/train/config/bench/<benchmark>.yaml
         'solver': dict(
             {'pokeworld': {'dt': 0.001, 'substeps': 20},
+             'pendulum': {'dt': 0.01, 'substeps': 5},
+             'cartpole_m': {'dt': 0.01, 'substeps': 2},
+             'reacher': {'dt': 0.002, 'substeps': 10},
              'pusht': {'dt': 0.01, 'substeps': 10},
              'pusht_rand': {'dt': 0.01, 'substeps': 10},
              'fetch_push': {'dt': 0.01, 'substeps': 10},
@@ -211,6 +217,8 @@ def train(
                     alpha=alpha,
                     beta=0.0,
                     physics_target=physics_target,
+                    jepa_weight=cfg.get('jepa', {}).get('pred_weight', 1.0),
+                    sigreg_weight=cfg.get('jepa', {}).get('sigreg_weight', 0.09),
                 )['loss']
                 if theta_supervision > 0:
                     th = out['theta']

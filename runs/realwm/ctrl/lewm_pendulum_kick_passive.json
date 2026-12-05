@@ -1,0 +1,46 @@
+{
+ "task": "pendulum",
+ "wm": "lewm",
+ "feats": "feats/lewm_pendulum_kick_passive.npz",
+ "seed": 0,
+ "theta_names": [
+  "pole_mass",
+  "damping"
+ ],
+ "n_windows": {
+  "train": 1200,
+  "val": 300
+ },
+ "default": 0.02321906015276909,
+ "true_theta": 2.721765213209437e-07,
+ "best_fit": {
+  "error": 0.0003938454028684646,
+  "r2_log_theta": {
+   "pole_mass": 0.5342658758163452,
+   "damping": 0.5262733101844788
+  },
+  "r2_split": {
+   "scale": -0.0011005401611328125,
+   "ratios": 0.9995821118354797
+  }
+ },
+ "probe": {
+  "error": 0.0030505063477903605,
+  "shuffled": 0.03496531397104263,
+  "default_minus_probe": {
+   "mean": 0.020168552208148564,
+   "lo": 0.0181929407442658,
+   "hi": 0.022247755914950783,
+   "sig": true
+  },
+  "r2_log_theta": {
+   "pole_mass": 0.48627132177352905,
+   "damping": 0.5208085179328918
+  },
+  "r2_split": {
+   "scale": -0.0011011362075805664,
+   "ratios": 0.9489681720733643
+  }
+ },
+ "seconds": 16.7
+}

@@ -35,6 +35,8 @@ def physwm_loss(
     consistency_detach: str = 'none',
     physics_target: str = 'path_a',
     vq_beta: float = 1.0,
+    jepa_weight: float = 1.0,
+    sigreg_weight: float = 0.09,
 ) -> dict:
     """Compute the composite objective and its diagnostics.
 
@@ -95,12 +97,25 @@ def physwm_loss(
     loss = loss_a + alpha * loss_b + beta * loss_consistency
     if vq_loss is not None:
         loss = loss + vq_beta * vq_loss
+    # JEPA mode (see PhysWM ``objective``): loss_a only trains the stopped
+    # readout; the trunk learns from latent prediction + SIGReg (+ L_B)
+    jepa_loss = out.get('jepa_loss')
+    sigreg_loss = out.get('sigreg_loss')
+    if jepa_loss is not None:
+        loss = loss + jepa_weight * jepa_loss + sigreg_weight * sigreg_loss
 
     return {
         'loss': loss,
         'loss_a': loss_a,
         'loss_b': loss_b,
         'loss_consistency': loss_consistency,
+        'loss_jepa': (
+            jepa_loss.detach() if jepa_loss is not None else torch.tensor(0.0)
+        ),
+        'loss_sigreg': (
+            sigreg_loss.detach() if sigreg_loss is not None
+            else torch.tensor(0.0)
+        ),
         'loss_vq': (
             vq_loss.detach() if vq_loss is not None else torch.tensor(0.0)
         ),

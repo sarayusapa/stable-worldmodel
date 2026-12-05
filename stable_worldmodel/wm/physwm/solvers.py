@@ -581,10 +581,169 @@ class FetchPushSolver(PhysicsSolver):
         return torch.cat([gripper, obj, obj_vel], dim=-1)
 
 
+class PendulumSolver(PhysicsSolver):
+    """Torque-driven pendulum (point mass on a massless rod of length 1).
+
+        m * l^2 * omega_dot = gain * a - b * omega - m * g * l * sin(angle)
+
+    State ``[cos(angle), sin(angle), omega]`` (angle from hanging-down).
+    The angle is stored as (cos, sin), not unwrapped: pixels only show the
+    angle mod 2*pi, so an unwrapped angle is not decodable from images
+    (r7 bug: Path A error 5x persistence). Action ``[a]`` in [-1, 1] is a
+    commanded TORQUE -- a known force, so the response to the action pins
+    the mass absolutely (notes/task-choice.md). Gravity's m cancels;
+    damping enters as b/m. Semi-implicit Euler, matching
+    :class:`PendulumSim` exactly.
+    """
+
+    state_names = ('cos', 'sin', 'omega')
+    action_dim = 1
+    theta_names = ('mass', 'damping')
+    gain = 2.0
+    gravity = 9.81
+    length = 1.0
+
+    def default_bounds(self):
+        #      m     b
+        lo = [0.10, 0.00]
+        hi = [6.00, 3.00]
+        nom = [1.50, 0.40]
+        return lo, hi, nom
+
+    def forward(self, state, action, theta):
+        ang = torch.atan2(state[..., 1], state[..., 0])
+        inner = torch.stack([ang, state[..., 2]], dim=-1)
+        theta = _expand_theta(theta, inner)
+        p = self.unpack(theta)
+        for _ in range(self.substeps):
+            inner = self.step(inner, action, p, self.dt)
+        ang, om = inner[..., 0], inner[..., 1]
+        return torch.stack([torch.cos(ang), torch.sin(ang), om], dim=-1)
+
+    def step(self, state, action, p, dt):
+        ang, om = state[..., 0], state[..., 1]
+        m, b = p['mass'], p['damping']
+        inertia = m * self.length ** 2
+        torque = (self.gain * action[..., 0] - b * om
+                  - m * self.gravity * self.length * torch.sin(ang))
+        om = om + dt * torque / inertia
+        ang = ang + dt * om
+        return torch.stack([ang, om], dim=-1)
+
+
+class CartpoleMassSolver(PhysicsSolver):
+    """Force-driven cart-pole with per-episode masses (dm_control geometry).
+
+    State ``[x, cos, sin, x_dot, angle_dot]``; angle from upright, stored as
+    (cos, sin) so it is decodable from pixels. Action ``[u]`` in [-1, 1] is
+    a commanded FORCE ``gain * u`` on the cart (dm_control gear 10), so the
+    masses are identifiable absolutely. theta = (cart_mass, pole_mass,
+    cart_damping). Pole: uniform rod of half-length 0.5 (dm_control pole
+    length 1). Semi-implicit Euler, matching :class:`CartpoleMassSim`.
+    """
+
+    state_names = ('x', 'cos', 'sin', 'x_dot', 'angle_dot')
+    action_dim = 1
+    theta_names = ('cart_mass', 'pole_mass', 'cart_damping')
+    gain = 10.0
+    gravity = 9.81
+    half_length = 0.5
+
+    def default_bounds(self):
+        #      m_c   m_p   c
+        lo = [0.10, 0.02, 0.00]
+        hi = [5.00, 2.00, 3.00]
+        nom = [1.00, 0.30, 0.40]
+        return lo, hi, nom
+
+    def forward(self, state, action, theta):
+        ang = torch.atan2(state[..., 2], state[..., 1])
+        inner = torch.stack([state[..., 0], ang, state[..., 3], state[..., 4]], -1)
+        theta = _expand_theta(theta, inner)
+        p = self.unpack(theta)
+        for _ in range(self.substeps):
+            inner = self.step(inner, action, p, self.dt)
+        x, ang, xd, thd = inner.unbind(-1)
+        return torch.stack([x, torch.cos(ang), torch.sin(ang), xd, thd], -1)
+
+    def step(self, state, action, p, dt):
+        x, th, xd, thd = state.unbind(-1)
+        m_c, m_p, c = p['cart_mass'], p['pole_mass'], p['cart_damping']
+        ell, g = self.half_length, self.gravity
+        total = m_c + m_p
+        cos, sin = torch.cos(th), torch.sin(th)
+        force = self.gain * action[..., 0] - c * xd
+        temp = (force + m_p * ell * thd.pow(2) * sin) / total
+        thdd = (g * sin - cos * temp) / (ell * (4.0 / 3.0 - m_p * cos.pow(2) / total))
+        xdd = temp - m_p * ell * thdd * cos / total
+        xd = xd + dt * xdd
+        thd = thd + dt * thdd
+        return torch.stack([x + dt * xd, th + dt * thd, xd, thd], -1)
+
+
+class ReacherSolver(PhysicsSolver):
+    """Planar two-link arm driven by joint torques (dm_control reacher).
+
+    State ``[cos1, sin1, cos2, sin2, w1, w2]`` (shoulder, wrist; wrist angle
+    relative to the upper arm). Action ``[u1, u2]`` in [-1, 1] -> torques
+    ``gear * u`` (dm_control gear 0.05). No gravity (the arm lies flat).
+    Links are uniform rods of length 0.12 (dm_control). theta = (arm_mass,
+    hand_mass, damping), damping shared by both joints.
+    """
+
+    state_names = ('cos1', 'sin1', 'cos2', 'sin2', 'w1', 'w2')
+    action_dim = 2
+    theta_names = ('arm_mass', 'hand_mass', 'damping')
+    gear = 0.05
+    l1 = 0.12
+    l2 = 0.12
+
+    def default_bounds(self):
+        #      m1     m2     b
+        lo = [0.005, 0.005, 0.0005]
+        hi = [0.200, 0.200, 0.0500]
+        nom = [0.040, 0.040, 0.0100]
+        return lo, hi, nom
+
+    def forward(self, state, action, theta):
+        q1 = torch.atan2(state[..., 1], state[..., 0])
+        q2 = torch.atan2(state[..., 3], state[..., 2])
+        inner = torch.stack([q1, q2, state[..., 4], state[..., 5]], -1)
+        theta = _expand_theta(theta, inner)
+        p = self.unpack(theta)
+        for _ in range(self.substeps):
+            inner = self.step(inner, action, p, self.dt)
+        q1, q2, w1, w2 = inner.unbind(-1)
+        return torch.stack([torch.cos(q1), torch.sin(q1), torch.cos(q2),
+                            torch.sin(q2), w1, w2], -1)
+
+    def step(self, state, action, p, dt):
+        q1, q2, w1, w2 = state.unbind(-1)
+        m1, m2, b = p['arm_mass'], p['hand_mass'], p['damping']
+        l1, l2 = self.l1, self.l2
+        c1, c2 = l1 / 2, l2 / 2
+        i1, i2 = m1 * l1 ** 2 / 12, m2 * l2 ** 2 / 12
+        cq, sq = torch.cos(q2), torch.sin(q2)
+        a = i2 + m2 * c2 ** 2
+        m11 = i1 + m1 * c1 ** 2 + a + m2 * (l1 ** 2 + 2 * l1 * c2 * cq)
+        m12 = a + m2 * l1 * c2 * cq
+        h = m2 * l1 * c2 * sq
+        t1 = self.gear * action[..., 0] - b * w1 + h * (2 * w1 * w2 + w2 * w2)
+        t2 = self.gear * action[..., 1] - b * w2 - h * w1 * w1
+        det = m11 * a - m12 * m12
+        a1 = (a * t1 - m12 * t2) / det
+        a2 = (m11 * t2 - m12 * t1) / det
+        w1 = w1 + dt * a1
+        w2 = w2 + dt * a2
+        return torch.stack([q1 + dt * w1, q2 + dt * w2, w1, w2], -1)
+
 SOLVERS = {
     'cartpole': CartpoleSolver,
+    'cartpole_m': CartpoleMassSolver,
+    'reacher': ReacherSolver,
     'fetch_push': FetchPushSolver,
     'pokeworld': PokeWorldSolver,
+    'pendulum': PendulumSolver,
     'pusht': PushTSolver,
 }
 
@@ -609,8 +768,11 @@ def build_solver(name: str, **kwargs) -> PhysicsSolver:
 __all__ = [
     'SOLVERS',
     'CartpoleSolver',
+    'CartpoleMassSolver',
+    'ReacherSolver',
     'PhysicsSolver',
     'PokeWorldSolver',
+    'PendulumSolver',
     'PushTSolver',
     'build_solver',
 ]

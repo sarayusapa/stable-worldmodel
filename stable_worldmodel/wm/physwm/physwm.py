@@ -142,6 +142,15 @@ class PhysWM(nn.Module):
         loss_state_indices: state channels scored by the two objectives.
             Defaults to all channels. Visual-only PokeWorld excludes the
             unobserved tactile output while retaining it in the solver state.
+        objective: ``'state'`` (the original method: the decoder regresses
+            ``s_next`` and its gradient shapes the trunk) or ``'jepa'``.
+            In JEPA mode the trunk is trained only by latent prediction
+            ``||z_hat_t - z_{t+1}||^2`` plus SIGReg (LeWM/LeJEPA-style
+            anti-collapse); the state decoder becomes a *readout* on the
+            stopped latent, so it is a passive teacher for Path B and no
+            state label ever reaches the encoder or predictor. The physics
+            path is then the only state-aware signal shaping the latent.
+        sigreg_kwargs: forwarded to :class:`SIGReg` in JEPA mode.
     """
 
     def __init__(
@@ -163,8 +172,12 @@ class PhysWM(nn.Module):
         tactile_index: int | None = None,
         tactile_embed_dim: int | None = None,
         loss_state_indices: tuple[int, ...] | list[int] | None = None,
+        objective: str = 'state',
+        sigreg_kwargs: dict | None = None,
+        sigreg_mode: str = 'pooled',
     ):
         super().__init__()
+        assert objective in ('state', 'jepa')
         assert probe_frames in ('context', 'all')
         assert probe_source in ('predicted', 'encoded')
         assert probe_context is None or probe_context >= 1
@@ -222,6 +235,17 @@ class PhysWM(nn.Module):
                 'tactile_embed_dim is required when tactile_index is set'
             )
             self.tactile_embed = nn.Linear(1, tactile_embed_dim)
+
+        self.objective = objective
+        assert sigreg_mode in ('pooled', 'tokens')
+        # 'pooled': SIGReg on the token-mean embedding (LeWM-style CLS
+        # analogue); 'tokens': every patch token is a sample, so spatial
+        # (per-token) information cannot collapse unregularised
+        self.sigreg_mode = sigreg_mode
+        if objective == 'jepa':
+            from stable_worldmodel.wm.loss import SIGReg
+
+            self.sigreg = SIGReg(**(sigreg_kwargs or {}))
 
         self.state_norm = Normalizer(state_dim)
         self.action_norm = Normalizer(action_dim)
@@ -329,7 +353,24 @@ class PhysWM(nn.Module):
         # ---- Path A: learned latent prediction, decoded to state --------
         z_hat = self.predict_latent(z, action)
         # output at t is the prediction of frame t+1 -> drop the last
-        state_a = self.state_decoder(z_hat[:, :-1])
+        jepa = {}
+        if self.objective == 'jepa':
+            # readout on the STOPPED latent: trained on s_next, never
+            # shapes the trunk -- a passive teacher for Path B
+            state_a = self.state_decoder(z_hat[:, :-1].detach())
+            # LeWM: predict next-frame embeddings, no stop-grad on the
+            # target; SIGReg on per-frame pooled embeddings prevents collapse
+            jepa['jepa_loss'] = (z_hat[:, :-1] - z[:, 1:]).pow(2).mean()
+            if self.sigreg_mode == 'tokens':
+                # each (frame, token slot) is its own slice with B
+                # samples -> same statistic scale as the pooled mode
+                B, T_, N, D = z.shape
+                emb = z.permute(1, 2, 0, 3).reshape(T_ * N, B, D)
+            else:
+                emb = z.mean(2).transpose(0, 1)  # (T, B, D)
+            jepa['sigreg_loss'] = self.sigreg(emb.float())
+        else:
+            state_a = self.state_decoder(z_hat[:, :-1])
 
         # ---- Path B: probe -> theta -> frozen physics solver ------------
         z_probe = self.select_probe_latent(z, z_hat)
@@ -370,6 +411,7 @@ class PhysWM(nn.Module):
             'physics_loss_mask': physics_loss_mask,
             'physics_eval_mask': physics_eval_mask,
             'vq_loss': vq_loss,
+            **jepa,
         }
 
     # ------------------------------------------------------------------

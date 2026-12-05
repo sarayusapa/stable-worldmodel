@@ -59,40 +59,29 @@ Inducing Physical Latents from a World Model's Own Predictions}
 
 \begin{abstract}
 Self-supervised visual encoders learn strong high-level semantics but
-underspecify the low-level abstractions that support them, a hierarchy
-that is tall but thin at the bottom. Physical parameters such as mass,
-drag, and friction are exactly such low-level abstractions, and recent
-work shows that latent world models built on these encoders are
-systematically blind to them even while predicting future states
-accurately. In other words, the model knows what happens next but not
-the physics of why it happens. We ask whether the model's own reliable
-high-level prediction can be used to induce the missing low-level
-physical representation, filling the bottom of the hierarchy from the
-top. We introduce a two-path world model in which the standard latent
-prediction gives an accurate next-state estimate, and a low-capacity
-probe reads physical parameters from the same action-conditioned
-latent, passes them through a frozen physics solver, and is trained to
-reproduce the model's own baseline prediction. The target is the
-model's high-signal prediction rather than a parameter label. The probe
-is low-capacity and the parameters must be optimised to become
-physically meaningful to reproduce the high-signal prediction. We
-instantiate this recipe on contact-rich manipulation (Fetch push, real
-MuJoCo physics), an analytic control task (cart-pole), and Push-T with
-per-episode randomized ground-truth physics, each with its own
-hand-derived, zero-parameter solver.
-\TODO{Headline identifiability numbers: label-free $R^2$ under the
-physics-solver target versus the predictive-only baseline, and the
-supervised decodability ceiling, once the matrix finishes running
-against the corrected solver.}
-\TODO{Under out-of-distribution physical parameters, the physics path
-holds while the free prediction drifts and hallucinates motion; under
-parameter shift the physics-grounded model reaches the goal in
-[xx\%] of episodes against [yy\%] for the predictive baseline.} The
-whole study runs on a single consumer GPU. We
-conclude that a model's own high-level predictions can supervise the
-low-level physical abstractions predictive training leaves latent, and
-we report the size of the remaining gap to a labeled ceiling honestly
-rather than closing it by construction.
+underspecify the low-level physical abstractions, mass, drag,
+friction, that support them: latent world models built on these
+encoders predict future states accurately while remaining blind to the
+physics that produced them. We ask whether a model's own reliable
+next-state prediction can supervise the induction of this missing
+physical representation. We introduce a two-path world model: a
+standard latent predictor gives an accurate next-state estimate, and a
+low-capacity probe reads physical parameters $\theta$ from the same
+action-conditioned latent, passes them through a frozen physics
+solver, and is trained to reproduce the predictor's own prediction
+under a stop-gradient, never a dataset or parameter label. We
+instantiate this on three benchmarks with independent hand-derived
+solvers: contact-rich manipulation (Fetch push, real MuJoCo physics),
+Push-T with per-episode randomized ground-truth physics, and an
+analytic control task (cart-pole) with no ground truth at all. Fetch's
+predictive premise holds cleanly (Path A beats persistence in all
+seeds); Push-T's label-free probe beats a shuffled-episode control in
+every seed; cart-pole shows the same directional signal at a data
+scale too small to be conclusive. Labeled $R^2$ against true parameters
+remains negative across benchmarks at current episode budgets, a
+data-floor limitation we report rather than hide. \TODO{Downstream
+control under parameter shift, once run.} The whole study runs on a
+single consumer GPU.
 \end{abstract}
 
 \input{sections/introduction}

@@ -1,0 +1,46 @@
+{
+ "task": "pendulum",
+ "wm": "lewm",
+ "feats": "feats/lewmrand_pendulum.npz",
+ "seed": 0,
+ "theta_names": [
+  "pole_mass",
+  "damping"
+ ],
+ "n_windows": {
+  "train": 7200,
+  "val": 600
+ },
+ "default": 0.044162873178720474,
+ "true_theta": 3.607056555665622e-07,
+ "best_fit": {
+  "error": 0.0003138139145448804,
+  "r2_log_theta": {
+   "pole_mass": 0.9995074272155762,
+   "damping": 0.9987002611160278
+  },
+  "r2_split": {
+   "scale": 0.9987775683403015,
+   "ratios": 0.9993541836738586
+  }
+ },
+ "probe": {
+  "error": 0.044402554631233215,
+  "shuffled": 0.05455198511481285,
+  "default_minus_probe": {
+   "mean": -0.00023968532371024292,
+   "lo": -0.002460200233656603,
+   "hi": 0.0019862123089648474,
+   "sig": false
+  },
+  "r2_log_theta": {
+   "pole_mass": -0.1515796184539795,
+   "damping": -0.12116634845733643
+  },
+  "r2_split": {
+   "scale": -0.3699963092803955,
+   "ratios": 0.09357362985610962
+  }
+ },
+ "seconds": 16.6
+}

@@ -1,0 +1,120 @@
+{
+ "task": "reacher",
+ "wm": "ckpt/realwm/lewm_reacher",
+ "feats": "feats/lewm_reacher.npz",
+ "seed": 0,
+ "episodes": 200,
+ "horizon": 10,
+ "tolerance": [
+  0.2,
+  1.0
+ ],
+ "theta_names": [
+  "arm_mass",
+  "hand_mass",
+  "damping"
+ ],
+ "n_sub": 2,
+ "theta_r2": {
+  "probe": {
+   "arm_mass": -0.14344471075353527,
+   "hand_mass": 0.07379221392425339,
+   "damping": 0.9373975283971294
+  },
+  "fit": {
+   "arm_mass": -0.8269296341473957,
+   "hand_mass": -0.010390282240772875,
+   "damping": 0.8652050089826676
+  }
+ },
+ "check_solver_vs_mujoco": {
+  "max": 4.566164293518935,
+  "median": 4.218113047460559e-07,
+  "frac_above_1e-3": 0.03
+ },
+ "results": {
+  "true": {
+   "open": {
+    "success": 0.965,
+    "pos_err_median": 9.313935223076442e-07
+   },
+   "closed": {
+    "success": 0.99,
+    "pos_err_median": 0.00017940998077392578
+   }
+  },
+  "default": {
+   "open": {
+    "success": 0.155,
+    "pos_err_median": 0.7815598211725416
+   },
+   "closed": {
+    "success": 0.72,
+    "pos_err_median": 0.09747052192687988
+   }
+  },
+  "probe": {
+   "open": {
+    "success": 0.645,
+    "pos_err_median": 0.14476738857750204
+   },
+   "closed": {
+    "success": 0.915,
+    "pos_err_median": 0.028212428092956543
+   }
+  },
+  "fit": {
+   "open": {
+    "success": 0.74,
+    "pos_err_median": 0.003669144846909278
+   },
+   "closed": {
+    "success": 0.95,
+    "pos_err_median": 0.0010863542556762695
+   }
+  },
+  "probe_minus_default": {
+   "open": {
+    "mean": 0.49,
+    "lo": 0.41,
+    "hi": 0.565,
+    "sig": true
+   },
+   "closed": {
+    "mean": 0.195,
+    "lo": 0.13,
+    "hi": 0.26,
+    "sig": true
+   }
+  },
+  "true_minus_probe": {
+   "open": {
+    "mean": 0.32,
+    "lo": 0.25,
+    "hi": 0.39,
+    "sig": true
+   },
+   "closed": {
+    "mean": 0.075,
+    "lo": 0.035,
+    "hi": 0.115,
+    "sig": true
+   }
+  },
+  "fit_minus_probe": {
+   "open": {
+    "mean": 0.095,
+    "lo": 0.02,
+    "hi": 0.17,
+    "sig": true
+   },
+   "closed": {
+    "mean": 0.035,
+    "lo": -0.005,
+    "hi": 0.08,
+    "sig": false
+   }
+  }
+ },
+ "seconds": 468.0
+}

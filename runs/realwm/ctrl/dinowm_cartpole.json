@@ -1,0 +1,74 @@
+{
+ "task": "cartpole",
+ "wm": "dinowm",
+ "feats": "feats/dinowm_cartpole.npz",
+ "seed": 0,
+ "theta_names": [
+  "cart_mass",
+  "pole_mass"
+ ],
+ "n_windows": {
+  "train": 7200,
+  "val": 600
+ },
+ "default": 0.14565429091453552,
+ "true_theta": 5.952289257038501e-07,
+ "best_fit": {
+  "error": 0.00024890017812140286,
+  "r2_log_theta": {
+   "cart_mass": 0.9999784231185913,
+   "pole_mass": 0.9322397708892822
+  },
+  "r2_split": {
+   "scale": 0.9637829065322876,
+   "ratios": 0.9627302289009094
+  }
+ },
+ "probe": {
+  "error": 0.08980178087949753,
+  "shuffled": 0.1884666234254837,
+  "default_minus_probe": {
+   "mean": 0.0558524999441579,
+   "lo": 0.04729721941818328,
+   "hi": 0.06432585407320099,
+   "sig": true
+  },
+  "r2_log_theta": {
+   "cart_mass": 0.5622384548187256,
+   "pole_mass": -0.298986554145813
+  },
+  "r2_split": {
+   "scale": 0.13534939289093018,
+   "ratios": 0.056253522634506226
+  }
+ },
+ "dummy": {
+  "name": "gravity",
+  "true_value": 1.0,
+  "start_value": 2.0,
+  "error": 0.09325927495956421,
+  "error_at_start": 0.3921689987182617,
+  "error_true_all": 5.952289257038501e-07,
+  "value_median": 0.9971941113471985,
+  "value_iqr": [
+   0.9854575395584106,
+   1.0103108882904053
+  ],
+  "log_value_std": 0.019623523578047752,
+  "corr_with_real_log_theta": {
+   "cart_mass": 0.10863773848307212,
+   "pole_mass": -0.022538873430871038
+  },
+  "r2_log_theta_real": {
+   "cart_mass": 0.5445055961608887,
+   "pole_mass": -0.24028503894805908
+  },
+  "minus_normal_probe": {
+   "mean": -0.003457484654306124,
+   "lo": -0.006613144219988802,
+   "hi": -0.0003393770693607313,
+   "sig": true
+  }
+ },
+ "seconds": 191.4
+}

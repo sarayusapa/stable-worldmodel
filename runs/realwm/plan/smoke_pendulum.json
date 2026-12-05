@@ -1,0 +1,113 @@
+{
+ "task": "pendulum",
+ "wm": "ckpt/realwm/lewm_pendulum",
+ "feats": "feats/lewm_pendulum.npz",
+ "seed": 0,
+ "episodes": 6,
+ "horizon": 10,
+ "tolerance": [
+  0.2,
+  1.0
+ ],
+ "theta_names": [
+  "pole_mass",
+  "damping"
+ ],
+ "n_sub": 2,
+ "theta_r2": {
+  "probe": {
+   "pole_mass": 0.3540541603372336,
+   "damping": -1.6033079464534032
+  },
+  "fit": {
+   "pole_mass": 0.9998921831777845,
+   "damping": 0.997092428148125
+  }
+ },
+ "check_solver_vs_mujoco_maxabs": 3.2085327147657328e-06,
+ "results": {
+  "true": {
+   "open": {
+    "success": 0.3333333333333333,
+    "pos_err_median": 0.17456712728673018
+   },
+   "closed": {
+    "success": 0.5,
+    "pos_err_median": 0.1451636552810669
+   }
+  },
+  "default": {
+   "open": {
+    "success": 0.5,
+    "pos_err_median": 0.14283688612352585
+   },
+   "closed": {
+    "success": 0.5,
+    "pos_err_median": 0.13438844680786133
+   }
+  },
+  "probe": {
+   "open": {
+    "success": 0.3333333333333333,
+    "pos_err_median": 0.11455140484065418
+   },
+   "closed": {
+    "success": 0.5,
+    "pos_err_median": 0.12383818626403809
+   }
+  },
+  "fit": {
+   "open": {
+    "success": 0.3333333333333333,
+    "pos_err_median": 0.16804230640007511
+   },
+   "closed": {
+    "success": 0.5,
+    "pos_err_median": 0.1456923484802246
+   }
+  },
+  "probe_minus_default": {
+   "open": {
+    "mean": -0.16666666666666666,
+    "lo": -0.5,
+    "hi": 0.0,
+    "sig": false
+   },
+   "closed": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "sig": false
+   }
+  },
+  "true_minus_probe": {
+   "open": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "sig": false
+   },
+   "closed": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "sig": false
+   }
+  },
+  "fit_minus_probe": {
+   "open": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "sig": false
+   },
+   "closed": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "sig": false
+   }
+  }
+ },
+ "seconds": 17.3
+}
