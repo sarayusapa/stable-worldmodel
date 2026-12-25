@@ -82,3 +82,48 @@ Run with V-JEPA 2, plus LeWM / DINO-WM where the inputs fit.
 
 ## Not on the pod
 - LeWM / DINO-WM reruns and small probes stay on omen (≤ 2–3 jobs).
+
+## Status (2026-12-11)
+- **Pod:** RunPod A100 80 GB, 128 vCPU, 1 TB RAM.
+  - Only a **50 GB container disk, with no persistent volume.** Results
+    must be copied off before the pod stops.
+  - Code in `/workspace/swm`, HF cache in `/workspace/hf`.
+  - Logs in `runs/logs/pod/`, results in `runs/realwm/pod/`.
+- **Data:** regenerated on the pod with `gen_dmc.py`. Same θ and states
+  as omen; pixel sums differ by ~0.001% (different GPU renderer).
+- **Disk is the main constraint.** Benchmarks (PhysVid, Physion++, ...)
+  need a bigger disk or a network volume.
+- **Running** (tmux `vj`, `ae`, `pldm`; one lane per task):
+  - `runs/pod_vjepa.sh`, V-JEPA 2 L / H / G:
+    - frozen encoder; frames encoded once and cached in RAM
+    - 8×8 pooled tokens, DINO-WM-style action-conditioned predictor,
+      10 epochs
+    - then extract, controls (3 seeds, dummy), state-free + direct fit
+      (3 seeds), scrambled-time control
+  - `runs/pod_ae.sh`, the no-dynamics control: LeWM's encoder trained as
+    a frame autoencoder, then the probe (3 seeds).
+  - `runs/pod_pldm.sh`, PLDM: the LeWM network with the VCReg +
+    temporal-alignment objective, 30 epochs, then the probe (3 seeds).
+- **Not done:** TD-MPC2 (it needs rewards, which our data doesn't log).
+
+## Outcome (2026-12-11, pod stopped that evening)
+- **Ran:**
+  - V-JEPA 2 L / H / G on dm_control: probe, controls, state-free,
+    scrambled time; 3 seeds.
+  - PLDM and the no-prediction autoencoder.
+  - PhysVid (labelled and label-free; 4 encoders) and Physion++
+    (4 encoders).
+  - Results: E12, B1–B3.
+- **Problems on the way:**
+  - The 125 GB RAM cap: one OOM kill.
+  - GPU out-of-memory with too many parallel probes: fixed with
+    one-at-a-time locks.
+  - The disk filled up: fixed by deleting features once their results
+    exist.
+  - The HF offline flag blocked a kernel download.
+- **Lost when the pod was stopped:** the PhysVid feature caches; the fixes
+  were redone on omen from fresh downloads. All results, logs and
+  checkpoints had been copied (`runs/realwm/pod/`, `runs/bench/`,
+  `runs/logs_pod/`, `ckpt_pod/`).
+- **Lesson:** copy everything off before stopping a pod; RunPod container
+  disks are wiped.

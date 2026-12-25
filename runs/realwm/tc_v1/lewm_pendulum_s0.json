@@ -1,0 +1,78 @@
+{
+ "task": "pendulum",
+ "wm": "ckpt/realwm/lewm_pendulum",
+ "seed": 0,
+ "theta_names": [
+  "pole_mass",
+  "damping"
+ ],
+ "steps": 6000,
+ "horizon": 5,
+ "probe_r2_log_theta_val": {
+  "pole_mass": 0.9268107414245605,
+  "damping": 0.722354531288147
+ },
+ "original": {
+  "err_1step": 0.05906658247113228,
+  "err_k": 0.22817127406597137
+ },
+ "control": {
+  "err_1step": 0.05599694326519966,
+  "err_k": 0.24118952453136444,
+  "rel_1step_vs_original": 0.9480308890342712,
+  "rel_k_vs_original": 1.0570547580718994
+ },
+ "probe": {
+  "err_1step": 0.013884034007787704,
+  "err_k": 0.06534683704376221,
+  "rel_1step_vs_original": 0.23505733907222748,
+  "rel_k_vs_original": 0.28639379143714905,
+  "err_1step_theta_from_other_episode": 0.19416436553001404,
+  "err_k_theta_from_other_episode": 0.39305493235588074,
+  "control_minus_this_1step": {
+   "mean": 0.04211290488485247,
+   "lo": 0.0363284115132119,
+   "hi": 0.04837126373729552,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.17584266928955913,
+   "lo": 0.15948825824493543,
+   "hi": 0.19377655185759068,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.3277080623432994,
+   "lo": 0.2920108163105324,
+   "hi": 0.36305267553939485,
+   "sig": true
+  }
+ },
+ "oracle": {
+  "err_1step": 0.004933556541800499,
+  "err_k": 0.028056390583515167,
+  "rel_1step_vs_original": 0.08352534472942352,
+  "rel_k_vs_original": 0.12296197563409805,
+  "err_1step_theta_from_other_episode": 0.2158011496067047,
+  "err_k_theta_from_other_episode": 0.41639670729637146,
+  "control_minus_this_1step": {
+   "mean": 0.05106338316807523,
+   "lo": 0.04470781717688078,
+   "hi": 0.05796277691767319,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.21313311820849776,
+   "lo": 0.1956619045017287,
+   "hi": 0.2319557518386282,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.38834030128549785,
+   "lo": 0.35051843081286643,
+   "hi": 0.42765983925422185,
+   "sig": true
+  }
+ },
+ "seconds": 304.67100167274475
+}

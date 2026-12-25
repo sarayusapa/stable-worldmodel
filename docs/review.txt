@@ -1,0 +1,160 @@
+Decision: Reject
+Comment:
+The paper presents a clean and interesting approach to grounding world-model representations with known physical equations, and the reviewers appreciated the careful distinction between effective coordinates and true physical parameters. However, the current empirical evidence remains limited: the strongest results rely on small-scale experiments, some evaluations are closely tied to the training objective, solver inadequacy complicates interpretation, and the method is not yet validated through downstream planning or control. A stronger set of controls, broader experiments, and clearer reproducibility details could make this a much more compelling contribution.
+
+
+
+Clean, label-free equation grounding for world models; preliminary but honestly reported evidence
+Official Reviewby Reviewer vjT824 Sept 2026, 14:02 (modified: 29 Sept 2026, 13:30)Program Chairs, Reviewers, AuthorsRevisions
+Review:
+This paper proposes PhysWM, a two-path world model in which a neural decoder (Path A) predicts the next state from data, and a low-capacity linear probe maps the same action-conditioned latent to physical parameters that drive a frozen differentiable solver (Path B). Path B is trained to match Path A's stopped-gradient prediction, so it needs no parameter labels. The method is evaluated on FetchPush, randomized PushT, and CartPole.
+
+Pros:
+
+•The question of whether a predictive latent admits a compact equation-based explanation fits the workshop's "Modeling Physical Systems" theme well. •The teacher-student design (frozen solver, stopped-gradient target, linear probe, no test-time optimization) is simple and well motivated. •The paper carefully separates effective coordinates from semantically recovered parameters, and it reports failures candidly: solver inadequacy on FetchPush, the data floor on CartPole, and one PushT seed below persistence.
+
+Cons:
+
+•The evidence is thin. On CartPole, PhysWM is far worse than persistence (0.792 vs. 0.199), and nominal parameters (0.007) beat inferred ones (0.311). On FetchPush, task success is 0.03125 for every parameter source. The "ungrounded" teacher-match baseline (8.758) is an untrained path, so the gain it shows is expected. •Reproducibility details are missing: the architecture (only "tiny-CNN"), α, probe bounds, solver equations, training schedule, and code. There are reference and consistency issues. In [11], DINO-WM is attributed to the wrong authors (Pacchiano, Yang, Levine, Pathak); the actual authors are Zhou, Pan, LeCun, and Pinto. References [8] and [9] contain leftover annotated-bibliography commentary. Hinton et al. •[7] is cited as a "self-distillation" method. The Figure 1 caption points to Equation (4) for L_A, which is actually defined in Equation (2). These artifacts suggest partly AI-assisted drafting that was not carefully checked. The other references appear accurate. There is no link to decision-making. Planning and control are explicitly not tested.
+
+Overall, this is an interesting, honestly reported proof-of-concept suited to the non-archival tiny-paper track, despite limited empirical support. I recommend acceptance, conditional on fixing the references and adding implementation details.
+
+Summary:
+PhysWM grounds a predictive world model in known physics by requiring its shared latent to explain its own predictions through a frozen solver. The inferred coordinates beat shuffled assignments on PushT and improve equation-path fidelity on FetchPush. The authors conclude that these coordinates are effective, equation-compatible quantities rather than uniquely recovered material parameters.
+
+Strengths:
+The objective is a clean idea: grounding the predictor's belief, rather than raw data, lets the neural path absorb model mismatch while testing whether an equation-level explanation exists. The functional evaluation protocol, which swaps only the solver's parameter vector (inferred, shuffled, nominal, or true), is a sensible and reusable way to test grounding. The paper also avoids overclaiming and states its limitations clearly.
+
+Weaknesses:
+The positive results are modest and rest on three seeds with small data budgets. The solvers themselves are inadequate: the FetchPush solver fails even after oracle fitting, and PushT approximates the T-shaped block as a disc. This makes it hard to separate what the method achieves from what the solver allows. A stronger ungrounded baseline, implementation details, and corrected references (especially [11]) are needed. A small closed-loop planning experiment would also strengthen the paper's relevance to the workshop.
+
+Rating: 3: Accept - a solid contribution that belongs at this workshop
+Confidence: 2: Medium - I am reasonably confident, but may have missed some details
+Oral Recommendation: Maybe - it could work as an oral, but I do not feel strongly
+
+
+
+
+PhysWM proposes a two-path architecture that enables the shared latent space of an action-conditioned world model to learn equation-compatible "effective physical coordinates", using the stop-gradient prediction of Path A as the learning target, via low-capacity linear probes and a frozen physics equation solver, all without requiring physical parameter annotations.
+Official Reviewby Reviewer zgGa22 Sept 2026, 11:59 (modified: 29 Sept 2026, 13:30)Program Chairs, Reviewers, AuthorsRevisions
+Review:
+The fundamental issue with this paper is the severe mismatch between experimental evidence and the claims made, alongside the absence of an "ideal success path" that fully integrates the methodology across any of the three environments. First, the experimental scale is inadequate: it relies on merely three toy-scale environments (with episode counts ranging from 8 to 512), a tiny-CNN encoder, only three random seeds, and no statistical significance testing. Furthermore, the complete lack of downstream closed-loop tasks—such as planning, control, or sim-to-real transfer—limits the value of the "grounding" to mere self-validation of the learned representations. Second, a detailed examination of the results reveals structural dilemmas: on FetchPush, while the grounding mechanism functions as designed, the frozen solver—even when fitted via an oracle—underperforms compared to the "persistence" baseline (0.483 vs. 0.411); surprisingly, the inferred coordinates show lower error than the ground truth (which includes mass/friction errors: 1.535 vs. 6.984), suggesting the model learned to compensate for an incorrect system of equations rather than capturing the underlying physics. PushT represents the only positive result, yet its "effective dynamics" actually hinge on the agent's PD gains (controller parameters) rather than contact physics; the performance advantage over nominal parameters (0.208 vs. 0.220) falls within the standard deviation and holds for only two out of three seeds, with statistical significance observed only against the shuffled baseline. Finally, CartPole is the only environment with a correct analytical equation, yet it falls far below the data sufficiency threshold (with an error of 0.311 for the inferred model versus 0.007 for the nominal one), and "Path A" fails to outperform the persistence baseline. In short, the method lacks data where the equations are correct, while the equations are incorrect or insufficient where data is available. Third, critical ablation studies and control experiments are missing: the paper fails to report the crucial control of fitting 
+ on a per-episode basis when testing the latent space of the ungrounded model, and lacks ablations for 
+ sensitivity, probe capacity, and pooling windows; furthermore, the "pre-action routing ablation" (referenced as "Section 3" in the Fig. 1 caption) does not actually appear in the main text, nor are there any experimental comparisons with GradSim or PIWM. Additionally, regarding the authors' four self-defined evaluation criteria, neither the semantic readout 
+ values ​​nor the quantitative results for multi-horizon rollouts are presented in the text or tables; Fig. 3 provides only qualitative pixel-difference plots. Fourth, the most prominent result highlighted in the abstract—"8.758 
+ 0.752"—essentially uses the training objective 
+ itself as the evaluation metric, posing a risk of circularity; its significance relies entirely on the experimental setup of the ungrounded control, yet the details of this setup are inadequately explained in the main text. Finally, the related work section cites only 11 papers—omitting discussions of HNNs, Lagrangian Networks, E2C, PINNs, and literature on system identification or identifiability—making it difficult to pinpoint the method's true incremental contribution; moreover, the paper fails to address design trade-offs, such as whether the grounding mechanism might actively steer the latent state toward a solution compatible with an incorrect equation when the adequacy check detects a solver mismatch, or how such situations should be handled.
+
+Summary:
+See review part
+
+Strengths:
+The problem definition is clear and honest, and the methodological contributions offer genuine value. The authors distinguish between "predicting what happens" and "characterizing why it evolves" (L16–21) and explicitly propose a grounding criterion (L53–57) that is deliberately less stringent than "unique parameter recovery"—a refreshing display of sobriety in a literature often rife with overblown claims about "recovering mass" or "friction coefficients." The distinction between semantic and effective coordinates, along with the candid admission regarding the FetchPush task—where inferred coordinates explain the predictor state better than ground-truth mass or friction values ​​(1.535 vs. 6.984) (L90–96)—demonstrates rare academic integrity and avoids common pitfalls in the field.
+
+Weaknesses:
+W1. Severe mismatch between the scale of experiments and the core claims. The study relies on three toy-scale environments (256/512/8–64 episodes), a tiny-CNN encoder, only three random seeds, and no significance testing; there is no validation of downstream utility (e.g., planning, control, or sim-to-real transfer—a limitation the authors themselves acknowledge in lines 110–111). For a paper on world models, the complete absence of closed-loop evaluation means the value of "grounding" remains merely self-substantiated at the representation level—a stance difficult to justify at the NeurIPS main conference.
+
+W2. The method’s "ideal success path" failed to fully materialize in any of the environments. A breakdown reveals: (a) FetchPush—the grounding mechanism functioned as designed, yet the solver (point mass + linear friction) underperformed against the "persistence" baseline (0.483 vs. 0.411) even after oracle fitting; this implies grounding onto an incorrect set of equations, causing the central premise to fail. (b) PushT—the only environment yielding positive results; however, the inferred "effective dynamics" focused on the agent's PD gains (lines 86–87)—which are controller parameters rather than the underlying physical or contact dynamics—and the performance advantage over nominal parameters (0.208 vs. 0.220) fell within the standard deviation and held for only two out of three seeds; the only truly significant result was against the "shuffled" baseline (0.267). (c) CartPole—the only environment with an analytical six-parameter solver—performed worse than the "data floor" (nominal performance reached 0.007) across the 8–64 episode range. In short, the method lacked data where the solver was correct, while the solver itself was incorrect or inadequate where data was available.
+
+W3. Absence of key ablations and baselines (based on the main text). Co-training with α=0 vs. two-stage posterior fitting: The "Ungrounded 8.758" result in Table 1 suggests that latent representations trained solely with L_A are difficult to fit using a linear probe combined with a frozen solver. This serves as key evidence supporting the claim that a "shared trunk becomes more equation-compatible"—yet the paper lacks a much stronger control experiment: performing non-linear fitting of θ on the ungrounded model during testing. No results are reported regarding sensitivity to α, probe capacity (linear vs. MLP), pooling window sizes, or the "pre-action routing ablation" mentioned in Fig. 1 (which appears to be a mistaken reference, as this content does not actually appear in Section 3 of the main text). No experimental comparisons were made against GradSim-style direct system identification or PIWM [9] (conceptual distinctions were noted only in the citations). W4. Insufficient coverage of related work. The paper contains only 11 citations. Notable omissions include HNN (Greydanus et al. 2019), Lagrangian NNs (Cranmer et al. 2020), E2C/structured world models (Watter et al. 2015; Thomas et al.), PINNs, differentiable simulation (e.g., DiffTaichi), and literature on system identification and identifiability. Given this sparse citation density, it is difficult to assess the method's true incremental contribution within the field's lineage.
+
+W5. Failure to fully execute the self-defined evaluation protocol. Of the four criteria, neither the R² values ​​for semantic readout nor the quantitative results for multi-horizon rollouts appear in Table 1 or the main text; Fig. 3 presents only qualitative pixel-difference images without corresponding quantitative metrics. The authors established standards but reported only the subset of results favorable to their method (even though the reported figures themselves are accurate).
+
+W6. Risk of circularity regarding the headline metric. The most striking figure in the abstract—"8.758 → 0.752"—essentially represents the fitting error of Path B relative to Path A, where the training objective of Path B is precisely to fit Path A. This figure primarily demonstrates that the "probe + solver" combination can be optimized through co-training; however, the significance of this result hinges on a comparison with the ungrounded variant, and the experimental setup for this comparison is not adequately explained in the main text.
+
+Rating: 2: Weak Reject - interesting direction, but concerns outweigh the contribution in its current form
+Confidence: 3: High - I am familiar with the relevant literature and confident in my assessment
+Oral Recommendation: No - better suited to a poster
+
+
+
+The headline grounding evidence is the value of the training loss itself, one baseline number contradicts the main table, CartPole is four times worse than doing nothing, and the DINO-WM citation lists four authors who did not write it.
+Official Reviewby Reviewer WCaS20 Sept 2026, 14:07 (modified: 29 Sept 2026, 13:30)Program Chairs, Reviewers, AuthorsRevisions
+Review:
+Summary. PhysWM produces two next-state predictions from one action-conditioned latent. Path A is an ordinary learned decoder trained on dataset transitions. Path B reads a bounded low-capacity probe to a physics vector 
+ and pushes it through a frozen differentiable solver, regressing Path A's stop-gradient prediction rather than the dataset state. The claim is that this grounds the representation in a supplied equation family without any physical-parameter labels. Evaluation is on FetchPush, randomized PushT and CartPole, three seeds each.
+
+What I verified.
+
+References. Ten of eleven are correct. One is not:
+[11] is cited as "Gaoyue Zhou, Aldo Pacchiano, Ge Yang, Sergey Levine, and Deepak Pathak. Dino-wm: World models on pre-trained visual features enable zero-shot planning. arXiv:2411.04983". The actual author list on arXiv:2411.04983 is Gaoyue Zhou, Hengkai Pan, Yann LeCun and Lerrel Pinto. Four of the five listed authors did not write this paper, and the two names that are on it are missing. The identifier and title are right, so this is a fabricated author list rather than a fabricated paper, but four wrong authors on a five-name citation is not a typo.
+The other ten (World Models, Dreamer, DreamerV3, Hinton et al., BYOL, DINO, gradSim, Mao et al. arXiv:2412.12870, Diffusion Policy, DeepMind Control Suite) check out, and the annotated entries for [8] and [9] describe their content accurately.
+Numbers. Table 1's CartPole prediction row shows PhysWM at 0.792 against persistence at 0.199. Section 4's FetchPush persistence figure does not match Table 1, see weakness 2.
+Strengths.
+
+The architectural idea is clean and the stop-gradient direction is the right one. Making Path B chase the predictor's own belief rather than the dataset label means the physics path cannot drag the predictor toward a bad solver's fixed point through its target edge, while gradients still reach the shared trunk through the frozen solver. Figure 1 explains this well.
+The grounding criterion is stated honestly and weakly on purpose: a coordinate counts as grounded when reading it from the latent lets the fixed equations explain held-out dynamics better than a coordinate carrying no episode-specific information. The paper repeatedly refuses to call 
+ a recovered material parameter, distinguishes semantic parameters from effective coordinates, and says trajectories may identify only ratios such as stiffness over mass.
+The FetchPush solver-adequacy check is the paper's best piece of work and it is a negative result about the authors' own setup. Fitting a free parameter vector per episode directly still fails the adequacy check, and inferred variables then produce lower error than the true mass and friction (1.535 against 6.984), which is exactly what a probe compensating for a bad solver looks like. Reporting that, and drawing the correct conclusion from it, is good practice.
+The causal evaluation split (identifier sees only completed context transitions, metrics on later query transitions) is specified and appropriate.
+CartPole is reported as a failure rather than dropped.
+Weaknesses.
+
+The main grounding number is close to a tautology. "Equation grounding reduces teacher-matching error from 8.758 to 0.752" compares a model trained with 
+ against a model trained without it, evaluated on 
+. The quantity that improves is the objective that was added. An untrained Path B has no reason to match anything, so 8.758 is not a baseline, it is an initialisation. This is the abstract's second sentence of evidence and the first result in Section 4, and it establishes only that the optimiser worked. The claim the paper wants, that the shared latent supports an equation-based explanation, needs a control where 
+ is trained but the latent is uninformative: a shuffled-episode Path B on FetchPush, matching what is already done on PushT and CartPole. That control exists elsewhere in the paper and is missing exactly where the headline number is.
+Two different persistence baselines for FetchPush. Table 1 reports persistence at 0.648 plus or minus 0.037. Section 4 reports "fitted solver RMSE is 0.483, compared with 0.411 for persistence". Both are FetchPush prediction error against a persistence baseline, they differ by 58%, and nothing in the text says they are measured on different windows. If the second is the functional run (eight context plus seven rollout transitions), say so at the point of use; as printed, the paper contains two contradictory values for the same baseline.
+The evidence that survives is thin. Strip out the tautological FetchPush number and what remains is: PushT inferred beats shuffled at 0.208 against 0.267 over three seeds, and beats nominal in two of three; CartPole inferred beats shuffled at 0.311 plus or minus 0.155 against 0.339 plus or minus 0.107, which is well inside one standard deviation; and on PushT, Path A fails to beat persistence in one seed, so the predictive premise the whole method rests on does not hold in a third of the runs on the benchmark that supplies the main positive result.
+CartPole is not a data-floor diagnostic, it is a failure. PhysWM's prediction RMSE is 0.792 against persistence at 0.199, four times worse. Meanwhile nominal parameters reach 0.007 substitution RMSE against the inferred probe's 0.311, a factor of 44 in favour of just using the textbook constants. On the one environment with a genuinely adequate six-parameter analytic solver and known ground truth, the method is beaten by doing nothing and by not inferring anything.
+A degenerate metric is reported without comment. "Solver-space task success is 0.03125 for every parameter source". That is exactly 
+, identical across true parameters, inferred parameters, nominal constants and shuffled assignments. A success metric that returns the same value regardless of the input it is supposed to discriminate is not measuring anything, and the paper passes over it in half a clause.
+Essentially nothing is given for reproduction. No 
+, no learning rate, no optimiser, no encoder or predictor architecture beyond "tiny-CNN", no probe dimensionality, no bound function, no episode lengths beyond counts, no training budget, no code, no appendix. Three seeds and no hyperparameters means a reader cannot reproduce a single number, and for a method whose behaviour depends critically on the 
+-to-
+ balance 
+, omitting that constant is disqualifying on its own.
+Scope of the claim versus the evidence. The Limitations paragraph is candid ("limited to tiny-CNN diagnostics", the FetchPush solver "is inadequate even after oracle fitting", PushT "uses an approximate disc model for a T-shaped block", CartPole has "only small independent samples", no equation discovery, no planning, no sim-to-real). Taken together these say the paper has not demonstrated its title on any of its three environments. I would rather see the paper reframed around what it did establish, which is the solver-adequacy diagnostic and the effective-coordinate distinction.
+Questions for the authors.
+
+What is the shuffled-episode substitution result on FetchPush? Without it the 8.758 to 0.752 comparison carries no information.
+Which window produces the 0.411 FetchPush persistence figure, and why does it differ from Table 1's 0.648?
+What is 
+, and how sensitive is everything to it?
+Why is solver-space task success identically 
+ for every parameter source, including the true one?
+On CartPole, where the solver is adequate and labels exist, what does the supervised linear probe 
+ actually reach?
+Summary:
+PhysWM produces two next-state predictions from one action-conditioned latent. Path A is an ordinary learned decoder trained on dataset transitions. Path B reads a bounded low-capacity probe to a physics vector 
+ and pushes it through a frozen differentiable solver, regressing Path A's stop-gradient prediction rather than the dataset state. The claim is that this grounds the representation in a supplied equation family without any physical-parameter labels. Evaluation is on FetchPush, randomized PushT and CartPole, three seeds each.
+
+Strengths:
+The architectural idea is clean and the stop-gradient direction is the right one. Making Path B chase the predictor's own belief rather than the dataset label means the physics path cannot drag the predictor toward a bad solver's fixed point through its target edge, while gradients still reach the shared trunk through the frozen solver. Figure 1 explains this well.
+The grounding criterion is stated honestly and weakly on purpose: a coordinate counts as grounded when reading it from the latent lets the fixed equations explain held-out dynamics better than a coordinate carrying no episode-specific information. The paper repeatedly refuses to call 
+ a recovered material parameter, distinguishes semantic parameters from effective coordinates, and says trajectories may identify only ratios such as stiffness over mass.
+The FetchPush solver-adequacy check is the paper's best piece of work and it is a negative result about the authors' own setup. Fitting a free parameter vector per episode directly still fails the adequacy check, and inferred variables then produce lower error than the true mass and friction (1.535 against 6.984), which is exactly what a probe compensating for a bad solver looks like. Reporting that, and drawing the correct conclusion from it, is good practice.
+The causal evaluation split (identifier sees only completed context transitions, metrics on later query transitions) is specified and appropriate.
+CartPole is reported as a failure rather than dropped.
+Weaknesses:
+The main grounding number is close to a tautology. "Equation grounding reduces teacher-matching error from 8.758 to 0.752" compares a model trained with 
+ against a model trained without it, evaluated on 
+. The quantity that improves is the objective that was added. An untrained Path B has no reason to match anything, so 8.758 is not a baseline, it is an initialisation. This is the abstract's second sentence of evidence and the first result in Section 4, and it establishes only that the optimiser worked. The claim the paper wants, that the shared latent supports an equation-based explanation, needs a control where 
+ is trained but the latent is uninformative: a shuffled-episode Path B on FetchPush, matching what is already done on PushT and CartPole. That control exists elsewhere in the paper and is missing exactly where the headline number is.
+Two different persistence baselines for FetchPush. Table 1 reports persistence at 0.648 plus or minus 0.037. Section 4 reports "fitted solver RMSE is 0.483, compared with 0.411 for persistence". Both are FetchPush prediction error against a persistence baseline, they differ by 58%, and nothing in the text says they are measured on different windows. If the second is the functional run (eight context plus seven rollout transitions), say so at the point of use; as printed, the paper contains two contradictory values for the same baseline.
+The evidence that survives is thin. Strip out the tautological FetchPush number and what remains is: PushT inferred beats shuffled at 0.208 against 0.267 over three seeds, and beats nominal in two of three; CartPole inferred beats shuffled at 0.311 plus or minus 0.155 against 0.339 plus or minus 0.107, which is well inside one standard deviation; and on PushT, Path A fails to beat persistence in one seed, so the predictive premise the whole method rests on does not hold in a third of the runs on the benchmark that supplies the main positive result.
+CartPole is not a data-floor diagnostic, it is a failure. PhysWM's prediction RMSE is 0.792 against persistence at 0.199, four times worse. Meanwhile nominal parameters reach 0.007 substitution RMSE against the inferred probe's 0.311, a factor of 44 in favour of just using the textbook constants. On the one environment with a genuinely adequate six-parameter analytic solver and known ground truth, the method is beaten by doing nothing and by not inferring anything.
+A degenerate metric is reported without comment. "Solver-space task success is 0.03125 for every parameter source". That is exactly 
+, identical across true parameters, inferred parameters, nominal constants and shuffled assignments. A success metric that returns the same value regardless of the input it is supposed to discriminate is not measuring anything, and the paper passes over it in half a clause.
+Essentially nothing is given for reproduction. No 
+, no learning rate, no optimiser, no encoder or predictor architecture beyond "tiny-CNN", no probe dimensionality, no bound function, no episode lengths beyond counts, no training budget, no code, no appendix. Three seeds and no hyperparameters means a reader cannot reproduce a single number, and for a method whose behaviour depends critically on the 
+-to-
+ balance 
+, omitting that constant is disqualifying on its own.
+Scope of the claim versus the evidence. The Limitations paragraph is candid ("limited to tiny-CNN diagnostics", the FetchPush solver "is inadequate even after oracle fitting", PushT "uses an approximate disc model for a T-shaped block", CartPole has "only small independent samples", no equation discovery, no planning, no sim-to-real). Taken together these say the paper has not demonstrated its title on any of its three environments. I would rather see the paper reframed around what it did establish, which is the solver-adequacy diagnostic and the effective-coordinate distinction.
+Questions:
+What is the shuffled-episode substitution result on FetchPush? Without it the 8.758 to 0.752 comparison carries no information.
+Which window produces the 0.411 FetchPush persistence figure, and why does it differ from Table 1's 0.648?
+What is 
+, and how sensitive is everything to it?
+Why is solver-space task success identically 
+ for every parameter source, including the true one?
+On CartPole, where the solver is adequate and labels exist, what does the supervised linear probe 
+ actually reach?
+Rating: 2: Weak Reject - interesting direction, but concerns outweigh the contribution in its current form
+Confidence: 3: High - I am familiar with the relevant literature and confident in my assessment
+Oral Recommendation: No - better suited to a poster
+
+
+
+

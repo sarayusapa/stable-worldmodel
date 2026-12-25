@@ -1,0 +1,130 @@
+{
+ "task": "cartpole",
+ "wm": "ckpt/realwm/pldm_cartpole",
+ "tc_dir": "ckpt/realwm/tc_pldm_cartpole",
+ "seed": 0,
+ "episodes": 100,
+ "horizon": 10,
+ "tolerance": [
+  0.1,
+  0.3
+ ],
+ "theta_names": [
+  "cart_mass",
+  "pole_mass"
+ ],
+ "ctx": 8,
+ "theta_range": [
+  0.5,
+  2.0
+ ],
+ "ood": false,
+ "cem": {
+  "samples": 256,
+  "elites": 25,
+  "iters": 6
+ },
+ "probe_theta_r2": {
+  "cart_mass": 0.8986499203612545,
+  "pole_mass": -0.2782490866213809
+ },
+ "results": {
+  "frozen": {
+   "open": {
+    "success": 0.28,
+    "pos_err_median": 0.18723399361954318
+   },
+   "closed": {
+    "success": 0.74,
+    "pos_err_median": 0.013838627457160094
+   }
+  },
+  "control": {
+   "open": {
+    "success": 0.21,
+    "pos_err_median": 0.20455868753541653
+   },
+   "closed": {
+    "success": 0.72,
+    "pos_err_median": 0.016047975955555183
+   }
+  },
+  "probe": {
+   "open": {
+    "success": 0.54,
+    "pos_err_median": 0.08727935613924416
+   },
+   "closed": {
+    "success": 0.93,
+    "pos_err_median": 0.006685247838365951
+   }
+  },
+  "oracle": {
+   "open": {
+    "success": 0.57,
+    "pos_err_median": 0.07813297914163259
+   },
+   "closed": {
+    "success": 0.94,
+    "pos_err_median": 0.007864699774090655
+   }
+  },
+  "probe_minus_frozen": {
+   "open": {
+    "mean": 0.26,
+    "lo": 0.15,
+    "hi": 0.37,
+    "sig": true
+   },
+   "closed": {
+    "mean": 0.19,
+    "lo": 0.11,
+    "hi": 0.27,
+    "sig": true
+   }
+  },
+  "probe_minus_control": {
+   "open": {
+    "mean": 0.33,
+    "lo": 0.22,
+    "hi": 0.44,
+    "sig": true
+   },
+   "closed": {
+    "mean": 0.21,
+    "lo": 0.12,
+    "hi": 0.3,
+    "sig": true
+   }
+  },
+  "oracle_minus_probe": {
+   "open": {
+    "mean": 0.03,
+    "lo": -0.07,
+    "hi": 0.13,
+    "sig": false
+   },
+   "closed": {
+    "mean": 0.01,
+    "lo": -0.03,
+    "hi": 0.06,
+    "sig": false
+   }
+  },
+  "control_minus_frozen": {
+   "open": {
+    "mean": -0.07,
+    "lo": -0.18,
+    "hi": 0.03,
+    "sig": false
+   },
+   "closed": {
+    "mean": -0.02,
+    "lo": -0.1,
+    "hi": 0.06,
+    "sig": false
+   }
+  }
+ },
+ "seconds": 372.8
+}

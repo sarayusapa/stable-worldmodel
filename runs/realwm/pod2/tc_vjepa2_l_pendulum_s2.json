@@ -1,0 +1,78 @@
+{
+ "task": "pendulum",
+ "wm": "ckpt/realwm/vjepa2_l_pendulum",
+ "seed": 2,
+ "theta_names": [
+  "pole_mass",
+  "damping"
+ ],
+ "steps": 3000,
+ "horizon": 5,
+ "probe_r2_log_theta_val": {
+  "pole_mass": 0.15655821561813354,
+  "damping": 0.3602735996246338
+ },
+ "original": {
+  "err_1step": 0.2035111039876938,
+  "err_k": 0.2629281282424927
+ },
+ "control": {
+  "err_1step": 0.18918025493621826,
+  "err_k": 0.24609392881393433,
+  "rel_1step_vs_original": 0.9295819997787476,
+  "rel_k_vs_original": 0.93597412109375
+ },
+ "probe": {
+  "err_1step": 0.18520450592041016,
+  "err_k": 0.23293659090995789,
+  "rel_1step_vs_original": 0.9100462198257446,
+  "rel_k_vs_original": 0.8859325647354126,
+  "err_1step_theta_from_other_episode": 0.2066708505153656,
+  "err_k_theta_from_other_episode": 0.2792936861515045,
+  "control_minus_this_1step": {
+   "mean": 0.0039757292717695234,
+   "lo": -0.0015052900705486533,
+   "hi": 0.009175701193511488,
+   "sig": false
+  },
+  "control_minus_this_k": {
+   "mean": 0.013157302960753441,
+   "lo": 0.004144642215222121,
+   "hi": 0.02222933198697865,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.04635706976056099,
+   "lo": 0.03388812211714685,
+   "hi": 0.05863308066688479,
+   "sig": true
+  }
+ },
+ "oracle": {
+  "err_1step": 0.16702789068222046,
+  "err_k": 0.1851509064435959,
+  "rel_1step_vs_original": 0.8207311034202576,
+  "rel_k_vs_original": 0.7041882872581482,
+  "err_1step_theta_from_other_episode": 0.21201090514659882,
+  "err_k_theta_from_other_episode": 0.2918042242527008,
+  "control_minus_this_1step": {
+   "mean": 0.022152360081672668,
+   "lo": 0.018077642967924475,
+   "hi": 0.026378913428634406,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.06094300352036953,
+   "lo": 0.053717855779454114,
+   "hi": 0.06841696334443986,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.10665330871939659,
+   "lo": 0.09276089804805815,
+   "hi": 0.12093626579269767,
+   "sig": true
+  }
+ },
+ "seconds": 1874.0828258991241
+}

@@ -1,0 +1,78 @@
+{
+ "task": "cartpole",
+ "wm": "ckpt/realwm/pldm_cartpole",
+ "seed": 2,
+ "theta_names": [
+  "cart_mass",
+  "pole_mass"
+ ],
+ "steps": 6000,
+ "horizon": 5,
+ "probe_r2_log_theta_val": {
+  "cart_mass": 0.8853573799133301,
+  "pole_mass": -0.2504150867462158
+ },
+ "original": {
+  "err_1step": 0.03208383917808533,
+  "err_k": 0.2653697729110718
+ },
+ "control": {
+  "err_1step": 0.028976988047361374,
+  "err_k": 0.2879541218280792,
+  "rel_1step_vs_original": 0.9031646251678467,
+  "rel_k_vs_original": 1.0851051807403564
+ },
+ "probe": {
+  "err_1step": 0.018261319026350975,
+  "err_k": 0.15088261663913727,
+  "rel_1step_vs_original": 0.5691750049591064,
+  "rel_k_vs_original": 0.5685749650001526,
+  "err_1step_theta_from_other_episode": 0.04246094822883606,
+  "err_k_theta_from_other_episode": 0.387673556804657,
+  "control_minus_this_1step": {
+   "mean": 0.010715668750926853,
+   "lo": 0.008001518830074928,
+   "hi": 0.014516732244577725,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.13707150798290968,
+   "lo": 0.11996887547103688,
+   "hi": 0.15496039798343555,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.23679093247279526,
+   "lo": 0.20150439530285075,
+   "hi": 0.2746611817004159,
+   "sig": true
+  }
+ },
+ "oracle": {
+  "err_1step": 0.016332291066646576,
+  "err_k": 0.1183047667145729,
+  "rel_1step_vs_original": 0.5090503692626953,
+  "rel_k_vs_original": 0.445811003446579,
+  "err_1step_theta_from_other_episode": 0.04307547211647034,
+  "err_k_theta_from_other_episode": 0.3928496539592743,
+  "control_minus_this_1step": {
+   "mean": 0.012644695271737873,
+   "lo": 0.009735879927698988,
+   "hi": 0.01653071026294492,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.16964935468509793,
+   "lo": 0.15287820564908905,
+   "hi": 0.1877851066403091,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.2745448673143983,
+   "lo": 0.23946243362873793,
+   "hi": 0.31030802404880525,
+   "sig": true
+  }
+ },
+ "seconds": 240.61032676696777
+}

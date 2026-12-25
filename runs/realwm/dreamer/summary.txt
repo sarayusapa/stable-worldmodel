@@ -1,0 +1,17 @@
+
+===== runs/realwm/dreamer (12 groups)
+dreamer_cartpole                   [3] probe 0.025±0.000 default 0.1457 removed 83.057±0.080%  width 256
+dreamer_cartpolerand               [3] probe 0.102±0.002 default 0.1457 removed 29.794±1.550%  width 256
+dreamer_cartpoleshuf               [3] probe 0.125±0.001 default 0.1457 removed 13.905±0.360%  width 256
+dreamer_pendulum                   [3] probe 0.010±0.000 default 0.0442 removed 77.513±0.191%  width 256
+dreamer_pendulumrand               [3] probe 0.039±0.001 default 0.0442 removed 12.667±1.153%  width 256
+dreamer_pendulumshuf               [3] probe 0.048±0.000 default 0.0442 removed -7.826±0.826%  width 256
+dreamer_reacher                    [3] probe 0.077±0.000 default 0.2972 removed 74.224±0.081%  width 256
+dreamer_reacherrand                [3] probe 0.162±0.002 default 0.2972 removed 45.498±0.582%  width 256
+dreamer_reachershuf                [3] probe 0.256±0.001 default 0.2972 removed 13.989±0.233%  width 256
+use_dreamer_cartpole               [3] A R² θ | 3 frames {'cart_mass': 0.96, 'pole_mass': 0.04} | 9 frames {'cart_mass': 0.96, 'pole_mass': 0.06}
+                                        B resid: R²|x 0.344±0.011  θ-gain 0.068±0.003 (shuf -0.003±0.003) | truth θ-gain -0.003±0.005 | share of θ effect still in error 0.476
+use_dreamer_pendulum               [3] A R² θ | 3 frames {'pole_mass': 0.92, 'damping': 0.91} | 9 frames {'pole_mass': 0.91, 'damping': 0.9}
+                                        B resid: R²|x 0.189±0.006  θ-gain 0.096±0.009 (shuf 0.002±0.005) | truth θ-gain 0.004±0.020 | share of θ effect still in error 0.103±0.051
+use_dreamer_reacher                [3] A R² θ | 3 frames {'arm_mass': -0.04, 'hand_mass': 0.6, 'damping': 0.97} | 9 frames {'arm_mass': -0.13, 'hand_mass': 0.62, 'damping': 0.97}
+                                        B resid: R²|x 0.009±0.000  θ-gain -0.000±0.001 (shuf -0.000±0.001) | truth θ-gain 0.001±0.009 | share of θ effect still in error -0.008

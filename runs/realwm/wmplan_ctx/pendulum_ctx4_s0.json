@@ -1,0 +1,44 @@
+{
+ "task": "pendulum",
+ "wm": "ckpt/realwm/lewm_pendulum",
+ "tc_dir": "ckpt/realwm/tc_lewm_pendulum",
+ "seed": 0,
+ "episodes": 100,
+ "horizon": 10,
+ "tolerance": [
+  0.2,
+  1.0
+ ],
+ "theta_names": [
+  "pole_mass",
+  "damping"
+ ],
+ "ctx": 4,
+ "theta_range": [
+  0.5,
+  2.0
+ ],
+ "ood": false,
+ "cem": {
+  "samples": 256,
+  "elites": 25,
+  "iters": 6
+ },
+ "probe_theta_r2": {
+  "pole_mass": 0.5970829149240724,
+  "damping": 0.38952043608648446
+ },
+ "results": {
+  "probe": {
+   "open": {
+    "success": 0.17,
+    "pos_err_median": 0.6032886983688988
+   },
+   "closed": {
+    "success": 0.32,
+    "pos_err_median": 0.3223029807780593
+   }
+  }
+ },
+ "seconds": 91.0
+}

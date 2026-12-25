@@ -610,33 +610,269 @@ probe. Error, mean of 3 seeds, at 800 / 80 / 8 labelled episodes:
   paper must report direct fit as the stronger state-free method, or
   frame the probe as an amortised version of it.
 
-## 4. Summary (updated 2026-12-05, through E10)
-- **θ can be read from the latent of real, frozen world models with no θ
-  labels.** The fair probe cuts default-physics error by 30–67% on every
-  task and model. It matches a state-label probe on Pendulum and Reacher.
-- **It is real (E8):**
-  - An untrained encoder and scrambled time give no gain.
-  - A dummy parameter is recovered as 1.
-  - Without forces, mass scale is lost while the ratios are kept, as
-    physics predicts.
-  - Raw pixels give a third to half of LeWM's gain.
-- **It is robust (E9):**
-  - Works with 1 step of context, OOD θ, and unmodelled friction / delay
-    / motor strength (it absorbs motor strength into an effective θ).
-  - Holds over 7-step rollouts.
-  - More data closes the train/test gap.
-  - Weak spot: pixel noise.
-- **It is useful (E10):** planning with probe θ beats default θ on every
-  task (plan once), and on CartPole / Reacher (re-plan every step).
+### E11. Does extraction follow identifiability? (2026-12-11, v3 results; `scripts/realwm/identifiability.py`)
+- **Ran:** for each parameter, compared the Cramér-Rao bound with the
+  probe's R² of log θ.
+  - The bound is the best possible std of log θ from 8 context steps,
+    computed from the exact equation's Fisher information. Lower means
+    easier to infer.
+  - Spearman rank correlation, 20 model × task × parameter rows.
+- **Results:**
+  - Latent probe: Spearman −0.72 (all models); −0.75 (LeWM only, 7
+    parameters).
+  - Probe on true states: −0.91.
+  - Easiest: Reacher damping (bound 0.002, R² 0.94), CartPole cart mass
+    (0.005, 0.83).
+  - Hardest: CartPole pole mass (0.069, R² < 0), Reacher arm mass
+    (0.049, R² < 0).
+  - Outlier: Pendulum damping, which is read better (0.55) than its bound
+    predicts.
+- **Finding:** the probe reads best exactly the parameters that motion
+  reveals best. The ranking matches physics, which supports C2 (it is
+  physics, not a shortcut). All bounds are well below the prior spread of
+  log θ (0.40), so the unread parameters can be recovered in principle.
+  The mean-pooling probe is the limit, not the information.
+
+### E12. More world models: what puts θ in the latent? (2026-12-11, pod, 3 seeds; `runs/realwm/pod/`)
+- **Ran:** the same probe (controls.py, dummy on) on four new latents. Same
+  data (regenerated on the pod; identical θ and states).
+  - **V-JEPA 2-L:** frozen pretrained video encoder plus our trained
+    action-conditioned predictor. H and G are running.
+  - **PLDM:** LeWM's network trained with VCReg + temporal alignment
+    instead of SIGReg.
+  - **Autoencoder:** LeWM's encoder trained only to reconstruct frames, with
+    no dynamics.
+- **Results:** probe error on Pendulum / CartPole / Reacher. Default is
+  0.044 / 0.146 / 0.297.
+  - LeWM: 0.018 / 0.060 / 0.108 (E4 v3)
+  - PLDM: 0.025 / 0.075 / 0.155
+  - V-JEPA 2-L: 0.035 / 0.093 / 0.161
+  - V-JEPA 2-H: 0.035 / 0.095 / 0.174
+  - V-JEPA 2-G: 0.035 / 0.099 / 0.163
+  - (all 3 seeds; seed spread ≤ 0.001)
+  - Autoencoder: 0.044 / 0.093 / 0.149
+  - Raw 16×16 pixels: 0.034 / 0.111 / 0.189 (E8)
+  - Scrambled frames (all V-JEPA sizes): the gain disappears.
+    - Pendulum 0.046–0.048 (default 0.044)
+    - CartPole 0.136–0.140 (default 0.146)
+    - Reacher 0.259–0.265 (default 0.297)
+  - State-free (V-JEPA 2-L / H / G, Reacher): the probe gets 0.173 / 0.178
+    / 0.180; direct fit on decoded states gets 0.153 / 0.163 / 0.164. As
+    with LeWM (E10), direct fit is slightly better.
+  - Bigger V-JEPA 2 does not help: L ≈ H ≈ G on every task, all well behind
+    the small task-trained LeWM.
+- **Finding:**
+  - The task-trained predictive world model (LeWM) carries the most θ.
+  - Same network, other objective (PLDM): somewhat less.
+  - No prediction (autoencoder): nothing on Pendulum, and less than LeWM
+    elsewhere.
+  - A large generic pretrained encoder (V-JEPA 2-L) is about at pixel
+    level on Pendulum and CartPole.
+  - Learning to predict this system's dynamics is what makes θ readable;
+    scale and pretraining alone don't.
+  - Caveats:
+    - V-JEPA 2 uses 8×8-pooled tokens and a 6-layer predictor (not
+      Meta's 300M one).
+    - The autoencoder and pixels have no predictor, so they get no
+      "surprise" term.
+
+### B1. PhysVid (Zhan et al. 2025), their protocol (2026-12-11, 3 seeds; `scripts/bench/physvid.py`, `runs/bench/physvid/`)
+- **Ran:**
+  - Frozen encoders (V-JEPA 2 L/H/G, DINOv2-S); 16 frames, pooled tokens.
+  - An attentive readout trained with labels on 3000 synthetic training
+    videos.
+  - Abs = Pearson correlation on test1 (in-distribution), test2 (OOD)
+    and test3 (real).
+  - Rel = pair AUC.
+- **Results**, Pearson in-distribution / OOD:
+  - Viscosity: V-JEPA 2-L 0.98 / 0.81, H 0.97 / 0.85, DINOv2 0.96 / 0.71.
+    Real rel AUC 0.94 / 0.93 / 0.80.
+  - Friction: V-JEPA 2-L 0.83 / 0.66, H 0.82 / 0.69, DINOv2 0.20 / 0.14.
+    Real rel AUC 0.18 / 0.38 / 0.52 (inverted or chance).
+  - Elasticity: V-JEPA 2-L 0.80 / 0.62, H 0.83 / 0.62, DINOv2 0.64 / 0.36.
+  - Their V-JEPA 2 row:
+    - viscosity 0.98 / 0.69, real 0.61
+    - friction 0.87 / 0.56, real rel 0.48
+    - elasticity 0.89 / 0.65
+  - **We reproduce their protocol.**
+- **Finding:**
+  - Friction needs motion: the single-frame DINOv2 fails.
+  - Every model fails on real friction videos, as in their paper.
+
+### B2. PhysVid, label-free (our method) (2026-12-11; `scripts/bench/physvid_labelfree.py`, `runs/bench/physvid_lf/`)
+- **Ran:**
+  - The probe reads the same frozen features. It never sees a label.
+  - It is trained only so a simple equation reproduces the logged motion:
+    - friction: the sliding box's per-frame speed drops by k
+    - elasticity: rebound height = e² × drop height
+  - The elasticity training split has no simulator logs, so its heights
+    come from a point tracker run on the video (CoTracker tracks shipped
+    with PhysVid).
+- **Model selection without labels:** the probe's learning rate (1e-3,
+  3e-4 or 1e-4) is chosen by held-out *equation* error, never by labels.
+  (A first pass at a fixed 1e-3 failed on V-JEPA 2-G, 0.26; kept in
+  `runs/bench/physvid_lf_v1/`.)
+- **Results** (3 seeds; Pearson in-distribution / OOD; label-trained
+  readout from B1 in brackets):
+  - Friction:
+    - V-JEPA 2-L: 0.82 / 0.67 [0.83 / 0.66]
+    - V-JEPA 2-H: 0.83 / 0.67 [0.82 / 0.69]
+    - V-JEPA 2-G: 0.82 / 0.45 [0.79 / 0.66]
+    - DINOv2: 0.11 / 0.09 [0.20 / 0.14]
+    - Ceiling, k fitted from true states: 0.997.
+  - Elasticity:
+    - V-JEPA 2 L / H / G: 0.40 / 0.38 / 0.38 [0.80 / 0.83 / 0.81]
+    - DINOv2: 0.36 [0.64]
+    - Ceiling, restitution from true states: only 0.48 (Spearman 0.74).
+      The bounce equation is a loose stand-in for this label (MPM
+      stiffness), and training heights come from a noisy video tracker.
+  - Real friction (test3): unstable across seeds and models; no
+    conclusion.
+- **Finding:**
+  - Where the equation captures the property (friction, 0.99 from states),
+    label-free reading of frozen V-JEPA 2 (all sizes) matches a readout
+    trained with labels in-distribution (0.82–0.83).
+  - Where the equation is only a loose proxy (elasticity), label-free
+    reading is limited by the equation, not the latent.
+  - The probe is only as good as the equation it's trained through.
+
+### B3. Physion++ (Tung et al. 2023), their protocol (2026-12-11; `scripts/bench/physionpp.py`)
+- **Ran:**
+  - Frozen features of the clip before the cut.
+  - Logistic readout (C by 5-fold CV), trained on 800 readout trials.
+  - Tested on 768 trials: "will the target touch the zone?", balanced.
+- **Results**, accuracy (chance 0.50):
+  - V-JEPA 2-L: mass 0.57, friction 0.48, bounciness 0.51, deformability
+    0.59, all 0.51.
+  - DINOv2: about 0.50 everywhere.
+- **Finding:**
+  - Near chance, as reported in the Physion++ paper.
+  - Predicting an outcome that needs a hidden property is much harder
+    than reading the property. Cite as context.
+
+### B4. Real video, label-free (fix 1) (2026-12-11, omen, 3 seeds; `scripts/bench/track_friction.py`, `scripts/bench/physvid_real.py`)
+- **Problem:** every readout trained on simulated PhysVid videos fails on
+  the real friction clips (pair AUC 0.18–0.48, B1/B2; the PhysVid paper
+  gets 0.48 and fixes it with labelled real videos, 0.87).
+- **Ran:**
+  - **Measure state from the real video itself:**
+    - OpenCV optical flow (no install, no labels) tracks the sliding
+      object.
+    - Speed is in object-sizes per frame, so different camera distances
+      are comparable.
+  - **The label-free probe:**
+    - Trained on frozen V-JEPA 2-L features of the real "train" clips
+      (212; labels unused).
+    - Trained only so the tracked speeds follow s_{t+1} = s_t − k.
+    - Learning rate chosen by held-out equation error.
+  - **Test:** the 100 real test pairs.
+- **Results** (pair AUC; 0.5 = chance):
+  - Our probe, no labels: **0.93** (seeds 0.86 / 0.95 / 0.98).
+  - k measured directly from the tracks, no world model: 0.89.
+  - PhysVid paper, labelled real-video adaptation: 0.87.
+  - Readouts trained on simulated videos with labels: 0.18–0.48.
+- **Finding:**
+  - Without labels, reading friction from a frozen world-model latent
+    transfers to real video. It matches or beats labelled adaptation.
+  - The ingredient is measured state (tracking), which real video
+    provides.
+  - The probe edges out raw tracking, probably because it pools across
+    clips and smooths per-clip tracking noise.
+  - Caveats:
+    - 100 test pairs; wide seed spread.
+    - Only friction, one model (V-JEPA 2-L).
+    - The paper's 0.87 used their own readout and splits.
+
+### B5. Elasticity with the right equation (fix 2) (2026-12-11, omen, 3 seeds; `scripts/bench/physvid_elastic.py`)
+- **Problem:** B2's bounce-ratio equation tops out at 0.48 even from the
+  true states, so the label-free probe reached only about 0.38.
+- **Ran:**
+  - **A contact equation** while the ball is pressed into the floor:
+    Δv = −g − K·(depth) − C·v (spring K, damper C).
+  - **Equation variants** (spring + damper / spring only / damper only),
+    chosen by held-out one-step error on the states. No labels.
+  - **The probe:** frozen V-JEPA 2-L features; trained label-free on 70%
+    of PhysVid elasticity test1 (700 videos), tested on 300.
+- **Results** (Pearson with the label; 3 seeds):
+  - Equation selected: spring + damper in every seed. Held-out error
+    0.09, against 0.14 (spring only) and 3.99 (damper only).
+  - Direct fit of K from true states (ceiling): 0.95 (0.48 with the old
+    equation).
+  - Our probe, no labels: **0.69** (0.73 / 0.61 / 0.73).
+  - Readout trained with labels on the same 700 videos: 0.73 (0.68 /
+    0.72 / 0.80).
+- **Finding:**
+  - The elasticity gap in B2 came from the equation, not the latent.
+  - With an equation chosen without labels, label-free reading
+    approximately matches labelled reading.
+  - The "only as good as its equation" limit is real, but it can be
+    diagnosed and fixed without labels.
+
+### E13. Making the predictor use θ (fix 3) (2026-12-12, omen, 3 seeds; `scripts/realwm/theta_cond.py`, `runs/realwm/tc/`)
+- **Problem:** the latent carries θ, but LeWM's predictor ignores it on
+  Pendulum and CartPole (E3: predictions don't move with θ). The
+  submitted grounding method didn't fix this (E7).
+- **Ran:**
+  - Fine-tuned LeWM's predictor, encoder frozen, on cached latents.
+  - θ added to the action embedding through a zero-initialised MLP, so
+    training starts exactly at the original LeWM.
+  - Three variants, same steps and data:
+    - control: no θ
+    - probe: θ from our label-free probe, read from each episode's first
+      16 steps only
+    - oracle: true θ
+  - Graded on held-out episodes after step 16 (no overlap with the
+    probe's input): 1-step and 5-step autoregressive latent error,
+    relative to the untouched LeWM.
+  - "Uses θ" check: the same model given another episode's θ.
+- **Results** (relative error, 1-step / 5-step; 3 seeds):
+  - Pendulum: control 0.92 / 1.11, **probe 0.67 / 0.56**, oracle 0.07 /
+    0.08
+  - CartPole: control 1.06 / 1.16, **probe 0.73 / 0.51**, oracle 0.67 /
+    0.41
+  - Reacher: control 0.82 / 0.87, **probe 0.45 / 0.36**, oracle 0.19 /
+    0.10
+  - Probe beats control (bootstrap CI) in 9 / 9 runs.
+  - Another episode's θ raises the error in 9 / 9 runs, so the predictor
+    uses θ.
+  - An earlier pass let the probe see the whole episode (Pendulum probe
+    0.24 / 0.29). It was replaced by this strict version; the old runs
+    are in `runs/realwm/tc_v1/`.
+- **Finding:**
+  - World models see θ but don't use it. Feeding the probe's label-free
+    θ back as an input makes them use it.
+  - Multi-step prediction error falls about 2–3× on all three tasks.
+  - CartPole gets close to the true-θ ceiling. Pendulum and Reacher
+    leave room: their θ is harder to read from 8 steps (E9 context).
+
+## 4. Summary (updated 2026-12-12, through E13 and B1–B5)
+- **θ is in frozen world-model latents and readable without θ labels**
+  (E4, E8–E11):
+  - 30–67% below default physics.
+  - The controls pass.
+  - The ranking of parameters follows identifiability (E11).
+- **Robust and useful** (E9, E10): OOD θ, unmodelled physics, rollouts;
+  planning success up to +0.46.
+- **What puts θ there** (E12): learning this system's dynamics.
+  - LeWM beats PLDM, which beats V-JEPA 2 (L ≈ H ≈ G).
+  - A no-prediction autoencoder gains nothing on Pendulum.
+  - Scale and generic pretraining don't help.
+- **Recognised benchmarks** (B1–B5):
+  - PhysVid: label-free matches labelled readouts on friction, and on
+    elasticity once the equation is right.
+  - Real video: label-free AUC 0.93 via OpenCV tracking (labelled
+    adaptation 0.87).
+  - Physion++: everything near chance.
+- **See but don't use, and the fix** (E3, E7, E13):
+  - Predictors ignore θ, and grounding (claim B) doesn't change that.
+  - Feeding the probe's θ into the predictor cuts 5-step error 2–3×.
 - **Limits:**
-  - The world model's own predictions are a valid training target only
-    when they follow θ (Reacher only).
-  - In the state-free setting, direct fitting on decoded states matches
-    or beats the probe.
-  - Grounding the world model (claim B, E7) does nothing.
-- **LeWM > DINO-WM** everywhere once the probe is fair.
-- **Next:** V-JEPA 2 / V-JEPA 2-AC (pod), recognised benchmarks (PhysVid,
-  Physion++, Physics 101, comma2k19).
+  - The equation bounds the probe, but it can be chosen without labels
+    (B5).
+  - In the state-free setting, direct fitting on decoded states is as
+    good or better (E10).
+  - Pixel noise hurts.
+  - Only friction has been tested on real video.
 
 ## 5. Caveats
 - The decoded-state control uses state labels to train the decoder (the
@@ -645,8 +881,11 @@ probe. Error, mean of 3 seeds, at 800 / 80 / 8 labelled episodes:
   the old one significantly in all 24 runs. The off-the-shelf Reacher
   model's 3-seed mean is 0.100 (seed 0: 0.097).
 - The off-the-shelf LeWM has an unknown action normalisation.
-- One encoder size per family. Data scale was tested only with a frozen
-  world model (E9).
+- Data scale was tested only with a frozen world model (E9).
+- V-JEPA 2 runs use 8×8-pooled tokens and a 6-layer predictor, not Meta's
+  300M AC predictor (E12).
+- The PhysVid real-video comparison uses 100 test pairs; the paper's 0.87
+  used their own readout and splits (B4).
 - Planning (E10): on Reacher, the solver and MuJoCo disagree in 3–7% of
   episodes (joint-limit hits). The "fit" baseline in planning uses true
   measured states, so it is privileged.

@@ -1,0 +1,105 @@
+{
+ "task": "cartpole",
+ "wm": "lewm",
+ "feats": "feats/lewm_cartpole.npz",
+ "seed": 0,
+ "theta_names": [
+  "cart_mass",
+  "pole_mass"
+ ],
+ "latent_dim": 192,
+ "pcs": 192,
+ "resid_energy_in_pcs": 1.0000603199005127,
+ "A_availability_r2": {
+  "predictor_window_3f": [
+   -0.2615969181060791,
+   -0.4956308603286743
+  ],
+  "probe_window_9f": [
+   0.18089067935943604,
+   -0.26859724521636963
+  ]
+ },
+ "B_attribution": {
+  "resid": {
+   "mse_x": 2.164323329925537,
+   "mse_x_theta": 1.756341576576233,
+   "mse_x_theta_shuffled": 2.153980255126953,
+   "var": 2.0681118965148926,
+   "mean_sq": 2.0745902061462402,
+   "r2_given_x": -0.04652142524719238,
+   "theta_gain": 0.18850314617156982,
+   "theta_gain_shuffled": 0.004778921604156494,
+   "theta_gain_ci": {
+    "mean": 0.4079815846814641,
+    "lo": 0.38158174294541547,
+    "hi": 0.4349703602703687,
+    "sig": true
+   }
+  },
+  "truth": {
+   "mse_x": 17.604564666748047,
+   "mse_x_theta": 17.35308074951172,
+   "mse_x_theta_shuffled": 17.35175323486328,
+   "var": 64.73265838623047,
+   "mean_sq": 64.74317169189453,
+   "r2_given_x": 0.7280420064926147,
+   "theta_gain": 0.014285147190093994,
+   "theta_gain_shuffled": 0.014360547065734863,
+   "theta_gain_ci": {
+    "mean": 0.25148287653923035,
+    "lo": 0.08480849975453957,
+    "hi": 0.41738491888805523,
+    "sig": true
+   }
+  }
+ },
+ "B_resid_share_of_theta_effect": 1.6222975919605613,
+ "C_erasure": {
+  "rank": 2,
+  "pred_err_original": 2.072716236114502,
+  "pred_err_theta_erased": 13.376260757446289,
+  "pred_err_random_erased": 2.658740282058716,
+  "rel_theta_erased": 6.453493595123291,
+  "rel_random_erased": 1.282732367515564,
+  "theta_minus_random": {
+   "mean": 10.717520820099327,
+   "lo": 10.206199378303475,
+   "hi": 11.232128458405624,
+   "sig": true
+  },
+  "pred_shift_theta_erased": 11.25697135925293,
+  "pred_shift_random_erased": 0.5644034743309021,
+  "linear_r2_before": [
+   0.12154889106750488,
+   -0.016301751136779785
+  ],
+  "linear_r2_after": [
+   -0.001342177391052246,
+   -0.0009746551513671875
+  ],
+  "mlp_r2_before": [
+   0.08038920164108276,
+   -0.3478403091430664
+  ],
+  "mlp_r2_after": [
+   0.02881067991256714,
+   -0.4462156295776367
+  ]
+ },
+ "D_steering": {
+  "cart_mass": {
+   "pred_move_along_next_dir": 0.48505181074142456,
+   "true_move_per_std": 1.0096007585525513,
+   "ratio": 0.4804392158985138,
+   "history_shift_norm": 1.6529203653335571
+  },
+  "pole_mass": {
+   "pred_move_along_next_dir": 0.1079251691699028,
+   "true_move_per_std": 0.2896062433719635,
+   "ratio": 0.3726617395877838,
+   "history_shift_norm": 0.4808212220668793
+  }
+ },
+ "seconds": 38.3
+}

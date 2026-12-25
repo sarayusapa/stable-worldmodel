@@ -1,0 +1,78 @@
+{
+ "task": "pendulum",
+ "wm": "ckpt/realwm/lewm_pendulum",
+ "seed": 0,
+ "theta_names": [
+  "pole_mass",
+  "damping"
+ ],
+ "steps": 6000,
+ "horizon": 5,
+ "probe_r2_log_theta_val": {
+  "pole_mass": 0.6074744462966919,
+  "damping": 0.5067961812019348
+ },
+ "original": {
+  "err_1step": 0.05429546907544136,
+  "err_k": 0.20278839766979218
+ },
+ "control": {
+  "err_1step": 0.04770900681614876,
+  "err_k": 0.21062923967838287,
+  "rel_1step_vs_original": 0.8786922097206116,
+  "rel_k_vs_original": 1.0386651754379272
+ },
+ "probe": {
+  "err_1step": 0.03738973289728165,
+  "err_k": 0.11716492474079132,
+  "rel_1step_vs_original": 0.6886345148086548,
+  "rel_k_vs_original": 0.57776939868927,
+  "err_1step_theta_from_other_episode": 0.18325817584991455,
+  "err_k_theta_from_other_episode": 0.3810485005378723,
+  "control_minus_this_1step": {
+   "mean": 0.010319271233165637,
+   "lo": 0.0020683045102923643,
+   "hi": 0.018582517131755596,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.09346431033685804,
+   "lo": 0.07499070386681705,
+   "hi": 0.11271201103366912,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.2638836040906608,
+   "lo": 0.22648120092973112,
+   "hi": 0.30217494389787314,
+   "sig": true
+  }
+ },
+ "oracle": {
+  "err_1step": 0.0038646983448415995,
+  "err_k": 0.015099241398274899,
+  "rel_1step_vs_original": 0.07117902487516403,
+  "rel_k_vs_original": 0.07445811480283737,
+  "err_1step_theta_from_other_episode": 0.21986444294452667,
+  "err_k_theta_from_other_episode": 0.4024561941623688,
+  "control_minus_this_1step": {
+   "mean": 0.04384431031649001,
+   "lo": 0.037935664612276015,
+   "hi": 0.05058191358821933,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.1955299895722419,
+   "lo": 0.17942675934219732,
+   "hi": 0.21286498539708557,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.3873569166846573,
+   "lo": 0.3483446145001799,
+   "hi": 0.42700165496277626,
+   "sig": true
+  }
+ },
+ "seconds": 361.49379539489746
+}

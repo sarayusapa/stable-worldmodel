@@ -1,0 +1,78 @@
+{
+ "task": "cartpole",
+ "wm": "ckpt/realwm/pldm_cartpole",
+ "seed": 1,
+ "theta_names": [
+  "cart_mass",
+  "pole_mass"
+ ],
+ "steps": 6000,
+ "horizon": 5,
+ "probe_r2_log_theta_val": {
+  "cart_mass": 0.877992570400238,
+  "pole_mass": -0.2827568054199219
+ },
+ "original": {
+  "err_1step": 0.03208383917808533,
+  "err_k": 0.2653697729110718
+ },
+ "control": {
+  "err_1step": 0.029589686542749405,
+  "err_k": 0.2942562401294708,
+  "rel_1step_vs_original": 0.9222614169120789,
+  "rel_k_vs_original": 1.1088536977767944
+ },
+ "probe": {
+  "err_1step": 0.020116951316595078,
+  "err_k": 0.15620332956314087,
+  "rel_1step_vs_original": 0.6270119547843933,
+  "rel_k_vs_original": 0.5886251926422119,
+  "err_1step_theta_from_other_episode": 0.0435171015560627,
+  "err_k_theta_from_other_episode": 0.39607948064804077,
+  "control_minus_this_1step": {
+   "mean": 0.009472737277392299,
+   "lo": 0.0078013807793613525,
+   "hi": 0.011400236962013878,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.13805293150246142,
+   "lo": 0.1210009145392105,
+   "hi": 0.15547388590499758,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.2398761410918087,
+   "lo": 0.20360903480555864,
+   "hi": 0.27826000131084583,
+   "sig": true
+  }
+ },
+ "oracle": {
+  "err_1step": 0.018063969910144806,
+  "err_k": 0.12433850020170212,
+  "rel_1step_vs_original": 0.5630239248275757,
+  "rel_k_vs_original": 0.46854808926582336,
+  "err_1step_theta_from_other_episode": 0.04387551173567772,
+  "err_k_theta_from_other_episode": 0.40124741196632385,
+  "control_minus_this_1step": {
+   "mean": 0.011525717752519996,
+   "lo": 0.00981461513217073,
+   "hi": 0.013500853139383252,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.16991777477785944,
+   "lo": 0.15339485493348912,
+   "hi": 0.187278499788139,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.2769088994897902,
+   "lo": 0.2414188213334419,
+   "hi": 0.31363811092451216,
+   "sig": true
+  }
+ },
+ "seconds": 240.75893807411194
+}

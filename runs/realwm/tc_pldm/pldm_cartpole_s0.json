@@ -1,0 +1,78 @@
+{
+ "task": "cartpole",
+ "wm": "ckpt/realwm/pldm_cartpole",
+ "seed": 0,
+ "theta_names": [
+  "cart_mass",
+  "pole_mass"
+ ],
+ "steps": 6000,
+ "horizon": 5,
+ "probe_r2_log_theta_val": {
+  "cart_mass": 0.8771551847457886,
+  "pole_mass": -0.2507725954055786
+ },
+ "original": {
+  "err_1step": 0.03208383917808533,
+  "err_k": 0.2653697729110718
+ },
+ "control": {
+  "err_1step": 0.03023592196404934,
+  "err_k": 0.3008148968219757,
+  "rel_1step_vs_original": 0.9424034953117371,
+  "rel_k_vs_original": 1.1335687637329102
+ },
+ "probe": {
+  "err_1step": 0.01896085776388645,
+  "err_k": 0.13741165399551392,
+  "rel_1step_vs_original": 0.5909784436225891,
+  "rel_k_vs_original": 0.5178120136260986,
+  "err_1step_theta_from_other_episode": 0.04248635470867157,
+  "err_k_theta_from_other_episode": 0.3785249590873718,
+  "control_minus_this_1step": {
+   "mean": 0.011275064519140869,
+   "lo": 0.009238680540467612,
+   "hi": 0.01359016627643723,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.16340323798358442,
+   "lo": 0.1443577827680856,
+   "hi": 0.1823259280156344,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.24111327854916453,
+   "lo": 0.20319055465469138,
+   "hi": 0.2797328253574669,
+   "sig": true
+  }
+ },
+ "oracle": {
+  "err_1step": 0.01724935695528984,
+  "err_k": 0.10483245551586151,
+  "rel_1step_vs_original": 0.5376338362693787,
+  "rel_k_vs_original": 0.39504292607307434,
+  "err_1step_theta_from_other_episode": 0.04308072105050087,
+  "err_k_theta_from_other_episode": 0.38299715518951416,
+  "control_minus_this_1step": {
+   "mean": 0.01298656489001587,
+   "lo": 0.01087098088680068,
+   "hi": 0.015403470245888456,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.1959824330918491,
+   "lo": 0.17727985182916745,
+   "hi": 0.21532198091130703,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.2781647047773004,
+   "lo": 0.24119831235986203,
+   "hi": 0.315123866005335,
+   "sig": true
+  }
+ },
+ "seconds": 424.97329235076904
+}

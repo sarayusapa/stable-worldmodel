@@ -1,4 +1,4 @@
-# PhysWM: where everything stands (read this first; updated 2026-12-05)
+# PhysWM: where everything stands (read this first; updated 2026-12-12)
 
 This is the self-contained summary. The other notes have the details:
 - `notes/realwm-findings.md`: **main results.** Real world models (LeWM,
@@ -9,10 +9,10 @@ This is the self-contained summary. The other notes have the details:
   similar papers use, and the coverage plan.
 - `notes/bench-data.md`: which benchmark data has been downloaded, and
   where.
-- `notes/pod-plan.md`: the rented-pod plan (V-JEPA 2 / V-JEPA 2-AC and
-  benchmarks).
-- `scripts/realwm/README.md`: what each experiment script does and how
-  to run it.
+- `notes/pod-plan.md`: the rented-pod plan and what ran there (Dec 11).
+- `notes/paper-blueprint.md`: claims, motivation, evidence, outline.
+- `scripts/realwm/README.md`, `scripts/bench/README.md`: what each
+  experiment script does and how to run it.
 - Older (Nov 11–20, PokeWorld era):
   - `notes/COLLABORATOR-BRIEF.md`: onboarding brief.
   - `notes/gpu-findings.md`: every number from r1–r7.
@@ -27,45 +27,56 @@ This is the self-contained summary. The other notes have the details:
 
 ---
 
-## 0. Current state (2026-12-05)
+## 0. Current state (2026-12-12)
 
 - **Goal:** ICWM 2027 resubmission, deadline **Dec 22, 2026**.
 - **The paper makes one claim (claim A):** a world model trained on video
-  carries the scene's physical parameters θ (mass, damping) in its latent.
-  A small probe can read them with no θ labels, by asking which θ makes
-  the physics equation reproduce the observed motion.
-- **Claim B (the submitted method: grounding the world model through the
-  physics path) is dropped.** Tested directly on 2026-11-23: it changes
-  nothing a no-physics control doesn't also change (§14, findings E7).
-- **Evidence so far** (real MuJoCo Pendulum / CartPole / Reacher, frozen
-  LeWM and DINO-WM, 3 seeds; findings E4–E10):
-  - The probe cuts default-physics error by 30–67% on every task and
-    model.
-  - Controls pass:
-    - an untrained encoder and scrambled time give no gain
-    - a dummy parameter is recovered as its true value
-    - without forces, the overall mass scale is lost exactly as physics
-      predicts
-  - Raw pixels give a third to half of LeWM's gain. So: "world models
-    make θ 2–3× more extractable than pixels".
-  - The probe holds under:
-    - 1-step context
-    - θ outside the training range
-    - unmodelled friction, delay and motor strength
-    - 7-step rollouts
-    - more data, where the gap closes
-  - Weak spot: pixel noise.
-  - **Planning:** probe θ raises success over default θ by +0.11 to
-    +0.46 (plan once), and +0.18 to +0.20 on CartPole / Reacher
-    (re-plan every step).
-  - **Honest negative:** with no true states (state-free), fitting θ
-    directly on decoded states matches or beats the probe. There the
-    probe is only a faster shortcut.
-- **Next (see §9):**
-  - V-JEPA 2 and V-JEPA 2-AC on a rented pod (`notes/pod-plan.md`).
-  - Recognised benchmarks: PhysVid, Physion++, Physics 101, comma2k19.
-  - A real robot (SO-101 / YAM) later.
-  - JEPA runs go only on the pod, never on omen.
+  carries the scene's physical parameters θ (mass, damping, friction,
+  stiffness) in its latent. A small probe reads them with no θ labels, by
+  asking which θ makes a physics equation reproduce the observed motion.
+- **Claim B (the submitted grounding method) is dropped.** Tested Nov 23:
+  no effect beyond a no-physics control (E7).
+- **Evidence** (details in `notes/realwm-findings.md`):
+  1. **θ is in the latent** (dm_control, E4–E11):
+     - The probe cuts default-physics error 30–67%.
+     - Controls pass: untrained encoder, scrambled time, dummy parameter,
+       passive motion.
+     - Extraction follows identifiability (Spearman −0.75).
+     - Robust to OOD θ, unmodelled physics, short context. It helps
+       planning (+0.11 to +0.46 success).
+  2. **What puts it there: learning this system's dynamics, not scale**
+     (E12):
+     - LeWM (tiny, task-trained) is best everywhere.
+     - PLDM is a little worse.
+     - V-JEPA 2 L / H / G are all the same and near pixel level on
+       Pendulum and CartPole.
+     - A no-prediction autoencoder gets nothing on Pendulum.
+  3. **It holds on recognised benchmarks** (B1–B5):
+     - **PhysVid:** we reproduce their labelled protocol. Our label-free
+       probe matches labelled readouts on friction (0.82 vs 0.83) and,
+       with the right equation, on elasticity (0.69 vs 0.73).
+     - **Real video:** label-free probe AUC 0.93, against 0.87 for the
+       paper's labelled real-video adaptation. State comes from OpenCV
+       tracking.
+     - **Physion++:** every model near chance. Reading a property is
+       easier than using it to predict an outcome.
+  4. **Predictors see θ but don't use it, and feeding it back fixes that**
+     (E3, E13): giving LeWM's predictor the probe's θ cuts 5-step error
+     2–3× on all tasks (9 / 9 runs significant).
+- **Honest limits:**
+  - The probe is only as good as its equation, but the equation can be
+    chosen without labels (B5).
+  - Direct fitting on decoded states matches or beats the probe in the
+    state-free setting (E10).
+  - Pixel noise hurts.
+  - Only friction has been tested on real video.
+- **Next:** write the paper (`notes/paper-blueprint.md`). Optional: a real
+  robot.
+- **Rules:**
+  - JEPA runs only on a pod.
+  - omen: ≤ 2–3 jobs.
+  - Nothing heavy on the Mac.
+  - Copy everything off a pod before stopping it.
 
 ---
 
@@ -295,45 +306,38 @@ This is the self-contained summary. The other notes have the details:
   - small grounding gain after refinement (survives only under mismatch)
   - two synthetic benchmarks (PokeWorld, Pendulum); no real robot data
 
-## 9. To-do (updated 2026-12-05)
+## 9. To-do (updated 2026-12-12)
 
-**Done since Nov 20** (details in `notes/realwm-findings.md` E4–E10 and
-`notes/claim-stress-test.md`):
-- Real world models on real dm_control.
-- Fair probe (v3), attention probe (v4), overfitting check (v5),
-  state-free probe (v6).
-- Claim B grounding test (fails).
-- "Is it real?" controls.
-- Stress tests: context length, OOD θ, unmodelled physics, noise / dropped
-  frames, rollouts, data scale.
-- Planning test.
-- Direct-fit baseline.
-- Benchmark survey and dataset shortlist.
-- Partial benchmark download (`notes/bench-data.md`).
+**Done since Dec 5:**
+- Identifiability vs extraction (E11).
+- More world models (E12): V-JEPA 2 L / H / G, PLDM, a no-prediction
+  autoencoder.
+- PhysVid with labels (B1) and label-free (B2).
+- Physion++ (B3).
+- Real-video label-free (B4).
+- Elasticity contact equation (B5).
+- θ-conditioned predictor (E13).
 
 **Next, in priority order:**
-1. **Rent the pod and run `notes/pod-plan.md`:** V-JEPA 2 frozen
-   (L / H / g), then V-JEPA 2-AC trained on our tasks, with the full
-   pipeline.
-2. **Recognised benchmarks on the pod:** PhysVid (head-to-head with the
-   closest prior work), Physion++, Physics 101, comma2k19.
-3. **Remaining stress tests:**
-   - episode-recognition shortcut (item 4)
-   - identifiability vs extraction correlation (item 7)
-   - visual nuisance (item 14)
-   - contacts (item 21)
-4. **Paper rewrite around claim A:**
-   - Report the direct fit as the stronger state-free method, or frame
-     the probe as its amortised version.
+1. **Write the paper** around the four-part story in §0. Use the outline
+   and figure list in `notes/paper-blueprint.md`.
+2. **Optional, if time allows:**
+   - real-video elasticity / viscosity
+   - V-JEPA 2-H / G on real video
+   - the θ-conditioned predictor in planning
+   - item 14 (visual nuisance)
+   - a real-robot rig (SO-101 / YAM)
+3. **Paper housekeeping:**
    - Fix the DINO-WM citation (Zhou, Pan, LeCun, Pinto).
-   - Cite PhysVid, Physion++, AtariARI, Probe3D.
-5. **Optional:** SO-101 / YAM real-robot rig; Omnipush full data (only by
-   emailing the authors).
+   - Cite PhysVid, Physion++, AtariARI, Probe3D, APHYNITY, CoTracker
+     (not used: OpenCV tracking).
 
 **Rules:**
-- JEPA runs only on the pod.
+- JEPA runs only on a pod.
 - omen: ≤ 2–3 heavy jobs; kill only by specific PID.
 - No long jobs on the local Mac.
+- Copy everything off a pod before it's stopped (RunPod container disks
+  are wiped).
 
 ## 10. Logistics
 
@@ -341,9 +345,18 @@ This is the self-contained summary. The other notes have the details:
   README). Results as JSON in `runs/realwm/` (`ctrl/`, `ctrl2/`, `g/`,
   `plan/`, `v7/`). The data (`data/realwm/*.h5`), features and
   checkpoints are on omen only.
-- **Benchmark data:** partial download in
-  `/Users/sarayu/misstech/physwm-bench-data/` on the Mac (~25 GB,
-  stopped). To be moved to the pod.
+- **Pod results (Dec 11):** `runs/realwm/pod/` (dm_control, new world
+  models) and `runs/bench/` (PhysVid, Physion++). Logs in
+  `runs/logs_pod/`. Trained checkpoints in `ckpt_pod/` (local only,
+  git-ignored). The pod itself is gone.
+- **omen results (Dec 12):**
+  - `runs/realwm/tc/` (θ-conditioned predictor)
+  - `runs/bench/physvid_real/`, `runs/bench/physvid_el/`
+  - PhysVid real friction and elasticity test1 videos in
+    `~/sarayu/bench/physvid` on omen (5.2 GB)
+- **Benchmark data on the Mac:** partial download in
+  `/Users/sarayu/misstech/physwm-bench-data/` (~25 GB; not needed any
+  more).
 - **Code (older PokeWorld era):** branch `phy-wm`.
   - New scripts:
     - `scripts/eval/structure_map.py` (main experiment)
@@ -712,3 +725,22 @@ with a matched tiny_cnn run.
   - State-free setting: fitting θ directly on decoded states matches or
     beats the probe. The probe is an amortised shortcut, not the source
     of the gain.
+- **New world models (2026-12-11, pod, 3 seeds; E12):**
+  - Probe error, Pendulum / CartPole / Reacher:
+    - LeWM 0.018 / 0.060 / 0.108
+    - PLDM 0.025 / 0.075 / 0.155
+    - V-JEPA 2 L / H / G about 0.035 / 0.095 / 0.165
+    - no-prediction autoencoder 0.044 / 0.093 / 0.149
+    - pixels 0.034 / 0.111 / 0.189
+  - Learning this system's dynamics puts θ in the latent; scale doesn't.
+- **Benchmarks (2026-12-11/12; B1–B5):**
+  - PhysVid with labels reproduces their table.
+  - Label-free matches labelled on friction (0.82 vs 0.83) and, with a
+    spring-damper equation chosen without labels, on elasticity (0.69 vs
+    0.73).
+  - Real friction video, label-free, AUC 0.93 (paper's labelled
+    adaptation 0.87).
+  - Physion++: every model near chance.
+- **θ-conditioned predictor (2026-12-12; E13):** feeding the probe's θ
+  into LeWM's predictor cuts 5-step error 2–3× on all tasks. Another
+  episode's θ hurts, so the predictor uses it.

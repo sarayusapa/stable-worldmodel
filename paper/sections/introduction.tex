@@ -1,54 +1,97 @@
 \section{Introduction}
-\label{sec:introduction}
+\label{sec:intro}
 
-Self-supervised visual encoders \citep{caron2021dino,oquab2023dinov2,assran2023ijepa}
-produce representations good at recognition and forecasting, but
-nothing in a next-latent prediction loss asks the physical quantities
-generating that future, mass, drag, contact stiffness, gain, to become
-separable, linearly-readable directions. A latent world model can
-predict the next state of a physical system accurately while its
-latent carries almost no linearly-recoverable information about the
-parameters that produced the trajectory
-\citep{latent-wm-identifiability}: the model knows what happens next,
-not the physics of why, and has no reason to generalize when that
-physics changes. Labeling physical parameters and regressing them is
-the standard fix, but real video has no mass channel, and fitting a
-probe to a label tests recoverability, not whether the physics is what
-the model actually uses to predict. We want the second kind of
-evidence: parameters functionally responsible for a prediction the
-model already trusts, recovered without ever showing it a label.
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{\input{figures/teaser}}
+\caption{(a) Two Pendulum episodes that look the same in every frame
+but differ in bob mass. A frozen LeWM predicts nearly the same next
+latent for both (schematic; measured in \cref{sec:res-use}: the
+correlation between how the prediction moves and how the true next
+state moves with $\theta$ is $-0.01$). A probe on the same latent,
+trained without labels, tells them apart. (b) Adding the probe's
+$\that$ to the predictor's input and fine-tuning: 5-step latent error
+relative to the original model (dashed line at 1), mean of 3 seeds.
+Extra training alone (no $\theta$) does not help; the probe's estimate
+closes much of the gap to the true $\theta$.}
+\label{fig:teaser}
+\end{figure}
 
-\input{figures/overview}
+Self-supervised visual encoders learn strong high-level semantics
+\citep{caron2021dino,oquab2023dinov2,assran2025vjepa2} but underspecify
+the low-level abstractions that support them, a hierarchy that is tall
+but thin at the bottom. Physical parameters are a clear case. A
+pendulum with a heavier bob and one with a lighter bob look the same in
+every frame; they differ only in how they respond to a push. Latent
+world models, whether built on such encoders \citep{zhou2024dinowm}
+or trained end to end from pixels \citep{lewm2026,sobal2025pldm},
+predict the next state accurately, and yet their predictions barely move
+when the mass changes. On Pendulum, the correlation between how LeWM's
+prediction shifts with $\theta$ and how the true next state shifts is
+$-0.01$ (\cref{sec:res-use}). The model knows what happens next but not
+the physics of why it happens.
 
-Our approach uses the model against itself (\Cref{fig:overview}). A
-next-state predictor trained the ordinary way is, by construction, the
-most reliable signal available about what the model believes happens
-next. We add a second, low-capacity readout to the same latent
-emitting a physical parameter vector $\theta$, pass it through a
-frozen differentiable solver together with the current state and
-action, and train the result to match the predictor's own next-state
-prediction under a stop-gradient, never the dataset label. Because the
-solver is frozen and the probe near-capacity-free, the only way to
-reduce this loss is to make $\theta$ a physically meaningful
-explanation of a prediction the model was already making. This costs
-no physics annotation and is falsifiable: an inert $\theta$ should
-fail a shuffled-episode control. Our contributions:
+That observation has two readings. The physics may be missing from the
+model, so the bottom of the hierarchy is empty. Or it may be encoded
+in the latent and ignored by the predictor, so the bottom is filled and
+the top does not read it. The two call for different fixes, and
+prediction error cannot tell them apart. Our own starting point makes
+the question concrete: an earlier version of this work trained a world
+model through a physics path, using the model's own prediction as the
+target, and the predictions stayed exactly as insensitive to $\theta$
+as under a control with the same extra training (\cref{sec:res-use}).
 
-\begin{enumerate}[leftmargin=1.2em, itemsep=1pt, topsep=2pt]
-  \item A two-path world model where a latent predictor and a
-    physics-solver path read the same action-conditioned latent, the
-    physics path targeting the predictor's own stop-gradient output
-    (\Cref{sec:method}).
-  \item Three hand-derived, zero-parameter solvers spanning contact-rich
-    manipulation, contact-rich planar pushing with randomized physics,
-    and an analytic control task with no ground truth at all
-    (\Cref{sec:experimental-setup}), all on one consumer GPU.
-  \item A diagnosis of when the recipe's label-free signal is real:
-    consistent across all three benchmarks in a shuffled-episode
-    functional test, but not yet reflected in labeled $R^2$ against
-    true parameters at current episode budgets (\Cref{sec:results}).
-  \item A diagnosis of why identifiability claims are not safe without
-    checking solver adequacy first: an oracle-fit $\theta$ on Fetch
-    initially failed to beat persistence, traced to a $\theta$-independent
-    bug, not a modeling limitation (\Cref{sec:results}).
+Testing for the parameters directly is hard because they are rarely
+labelled. Physics probes for video models train readouts on simulator
+labels \citep{zhan2025physvid,tung2023physionpp}, and probes of world
+models read state rather than the parameters that govern how state
+evolves \citep{anand2019atariari,wmlearn2026rl}. Real video has
+neither kind of label. It does have motion, and motion can be measured.
+Our probe reads a frozen world model's latent and outputs parameters
+$\that$; a known differentiable equation turns $\that$, the state and
+the action into a predicted next state; and the probe is trained only
+so that this prediction matches the measured one (\cref{fig:method}).
+The probe is small and the equation is fixed, so the only way to lower
+the error is to output parameters that are physically meaningful. If it
+beats default physics, the latent carried this episode's $\theta$.
+
+It does. The probe removes 59--64\% of default-physics error on a
+task-trained world model, it fails where it should (untrained encoder,
+scrambled time), and it reads parameters in the order that the physics
+makes them identifiable. How much it finds depends on what the model
+learned. Generic pretrained encoders carry little: frozen V-JEPA~2
+sits near raw pixels on two of three systems and does not improve from
+L to G, while small models trained on the system's dynamics carry the
+most. Learning the dynamics fills the bottom of the hierarchy, and scale
+alone does not. The probe also works where labels are absent in
+practice. On PhysVid it matches readouts trained with labels, and on
+real friction video, with states from optical flow, it exceeds the
+benchmark's labelled real-video adaptation.
+
+So the bottom is filled and the top does not read it. Handing the
+probe's estimate back to the predictor as an input closes that gap:
+5-step prediction error falls two- to threefold, and giving the
+predictor another episode's estimate makes it worse, so the predictor
+now depends on $\theta$ (\cref{fig:teaser}).
+
+\paragraph{Contributions.}
+\begin{enumerate}[leftmargin=*, itemsep=1pt, topsep=2pt]
+\item A label-free physical probe for frozen world models, trained
+  through a differentiable equation on measured motion, with the
+  equation and the probe's hyperparameters chosen by held-out equation
+  error rather than labels (\cref{sec:method}).
+\item Evidence that the probe reads physics from motion: it fails on an
+  untrained encoder and on scrambled time, returns a dummy parameter at
+  its true value, recovers only parameter ratios from passive motion as
+  the physics predicts, and ranks parameters by their Cram\'er-Rao
+  identifiability (Spearman $-0.75$) (\cref{sec:res-in}).
+\item A comparison across seven latents showing that learning the
+  system's dynamics, not encoder scale, makes $\theta$ readable
+  (\cref{sec:res-what}).
+\item Label-free parameter reading on the PhysVid benchmark at the level
+  of labelled readouts, and on real friction video above the
+  benchmark's labelled adaptation (\cref{sec:res-bench}).
+\item The finding that predictors ignore the $\theta$ their latents
+  carry, and a fix: conditioning the predictor on the probe's estimate
+  cuts 5-step error two- to threefold (\cref{sec:res-use}).
 \end{enumerate}

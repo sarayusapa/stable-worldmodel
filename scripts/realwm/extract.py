@@ -61,12 +61,25 @@ def main():
         rows = lambda e: slice(int(O[e]), int(O[e] + T))  # noqa: E731
     act_rows = lambda e: slice(int(O[e]), int(O[e] + T))  # noqa: E731
     nrng = np.random.default_rng(1)
+    zc_path = os.path.join(args.wm, 'zcache.pt')
+    zc = None
+    if (os.path.exists(zc_path) and args.pixel_noise == 0 and args.drop_frames == 0
+            and args.max_episodes is None):
+        # frozen per-frame encoder: latents cached by train_wm.py; scrambling
+        # frames = permuting their cached latents. Identical to re-encoding.
+        zc = torch.load(zc_path)
+        if len(zc) != len(d['pixels']):
+            print(f'[extract] cache has {len(zc)} frames, data {len(d["pixels"])}: re-encoding')
+            zc = None
+        else:
+            print(f'[extract] using cached latents {zc_path}')
     Z, ZH = [], []
     t0 = time.time()
     with torch.no_grad(), torch.autocast('cuda', dtype=torch.bfloat16):
         for b in range(0, E, args.batch_episodes):
             eps = range(b, min(E, b + args.batch_episodes))
-            px = torch.stack([torch.from_numpy(d['pixels'][rows(e)]) for e in eps]).to(dev)
+            px = None if zc is not None else torch.stack(
+                [torch.from_numpy(d['pixels'][rows(e)]) for e in eps]).to(dev)
             if args.drop_frames > 0:
                 drop = torch.from_numpy(nrng.random((len(px), T)) < args.drop_frames)
                 drop[:, 0] = False
@@ -77,13 +90,20 @@ def main():
                 px = (px.float() + args.pixel_noise * torch.randn(
                     px.shape, device=dev, generator=g)).clamp(0, 255).to(torch.uint8)
             a = torch.stack([torch.from_numpy(act_n[act_rows(e)]) for e in eps]).to(dev)
-            z = wm.encode(px)
+            if zc is not None:
+                idx = [torch.as_tensor(rows(e) if args.shuffle_frames
+                                       else np.arange(int(O[e]), int(O[e] + T))) for e in eps]
+                z = torch.stack([zc[i] for i in idx]).to(dev).float()
+            else:
+                z = wm.encode(px)
             zh = wm.predict_next(z, a)
             Z.append(wm.pool(z).float().cpu().half())
             ZH.append(wm.pool(zh).float().cpu().half())
             if b % (20 * args.batch_episodes) == 0:
                 print(f'[extract] {b}/{E} {time.time() - t0:.0f}s', flush=True)
     Z, ZH = torch.cat(Z).numpy(), torch.cat(ZH).numpy()
+    if zc is not None and args.shuffle_frames:  # last user of the cache
+        os.remove(zc_path)
     tr, va = episode_split(E)
     shp = lambda k: d[k].reshape(E, T, *d[k].shape[1:])  # noqa: E731
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)

@@ -1,0 +1,324 @@
+\subsection*{Readable: \% of default-physics error removed}
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Probe, \% of default-physics error removed on held-out episodes (higher is better). Negative = worse than default physics.}
+\label{tab:d-readable}
+\begin{tabular}{lccc}
+\toprule
+Model & Pendulum & CartPole & Reacher \\
+\midrule
+Pixels & 24.0 {\tiny[22.7, 25.2]} & 24.1 {\tiny[23.1, 24.6]} & 36.6 {\tiny[35.7, 37.1]} \\
+LeWM & 59.8 {\tiny[59.2, 60.4]} & 58.7 {\tiny[58.4, 58.8]} & 63.3 {\tiny[62.8, 63.6]} \\
+\quad scrambled time & -14.0 {\tiny[-16.8, -12.0]} & -6.3 {\tiny[-8.3, -3.4]} & 10.0 {\tiny[9.3, 10.8]} \\
+\quad untrained & -0.8 {\tiny[-1.4, -0.4]} & -6.2 {\tiny[-8.6, -4.1]} & -2.0 {\tiny[-3.7, 0.0]} \\
+PLDM & 43.6 {\tiny[42.9, 44.7]} & 48.8 {\tiny[47.6, 50.5]} & 47.9 {\tiny[47.2, 49.1]} \\
+DINO-WM & 29.0 {\tiny[28.7, 29.4]} & 37.8 {\tiny[36.8, 38.3]} & 56.2 {\tiny[55.7, 56.5]} \\
+Dreamer & 77.5 {\tiny[77.3, 77.7]} & 83.1 {\tiny[83.0, 83.2]} & 74.2 {\tiny[74.1, 74.3]} \\
+\quad scrambled time & -7.8 {\tiny[-8.5, -6.7]} & 13.9 {\tiny[13.4, 14.2]} & 14.0 {\tiny[13.7, 14.3]} \\
+\quad untrained & 12.7 {\tiny[11.1, 13.7]} & 29.8 {\tiny[27.6, 30.9]} & 45.5 {\tiny[44.7, 46.2]} \\
+Sup. ViT-B & 29.2 {\tiny[27.9, 29.9]} & 30.3 {\tiny[29.6, 30.9]} & 52.3 {\tiny[51.4, 53.5]} \\
+\quad scrambled time & -18.6$^{n=1}$ & 4.0$^{n=1}$ & 7.4$^{n=1}$ \\
+V-JEPA 2-L & 20.7 {\tiny[20.6, 21.0]} & 36.5 {\tiny[36.1, 36.7]} & 45.7 {\tiny[45.1, 46.2]} \\
+\quad scrambled time & -8.7$^{n=1}$ & 6.4$^{n=1}$ & 12.2$^{n=1}$ \\
+V-JEPA 2-H & 20.6 {\tiny[20.4, 21.1]} & 34.8 {\tiny[34.5, 35.0]} & 41.4 {\tiny[40.7, 41.8]} \\
+\quad scrambled time & -4.1$^{n=1}$ & 4.7$^{n=1}$ & 10.8$^{n=1}$ \\
+V-JEPA 2-G & 19.7 {\tiny[19.4, 20.3]} & 31.9 {\tiny[31.5, 32.5]} & 45.1 {\tiny[44.7, 45.4]} \\
+\quad scrambled time & -- & 4.1$^{n=1}$ & 12.8$^{n=1}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Probe context length}
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{\% of default error removed when the probe sees $k$ transitions (8 = main setting).}
+\label{tab:d-ctx}
+\begin{tabular}{lccc}
+\toprule
+Model, context & Pendulum & CartPole & Reacher \\
+\midrule
+LeWM, 1 step & 13.9 {\tiny[12.9, 15.3]} & 13.8 {\tiny[12.7, 14.4]} & 26.2 {\tiny[25.2, 27.3]} \\
+LeWM, 2 steps & 30.5 {\tiny[30.3, 30.6]} & 26.6 {\tiny[25.4, 28.2]} & 40.1 {\tiny[39.1, 40.9]} \\
+LeWM, 4 steps & 46.0 {\tiny[45.5, 46.3]} & 48.4 {\tiny[48.3, 48.5]} & 52.7 {\tiny[52.3, 53.4]} \\
+LeWM, 8 steps & 59.8 {\tiny[59.2, 60.4]} & 58.7 {\tiny[58.4, 58.8]} & 63.3 {\tiny[62.8, 63.6]} \\
+\midrule
+PLDM, 1 step & 5.5 {\tiny[3.6, 7.0]} & 2.3 {\tiny[1.1, 4.1]} & 14.2 {\tiny[13.9, 14.7]} \\
+PLDM, 2 steps & 16.7 {\tiny[16.4, 16.8]} & 16.1 {\tiny[15.5, 16.5]} & 31.3 {\tiny[31.0, 31.5]} \\
+PLDM, 4 steps & 33.9 {\tiny[33.4, 34.4]} & 33.2 {\tiny[32.2, 33.9]} & 38.5 {\tiny[37.9, 39.6]} \\
+PLDM, 8 steps & 43.6 {\tiny[42.9, 44.7]} & 48.8 {\tiny[47.6, 50.5]} & 47.9 {\tiny[47.2, 49.1]} \\
+\midrule
+DINO-WM, 1 step & -6.6 {\tiny[-7.4, -6.1]} & -3.4 {\tiny[-3.9, -2.6]} & 13.3 {\tiny[11.6, 14.8]} \\
+DINO-WM, 2 steps & 3.9 {\tiny[1.3, 6.4]} & 3.8 {\tiny[2.2, 6.3]} & 30.9 {\tiny[29.8, 31.5]} \\
+DINO-WM, 4 steps & 18.9 {\tiny[18.0, 19.4]} & 18.4 {\tiny[17.5, 19.8]} & 44.5 {\tiny[44.0, 45.2]} \\
+DINO-WM, 8 steps & 29.0 {\tiny[28.7, 29.4]} & 37.8 {\tiny[36.8, 38.3]} & 56.2 {\tiny[55.7, 56.5]} \\
+\midrule
+Dreamer, 1 step & 72.4 {\tiny[72.1, 72.7]} & 73.8 {\tiny[73.7, 73.9]} & 71.6 {\tiny[71.3, 71.9]} \\
+Dreamer, 2 steps & 74.1 {\tiny[73.7, 74.4]} & 76.5 {\tiny[76.3, 77.0]} & 72.2 {\tiny[72.1, 72.3]} \\
+Dreamer, 4 steps & 76.1 {\tiny[76.0, 76.3]} & 80.2 {\tiny[80.1, 80.5]} & 72.8 {\tiny[72.7, 72.9]} \\
+Dreamer, 8 steps & 77.5 {\tiny[77.3, 77.7]} & 83.1 {\tiny[83.0, 83.2]} & 74.2 {\tiny[74.1, 74.3]} \\
+\midrule
+V-JEPA 2-L, 2 steps & 5.6 {\tiny[4.5, 6.5]} & 8.8 {\tiny[8.6, 9.2]} & 30.7 {\tiny[30.2, 31.3]} \\
+V-JEPA 2-L, 8 steps & 20.7 {\tiny[20.6, 21.0]} & 36.5 {\tiny[36.1, 36.7]} & 45.7 {\tiny[45.1, 46.2]} \\
+\midrule
+V-JEPA 2-H, 2 steps & 1.3 {\tiny[0.0, 2.3]} & 5.3 {\tiny[4.3, 6.6]} & 28.3 {\tiny[27.3, 29.1]} \\
+V-JEPA 2-H, 8 steps & 20.6 {\tiny[20.4, 21.1]} & 34.8 {\tiny[34.5, 35.0]} & 41.4 {\tiny[40.7, 41.8]} \\
+\midrule
+V-JEPA 2-G, 2 steps & -- & 4.3 {\tiny[4.1, 4.6]} & 30.7 {\tiny[29.6, 31.3]} \\
+V-JEPA 2-G, 8 steps & 19.7 {\tiny[19.4, 20.3]} & 31.9 {\tiny[31.5, 32.5]} & 45.1 {\tiny[44.7, 45.4]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Probe width (LeWM)}
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{\% of default error removed against probe hidden width (256 = main).}
+\label{tab:d-width}
+\begin{tabular}{lccc}
+\toprule
+Model, width & Pendulum & CartPole & Reacher \\
+\midrule
+LeWM, width 16 & 50.3 {\tiny[49.6, 51.0]} & 54.4 {\tiny[51.9, 57.2]} & 56.8 {\tiny[56.3, 57.7]} \\
+LeWM, width 64 & 54.6 {\tiny[54.1, 55.4]} & 57.2 {\tiny[57.0, 57.8]} & 59.4 {\tiny[59.0, 60.1]} \\
+LeWM, width 256 & 59.8 {\tiny[59.2, 60.4]} & 58.7 {\tiny[58.4, 58.8]} & 63.3 {\tiny[62.8, 63.6]} \\
+LeWM, width 1024 & 62.6 {\tiny[62.2, 63.0]} & 60.5 {\tiny[60.2, 60.6]} & 65.7 {\tiny[65.3, 66.4]} \\
+LeWM, width 4096 & 61.3 {\tiny[59.6, 62.4]} & 60.8 {\tiny[60.4, 61.6]} & 64.2 {\tiny[64.1, 64.3]} \\
+untrained LeWM, width 16 & -2.9 {\tiny[-3.6, -2.0]} & -11.4 {\tiny[-11.5, -11.2]} & -6.5 {\tiny[-11.0, -1.6]} \\
+untrained LeWM, width 64 & -5.3 {\tiny[-6.3, -3.7]} & -9.7 {\tiny[-10.5, -8.5]} & -5.8 {\tiny[-7.6, -3.9]} \\
+untrained LeWM, width 256 & -0.8 {\tiny[-1.4, -0.4]} & -6.2 {\tiny[-8.6, -4.1]} & -2.0 {\tiny[-3.7, 0.0]} \\
+untrained LeWM, width 1024 & 2.7 {\tiny[2.0, 3.2]} & -3.5 {\tiny[-3.7, -3.3]} & 1.0 {\tiny[-1.0, 2.4]} \\
+untrained LeWM, width 4096 & 4.2 {\tiny[2.6, 5.7]} & -2.6 {\tiny[-3.4, -1.5]} & 2.4 {\tiny[1.6, 3.5]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Layer-wise V-JEPA 2-L (encoder tokens only)}
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{\% of default error removed, probe on V-JEPA 2-L encoder tokens at each depth (no predictor term).}
+\label{tab:d-layers}
+\begin{tabular}{lccc}
+\toprule
+Layer (of 24) & Pendulum & CartPole & Reacher \\
+\midrule
+layer 4 & 2.2 {\tiny[1.0, 3.7]} & 5.0 {\tiny[4.5, 5.7]} & 32.3 {\tiny[31.6, 33.0]} \\
+layer 8 & 4.9 {\tiny[4.6, 5.0]} & 7.0 {\tiny[6.0, 8.0]} & 35.1 {\tiny[34.7, 35.4]} \\
+layer 12 & 5.6 {\tiny[4.2, 6.7]} & 4.7 {\tiny[4.1, 5.5]} & 35.0 {\tiny[34.8, 35.4]} \\
+layer 16 & 4.9 {\tiny[2.6, 7.1]} & 10.0 {\tiny[9.1, 10.7]} & 34.1 {\tiny[33.6, 35.0]} \\
+layer 20 & 6.2 {\tiny[5.9, 6.3]} & 10.8 {\tiny[9.7, 12.5]} & 35.9 {\tiny[35.5, 36.5]} \\
+layer 24 & 6.4 {\tiny[5.6, 7.0]} & 10.1 {\tiny[8.6, 11.5]} & 37.2 {\tiny[36.0, 37.8]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Attribution: does $\theta$ explain the predictor's error?}
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{\% of the frozen predictor's error explained by $\theta$ beyond its own input: true $\theta$ / $\theta$ of another episode (control).}
+\label{tab:d-attr}
+\begin{tabular}{lccc}
+\toprule
+Model & Pendulum & CartPole & Reacher \\
+\midrule
+LeWM & 19.0 {\tiny[17.7, 19.8]} / -0.0 {\tiny[-0.2, 0.2]} & 24.3 {\tiny[24.1, 24.6]} / -0.0 {\tiny[-0.2, 0.1]} & 7.5 {\tiny[7.0, 7.9]} / 0.0 {\tiny[-0.1, 0.1]} \\
+PLDM & -0.2 {\tiny[-0.2, -0.1]} / -0.0 {\tiny[-0.0, 0.0]} & 16.3 {\tiny[16.0, 16.8]} / -0.0 {\tiny[-0.0, -0.0]} & 1.2 {\tiny[1.2, 1.3]} / -0.0 {\tiny[-0.1, 0.0]} \\
+DINO-WM & 1.5 {\tiny[1.4, 1.6]} / -0.0 {\tiny[-0.1, 0.0]} & 0.1 {\tiny[0.1, 0.1]} / -0.1 {\tiny[-0.1, -0.0]} & 0.1 {\tiny[0.1, 0.1]} / -0.0 {\tiny[-0.1, 0.0]} \\
+Dreamer & 9.6 {\tiny[8.3, 10.3]} / 0.2 {\tiny[-0.6, 0.7]} & 6.8 {\tiny[6.5, 7.2]} / -0.3 {\tiny[-0.7, 0.1]} & -0.0 {\tiny[-0.1, 0.1]} / -0.0 {\tiny[-0.1, -0.0]} \\
+Sup. ViT-B & 0.0 {\tiny[-0.0, 0.0]} / -0.0 {\tiny[-0.1, 0.0]} & 0.0 {\tiny[-0.0, 0.0]} / 0.0 {\tiny[-0.0, 0.0]} & 0.0 {\tiny[-0.0, 0.1]} / -0.0 {\tiny[-0.1, 0.0]} \\
+V-JEPA 2-L & 0.1 {\tiny[0.0, 0.1]} / -0.0 {\tiny[-0.1, -0.0]} & 0.8 {\tiny[0.8, 0.9]} / -0.0 {\tiny[-0.1, -0.0]} & 0.1 {\tiny[0.0, 0.1]} / 0.0 {\tiny[-0.0, 0.0]} \\
+V-JEPA 2-H & 1.0 {\tiny[0.9, 1.2]} / 0.0 {\tiny[-0.0, 0.0]} & 0.0 {\tiny[0.0, 0.1]} / 0.0 {\tiny[0.0, 0.0]} & 0.0 {\tiny[0.0, 0.0]} / -0.0 {\tiny[-0.0, 0.0]} \\
+V-JEPA 2-G & -- / -- & 0.0 {\tiny[-0.0, 0.0]} / -0.0 {\tiny[-0.1, -0.0]} & 0.0 {\tiny[-0.0, 0.0]} / -0.0 {\tiny[-0.1, -0.0]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Steering: push along $\theta$ vs a random direction}
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Share of a one-sd latent shift carried into the next prediction.}
+\label{tab:d-steer}
+\begin{tabular}{lcc}
+\toprule
+Model, task, parameter & along $\theta$ & random (20 draws) \\
+\midrule
+LeWM, Pendulum, pole mass & 0.06 {\tiny[0.06, 0.06]} & 0.02 {\tiny[0.00, 0.03]} \\
+LeWM, Pendulum, damping & 0.10 {\tiny[0.10, 0.10]} & 0.01 {\tiny[0.00, 0.02]} \\
+LeWM, CartPole, cart mass & 0.52 {\tiny[0.52, 0.52]} & 0.25 {\tiny[0.24, 0.26]} \\
+LeWM, CartPole, pole mass & 0.40 {\tiny[0.40, 0.40]} & 0.27 {\tiny[0.25, 0.31]} \\
+LeWM, Reacher, arm mass & 0.30 {\tiny[0.30, 0.30]} & 0.19 {\tiny[0.18, 0.21]} \\
+LeWM, Reacher, hand mass & 0.33 {\tiny[0.33, 0.33]} & 0.21 {\tiny[0.20, 0.23]} \\
+LeWM, Reacher, damping & 0.28 {\tiny[0.28, 0.28]} & 0.19 {\tiny[0.15, 0.21]} \\
+PLDM, Pendulum, pole mass & 0.03 {\tiny[0.03, 0.03]} & 0.01 {\tiny[0.00, 0.01]} \\
+PLDM, Pendulum, damping & 0.04 {\tiny[0.04, 0.04]} & 0.00 {\tiny[0.00, 0.01]} \\
+PLDM, CartPole, cart mass & 0.26 {\tiny[0.26, 0.26]} & 0.13 {\tiny[0.12, 0.13]} \\
+PLDM, CartPole, pole mass & 0.22 {\tiny[0.22, 0.22]} & 0.12 {\tiny[0.12, 0.13]} \\
+PLDM, Reacher, arm mass & 0.26 {\tiny[0.26, 0.26]} & 0.09 {\tiny[0.08, 0.09]} \\
+PLDM, Reacher, hand mass & 0.18 {\tiny[0.18, 0.18]} & 0.10 {\tiny[0.10, 0.11]} \\
+PLDM, Reacher, damping & 0.19 {\tiny[0.19, 0.19]} & 0.09 {\tiny[0.07, 0.10]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{$\theta$ fix: 5-step and 1-step error relative to the original model}
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Error after fine-tuning divided by the original model (below 1 is better). ``beats'': probe $\theta$ significantly better than no-$\theta$ fine-tune (5-step, bootstrap). ``uses'': $\theta$ from another episode significantly worse.}
+\label{tab:d-fix}
+\begin{tabular}{lccccccc}
+\toprule
+Model, task & no $\theta$ (5) & probe (5) & true (5) & no $\theta$ (1) & probe (1) & beats & uses \\
+\midrule
+LeWM, Pendulum & 1.11 {\tiny[1.04, 1.17]} & 0.56 {\tiny[0.53, 0.58]} & 0.08 {\tiny[0.07, 0.11]} & 0.92 {\tiny[0.88, 0.96]} & 0.67 {\tiny[0.61, 0.72]} & 3/3 & 3/3 \\
+LeWM, CartPole & 1.16 {\tiny[1.06, 1.22]} & 0.51 {\tiny[0.44, 0.63]} & 0.41 {\tiny[0.33, 0.52]} & 1.06 {\tiny[0.97, 1.16]} & 0.73 {\tiny[0.61, 0.92]} & 3/3 & 3/3 \\
+LeWM, Reacher & 0.87 {\tiny[0.86, 0.90]} & 0.36 {\tiny[0.35, 0.37]} & 0.10 {\tiny[0.10, 0.11]} & 0.82 {\tiny[0.81, 0.83]} & 0.45 {\tiny[0.43, 0.47]} & 3/3 & 3/3 \\
+\midrule
+PLDM, Pendulum & 1.17 {\tiny[1.16, 1.18]} & 0.95 {\tiny[0.94, 0.97]} & 0.25 {\tiny[0.22, 0.27]} & 1.04 {\tiny[1.01, 1.07]} & 1.04 {\tiny[1.02, 1.05]} & 3/3 & 3/3 \\
+PLDM, CartPole & 1.11 {\tiny[1.09, 1.13]} & 0.56 {\tiny[0.52, 0.59]} & 0.44 {\tiny[0.40, 0.47]} & 0.92 {\tiny[0.90, 0.94]} & 0.60 {\tiny[0.57, 0.63]} & 3/3 & 3/3 \\
+PLDM, Reacher & 1.05 {\tiny[1.05, 1.06]} & 0.68 {\tiny[0.67, 0.68]} & 0.19 {\tiny[0.18, 0.21]} & 1.09 {\tiny[1.08, 1.10]} & 0.71 {\tiny[0.70, 0.72]} & 3/3 & 3/3 \\
+\midrule
+DINO-WM, Pendulum & 0.86 {\tiny[0.84, 0.87]} & 0.73 {\tiny[0.69, 0.76]} & 0.43 {\tiny[0.35, 0.51]} & 0.76 {\tiny[0.75, 0.78]} & 0.72 {\tiny[0.71, 0.74]} & 3/3 & 3/3 \\
+DINO-WM, CartPole & 0.93 {\tiny[0.89, 0.96]} & 0.77 {\tiny[0.74, 0.79]} & 0.75 {\tiny[0.72, 0.78]} & 0.81 {\tiny[0.80, 0.81]} & 0.76 {\tiny[0.76, 0.76]} & 3/3 & 3/3 \\
+DINO-WM, Reacher & 0.98 {\tiny[0.97, 1.00]} & 0.77 {\tiny[0.76, 0.78]} & 0.65 {\tiny[0.63, 0.67]} & 0.92 {\tiny[0.91, 0.92]} & 0.80 {\tiny[0.79, 0.81]} & 3/3 & 3/3 \\
+\midrule
+V-JEPA 2-L, Pendulum & 0.96 {\tiny[0.94, 1.00]} & 0.91 {\tiny[0.89, 0.94]} & 0.74 {\tiny[0.70, 0.80]} & 0.94 {\tiny[0.93, 0.96]} & 0.91 {\tiny[0.91, 0.92]} & 2/3 & 3/3 \\
+V-JEPA 2-L, CartPole & 1.02 {\tiny[0.99, 1.06]} & 0.88 {\tiny[0.84, 0.91]} & 0.86 {\tiny[0.82, 0.89]} & 0.92 {\tiny[0.91, 0.93]} & 0.88 {\tiny[0.88, 0.89]} & 3/3 & 3/3 \\
+V-JEPA 2-L, Reacher & 0.99 {\tiny[0.98, 1.01]} & 0.84 {\tiny[0.84, 0.85]} & 0.79 {\tiny[0.79, 0.80]} & 0.98 {\tiny[0.97, 0.98]} & 0.90 {\tiny[0.90, 0.91]} & 3/3 & 3/3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Planning through the world model (success rate, executed in MuJoCo)}
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Planning success, re-plan every step (100 episodes per run). Context rows report only the probe-conditioned model where the others were not re-run.}
+\label{tab:d-plan-closed}
+\begin{tabular}{lcccc}
+\toprule
+Model, setting, task & frozen & no $\theta$ & probe $\theta$ & true $\theta$ \\
+\midrule
+LeWM, in range, Pendulum & 0.28 {\tiny[0.26, 0.31]} & 0.25 {\tiny[0.23, 0.29]} & 0.33 {\tiny[0.31, 0.35]} & 0.34 {\tiny[0.32, 0.36]} \\
+LeWM, in range, CartPole & 0.74 {\tiny[0.69, 0.78]} & 0.73 {\tiny[0.67, 0.79]} & 0.92 {\tiny[0.91, 0.93]} & 0.94 {\tiny[0.93, 0.97]} \\
+LeWM, in range, Reacher & 0.63 {\tiny[0.63, 0.64]} & 0.67 {\tiny[0.64, 0.68]} & 0.85 {\tiny[0.82, 0.87]} & 0.86 {\tiny[0.85, 0.87]} \\
+\midrule
+LeWM, out of range, Pendulum & 0.21 {\tiny[0.19, 0.22]} & 0.20 {\tiny[0.19, 0.22]} & 0.25 {\tiny[0.23, 0.27]} & 0.30 {\tiny[0.26, 0.35]} \\
+LeWM, out of range, CartPole & 0.43 {\tiny[0.36, 0.48]} & 0.46 {\tiny[0.42, 0.52]} & 0.70 {\tiny[0.69, 0.71]} & 0.87 {\tiny[0.82, 0.91]} \\
+LeWM, out of range, Reacher & 0.23 {\tiny[0.21, 0.24]} & 0.27 {\tiny[0.26, 0.27]} & 0.40 {\tiny[0.30, 0.46]} & 0.63 {\tiny[0.56, 0.68]} \\
+\midrule
+LeWM, probe ctx 2, Pendulum & -- & -- & 0.32 {\tiny[0.30, 0.35]} & -- \\
+LeWM, probe ctx 2, CartPole & -- & -- & 0.87 {\tiny[0.83, 0.90]} & -- \\
+LeWM, probe ctx 2, Reacher & -- & -- & 0.75 {\tiny[0.73, 0.78]} & -- \\
+\midrule
+LeWM, probe ctx 4, Pendulum & -- & -- & 0.32 {\tiny[0.30, 0.35]} & -- \\
+LeWM, probe ctx 4, CartPole & -- & -- & 0.90 {\tiny[0.86, 0.96]} & -- \\
+LeWM, probe ctx 4, Reacher & -- & -- & 0.84 {\tiny[0.81, 0.86]} & -- \\
+\midrule
+LeWM, $\theta$-model seeds 1,2, Pendulum & 0.29 {\tiny[0.26, 0.31]}$^{n=2}$ & 0.25 {\tiny[0.23, 0.27]}$^{n=2}$ & 0.33 {\tiny[0.31, 0.35]}$^{n=2}$ & 0.34 {\tiny[0.32, 0.36]}$^{n=2}$ \\
+LeWM, $\theta$-model seeds 1,2, CartPole & 0.73 {\tiny[0.69, 0.78]}$^{n=2}$ & 0.77 {\tiny[0.72, 0.81]}$^{n=2}$ & 0.92 {\tiny[0.91, 0.92]}$^{n=2}$ & 0.96 {\tiny[0.95, 0.97]}$^{n=2}$ \\
+LeWM, $\theta$-model seeds 1,2, Reacher & 0.64 {\tiny[0.63, 0.64]}$^{n=2}$ & 0.70 {\tiny[0.67, 0.73]}$^{n=2}$ & 0.86 {\tiny[0.85, 0.88]}$^{n=2}$ & 0.90 {\tiny[0.89, 0.90]}$^{n=2}$ \\
+\midrule
+PLDM, in range, Pendulum & 0.27 {\tiny[0.26, 0.28]} & 0.22 {\tiny[0.20, 0.26]} & 0.32 {\tiny[0.30, 0.34]} & 0.31 {\tiny[0.29, 0.33]} \\
+PLDM, in range, CartPole & 0.70 {\tiny[0.67, 0.74]} & 0.70 {\tiny[0.67, 0.72]} & 0.93 {\tiny[0.92, 0.93]} & 0.94 {\tiny[0.93, 0.94]} \\
+PLDM, in range, Reacher & 0.57 {\tiny[0.55, 0.61]} & 0.58 {\tiny[0.52, 0.62]} & 0.72 {\tiny[0.69, 0.75]} & 0.78 {\tiny[0.74, 0.83]} \\
+\midrule
+PLDM, out of range, Pendulum & 0.18 {\tiny[0.15, 0.20]} & 0.17 {\tiny[0.15, 0.18]} & 0.24 {\tiny[0.21, 0.26]} & 0.28 {\tiny[0.25, 0.33]} \\
+PLDM, out of range, CartPole & 0.42 {\tiny[0.37, 0.49]} & 0.44 {\tiny[0.42, 0.47]} & 0.66 {\tiny[0.64, 0.67]} & 0.78 {\tiny[0.75, 0.82]} \\
+PLDM, out of range, Reacher & 0.17 {\tiny[0.14, 0.19]} & 0.23 {\tiny[0.19, 0.26]} & 0.36 {\tiny[0.32, 0.39]} & 0.50 {\tiny[0.45, 0.52]} \\
+\midrule
+PLDM, probe ctx 2, Pendulum & -- & -- & 0.32 {\tiny[0.29, 0.34]} & -- \\
+PLDM, probe ctx 2, CartPole & -- & -- & 0.88 {\tiny[0.84, 0.93]} & -- \\
+PLDM, probe ctx 2, Reacher & -- & -- & 0.62 {\tiny[0.60, 0.66]} & -- \\
+\midrule
+PLDM, probe ctx 4, Pendulum & -- & -- & 0.31 {\tiny[0.29, 0.35]} & -- \\
+PLDM, probe ctx 4, CartPole & -- & -- & 0.92 {\tiny[0.90, 0.94]} & -- \\
+PLDM, probe ctx 4, Reacher & -- & -- & 0.68 {\tiny[0.64, 0.72]} & -- \\
+\midrule
+PLDM, $\theta$-model seeds 1,2, Pendulum & 0.27 {\tiny[0.26, 0.28]}$^{n=2}$ & 0.21 {\tiny[0.21, 0.22]}$^{n=2}$ & 0.31 {\tiny[0.29, 0.33]}$^{n=2}$ & 0.32 {\tiny[0.29, 0.34]}$^{n=2}$ \\
+PLDM, $\theta$-model seeds 1,2, CartPole & 0.69 {\tiny[0.67, 0.70]}$^{n=2}$ & 0.71 {\tiny[0.69, 0.73]}$^{n=2}$ & 0.92 {\tiny[0.92, 0.92]}$^{n=2}$ & 0.94 {\tiny[0.93, 0.94]}$^{n=2}$ \\
+PLDM, $\theta$-model seeds 1,2, Reacher & 0.58 {\tiny[0.55, 0.61]}$^{n=2}$ & 0.57 {\tiny[0.54, 0.61]}$^{n=2}$ & 0.72 {\tiny[0.72, 0.73]}$^{n=2}$ & 0.78 {\tiny[0.74, 0.83]}$^{n=2}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Planning success, open loop (100 episodes per run). Context rows report only the probe-conditioned model where the others were not re-run.}
+\label{tab:d-plan-open}
+\begin{tabular}{lcccc}
+\toprule
+Model, setting, task & frozen & no $\theta$ & probe $\theta$ & true $\theta$ \\
+\midrule
+LeWM, in range, Pendulum & 0.14 {\tiny[0.13, 0.14]} & 0.12 {\tiny[0.11, 0.13]} & 0.19 {\tiny[0.18, 0.20]} & 0.18 {\tiny[0.16, 0.20]} \\
+LeWM, in range, CartPole & 0.26 {\tiny[0.23, 0.29]} & 0.17 {\tiny[0.13, 0.20]} & 0.35 {\tiny[0.30, 0.40]} & 0.30 {\tiny[0.29, 0.30]} \\
+LeWM, in range, Reacher & 0.17 {\tiny[0.11, 0.21]} & 0.14 {\tiny[0.10, 0.18]} & 0.43 {\tiny[0.38, 0.46]} & 0.81 {\tiny[0.80, 0.81]} \\
+\midrule
+LeWM, out of range, Pendulum & 0.07 {\tiny[0.05, 0.08]} & 0.08 {\tiny[0.07, 0.08]} & 0.13 {\tiny[0.13, 0.13]} & 0.20 {\tiny[0.18, 0.22]} \\
+LeWM, out of range, CartPole & 0.10 {\tiny[0.06, 0.13]} & 0.08 {\tiny[0.05, 0.10]} & 0.26 {\tiny[0.19, 0.29]} & 0.28 {\tiny[0.24, 0.32]} \\
+LeWM, out of range, Reacher & 0.06 {\tiny[0.05, 0.07]} & 0.06 {\tiny[0.06, 0.07]} & 0.13 {\tiny[0.10, 0.16]} & 0.38 {\tiny[0.36, 0.40]} \\
+\midrule
+LeWM, probe ctx 2, Pendulum & -- & -- & 0.17 {\tiny[0.16, 0.18]} & -- \\
+LeWM, probe ctx 2, CartPole & -- & -- & 0.27 {\tiny[0.22, 0.34]} & -- \\
+LeWM, probe ctx 2, Reacher & -- & -- & 0.30 {\tiny[0.28, 0.33]} & -- \\
+\midrule
+LeWM, probe ctx 4, Pendulum & -- & -- & 0.18 {\tiny[0.17, 0.19]} & -- \\
+LeWM, probe ctx 4, CartPole & -- & -- & 0.30 {\tiny[0.27, 0.33]} & -- \\
+LeWM, probe ctx 4, Reacher & -- & -- & 0.41 {\tiny[0.35, 0.47]} & -- \\
+\midrule
+LeWM, $\theta$-model seeds 1,2, Pendulum & 0.14 {\tiny[0.14, 0.14]}$^{n=2}$ & 0.13 {\tiny[0.12, 0.14]}$^{n=2}$ & 0.17 {\tiny[0.17, 0.17]}$^{n=2}$ & 0.18 {\tiny[0.18, 0.19]}$^{n=2}$ \\
+LeWM, $\theta$-model seeds 1,2, CartPole & 0.28 {\tiny[0.27, 0.29]}$^{n=2}$ & 0.19 {\tiny[0.17, 0.21]}$^{n=2}$ & 0.34 {\tiny[0.30, 0.39]}$^{n=2}$ & 0.43 {\tiny[0.32, 0.54]}$^{n=2}$ \\
+LeWM, $\theta$-model seeds 1,2, Reacher & 0.16 {\tiny[0.11, 0.21]}$^{n=2}$ & 0.16 {\tiny[0.15, 0.18]}$^{n=2}$ & 0.48 {\tiny[0.48, 0.48]}$^{n=2}$ & 0.78 {\tiny[0.74, 0.81]}$^{n=2}$ \\
+\midrule
+PLDM, in range, Pendulum & 0.11 {\tiny[0.09, 0.13]} & 0.13 {\tiny[0.12, 0.14]} & 0.16 {\tiny[0.15, 0.17]} & 0.17 {\tiny[0.15, 0.19]} \\
+PLDM, in range, CartPole & 0.25 {\tiny[0.21, 0.28]} & 0.19 {\tiny[0.16, 0.21]} & 0.45 {\tiny[0.35, 0.54]} & 0.49 {\tiny[0.43, 0.57]} \\
+PLDM, in range, Reacher & 0.12 {\tiny[0.03, 0.18]} & 0.15 {\tiny[0.11, 0.20]} & 0.34 {\tiny[0.28, 0.38]} & 0.73 {\tiny[0.73, 0.74]} \\
+\midrule
+PLDM, out of range, Pendulum & 0.08 {\tiny[0.05, 0.11]} & 0.06 {\tiny[0.04, 0.08]} & 0.12 {\tiny[0.10, 0.13]} & 0.19 {\tiny[0.17, 0.23]} \\
+PLDM, out of range, CartPole & 0.11 {\tiny[0.02, 0.17]} & 0.09 {\tiny[0.07, 0.11]} & 0.26 {\tiny[0.22, 0.32]} & 0.30 {\tiny[0.29, 0.31]} \\
+PLDM, out of range, Reacher & 0.01 {\tiny[0.00, 0.02]} & 0.08 {\tiny[0.04, 0.10]} & 0.10 {\tiny[0.07, 0.15]} & 0.29 {\tiny[0.25, 0.33]} \\
+\midrule
+PLDM, probe ctx 2, Pendulum & -- & -- & 0.16 {\tiny[0.15, 0.16]} & -- \\
+PLDM, probe ctx 2, CartPole & -- & -- & 0.35 {\tiny[0.32, 0.39]} & -- \\
+PLDM, probe ctx 2, Reacher & -- & -- & 0.22 {\tiny[0.17, 0.27]} & -- \\
+\midrule
+PLDM, probe ctx 4, Pendulum & -- & -- & 0.16 {\tiny[0.15, 0.17]} & -- \\
+PLDM, probe ctx 4, CartPole & -- & -- & 0.33 {\tiny[0.24, 0.39]} & -- \\
+PLDM, probe ctx 4, Reacher & -- & -- & 0.27 {\tiny[0.22, 0.31]} & -- \\
+\midrule
+PLDM, $\theta$-model seeds 1,2, Pendulum & 0.12 {\tiny[0.11, 0.13]}$^{n=2}$ & 0.12 {\tiny[0.11, 0.14]}$^{n=2}$ & 0.17 {\tiny[0.16, 0.17]}$^{n=2}$ & 0.18 {\tiny[0.18, 0.19]}$^{n=2}$ \\
+PLDM, $\theta$-model seeds 1,2, CartPole & 0.24 {\tiny[0.21, 0.27]}$^{n=2}$ & 0.20 {\tiny[0.20, 0.20]}$^{n=2}$ & 0.40 {\tiny[0.39, 0.41]}$^{n=2}$ & 0.44 {\tiny[0.41, 0.48]}$^{n=2}$ \\
+PLDM, $\theta$-model seeds 1,2, Reacher & 0.10 {\tiny[0.03, 0.18]}$^{n=2}$ & 0.12 {\tiny[0.12, 0.12]}$^{n=2}$ & 0.34 {\tiny[0.32, 0.37]}$^{n=2}$ & 0.58 {\tiny[0.53, 0.64]}$^{n=2}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Real video (PhysVid friction, test3 clips)}
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Random 50/50 clip split. Corr: probe $\log k$ vs tracked $\log k$ on held-out clips. Prediction error with probe $k$ divided by error without; per seed in \% (* = significant).}
+\label{tab:d-real}
+\begin{tabular}{lccc}
+\toprule
+Encoder & corr & err ratio & per seed (\%) \\
+\midrule
+Pixels & 0.93 {\tiny[0.92, 0.93]} & 1.01 {\tiny[0.98, 1.05]} & -1, +5*, -2 \\
+LeWM & 0.93 {\tiny[0.92, 0.94]} & 0.95 {\tiny[0.86, 1.00]} & -0, -14*, -1 \\
+PLDM & 0.92 {\tiny[0.92, 0.94]} & 0.97 {\tiny[0.91, 1.03]} & -1, -9*, +3 \\
+Dreamer & 0.91 {\tiny[0.90, 0.93]} & 1.02 {\tiny[1.01, 1.04]} & +1, +1, +4* \\
+DINOv2-S & 0.93 {\tiny[0.91, 0.96]} & 1.26 {\tiny[1.00, 1.73]} & +73*, +0, +6 \\
+Sup. ViT-B & 0.94 {\tiny[0.92, 0.97]} & 1.13 {\tiny[1.01, 1.23]} & +23*, +1, +16* \\
+V-JEPA 2-L & 0.92 {\tiny[0.91, 0.93]} & 0.97 {\tiny[0.92, 1.00]} & -8*, -0, -3 \\
+V-JEPA 2-H & 0.94 {\tiny[0.94, 0.95]} & 1.03 {\tiny[1.00, 1.07]} & +0, +3, +7 \\
+V-JEPA 2-G & 0.96 {\tiny[0.93, 0.97]} & 1.05 {\tiny[0.98, 1.11]} & +5, -2, +11* \\
+\bottomrule
+\end{tabular}
+\end{table}
+

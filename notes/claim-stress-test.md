@@ -16,7 +16,7 @@ Each test below answers one question a reviewer could ask. ✓ = done,
 3. ✓ **No-motion / scrambled-time control.** Done: gain disappears (small Reacher leak, 17%). Shuffle frame order or
    actions within an episode; the probe should fail. Proves it reads
    cause and effect, not the visual style of the episode.
-4. ☐ **Episode-recognition shortcut.** Can a classifier tell which
+4. ◐ **Episode-recognition shortcut.** Covered indirectly: test episodes are unseen, other-episode context kills the gain, more data closes the gap (E9). Can a classifier tell which
    episode a single latent comes from? Pairs with the v5 overfitting
    result: does more data close the gap?
 5. ✓ **Untrained-encoder control.** Done: untrained = no gain; raw pixels = a third to half of LeWM's gain. The same probe on a random-init ViT
@@ -26,7 +26,7 @@ Each test below answers one question a reviewer could ask. ✓ = done,
 6. ✓ **Dummy parameter.** Done: fixed gravity / arm length recovered as ~1, no invented variation. Add a θ the dynamics ignore (or rely on Reacher
    arm mass, which is barely identifiable). The probe must stay at
    default and must not invent a value.
-7. ◐ **Extraction follows identifiability.** Parameters that motion
+7. ✓ **Extraction follows identifiability.** Done (E11): Spearman −0.75 (LeWM), −0.91 (true states). Parameters that motion
    reveals well (low CRLB) should be extracted best. We have CRLB and R²
    per parameter; they need correlating.
 
@@ -51,7 +51,7 @@ Each test below answers one question a reviewer could ask. ✓ = done,
 ## D. Which world models?
 17. ✓ LeWM (task-trained), DINO-WM (frozen generic encoder), off-the-shelf
     LeWM-Reacher, fine-tuned LeWM.
-18. ☐ **Bigger / pretrained:** V-JEPA 2; larger LeWM encoder. Planned on the pod (`notes/pod-plan.md`).
+18. ✓ **Bigger / pretrained:** Done (E12): V-JEPA 2 L / H / G all about equal and below LeWM. Scale doesn't help.
 19. ◐ **World model trained with fixed vs varied θ:** off-the-shelf
     LeWM-Reacher was trained on fixed physics and still carries θ (0.100).
     Test cleanly per task.
@@ -59,8 +59,8 @@ Each test below answers one question a reviewer could ask. ✓ = done,
 ## E. Which physics?
 20. ✓ Free multi-body dynamics with actuation (Pendulum, CartPole,
     Reacher).
-21. ☐ **Contacts and friction** (pushing an object; repo has PushT).
-22. ☐ **Real video with measured properties** (Physics 101, or own
+21. ✓ **Contacts and friction:** Done on PhysVid (B2, B5): sliding friction and bounce contact (spring-damper).
+22. ✓ **Real video with measured properties:** Done for friction (B4): label-free AUC 0.93. (Physics 101, or own
     ramp/spring videos). PhysVid / Physion++ / Physics 101 data partly
     downloaded (`notes/bench-data.md`).
 
@@ -105,12 +105,19 @@ Each test below answers one question a reviewer could ask. ✓ = done,
   - **Verdict:** claim B (the submitted method) fails as a way to put
     physics into the predictor. Keep the paper on claim A.
 
-## Status and what's left (2026-12-05)
-- Done: 1–3, 5, 6, 8–13, 15–17, 20, 23–27, G.
-- Left:
-  - 4 (episode recognition)
-  - 7 (identifiability correlation)
+## New tests added (Dec 11–12)
+28. ✓ **No-dynamics encoder** (autoencoder) and **another objective**
+    (PLDM): prediction training is what puts θ in (E12).
+29. ✓ **Recognised benchmarks:** PhysVid with labels and label-free;
+    Physion++ (B1–B3).
+30. ✓ **Equation choice without labels:** spring-damper contact selected
+    by held-out motion error (B5).
+31. ✓ **Make the predictor use θ:** θ-conditioned predictor, 2–3× lower
+    5-step error (E13).
+
+## Status and what's left (2026-12-12)
+- Done: 1–3, 5–13, 15–18, 20–31, G. Partly done: 4.
+- Left (optional):
   - 14 (visual nuisance)
-  - 18 (V-JEPA 2, on the pod)
-  - 19 (fixed vs varied θ)
-  - 21–22 (contacts, real video: benchmarks on the pod)
+  - 19 (world model trained with fixed vs varied θ)
+  - real video beyond friction

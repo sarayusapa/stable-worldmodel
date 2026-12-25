@@ -1,0 +1,26 @@
+{
+ "model": "vjepa2_l",
+ "seed": 0,
+ "labels_used_by_probe": false,
+ "n_train": 700,
+ "n_test": 300,
+ "equation_selected": "spring+damper",
+ "equation_heldout_error": {
+  "spring+damper": 0.09173057973384857,
+  "spring": 0.14110489189624786,
+  "damper": 3.986191511154175
+ },
+ "lr_selected": 0.0003,
+ "probe_K": {
+  "pearson": 0.7273316346223453,
+  "spearman": 0.704851387237636
+ },
+ "direct_fit_states_K": {
+  "pearson": 0.9525020663666629,
+  "spearman": 0.9634022600251113
+ },
+ "labelled_readout_same_data": {
+  "pearson": 0.682607000018274,
+  "spearman": 0.6559659551772796
+ }
+}

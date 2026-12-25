@@ -1,0 +1,9 @@
+#!/bin/bash
+# After everything else: re-run missing layer-wise probes one at a time (each ~25 GB GPU).
+cd /workspace/swm
+source <(sed -n "1,/^log \"POD R START/p" runs/pod_r.sh | sed "\$d")
+until grep -q "POD R ALL DONE" $L/queue.log; do sleep 60; done
+for pass in 1 2; do
+  for t in reacher cartpole pendulum; do for f in $(ls -r feats/layers/vjepa2_l_L*_$t.npz 2>/dev/null); do [ -f $f ] || continue
+    for s in 2 1 0; do run layer_$(basename $f .npz)_s$s $P scripts/realwm/controls.py --feats $f --seed $s; done; done; done; done
+log "LAYER FINAL2 DONE"

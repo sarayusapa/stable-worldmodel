@@ -1,0 +1,78 @@
+{
+ "task": "cartpole",
+ "wm": "ckpt/realwm/lewm_cartpole",
+ "seed": 0,
+ "theta_names": [
+  "cart_mass",
+  "pole_mass"
+ ],
+ "steps": 6000,
+ "horizon": 5,
+ "probe_r2_log_theta_val": {
+  "cart_mass": 0.9204210042953491,
+  "pole_mass": -0.18161165714263916
+ },
+ "original": {
+  "err_1step": 0.011337131261825562,
+  "err_k": 0.12693187594413757
+ },
+ "control": {
+  "err_1step": 0.011779815889894962,
+  "err_k": 0.15235868096351624,
+  "rel_1step_vs_original": 1.039047360420227,
+  "rel_k_vs_original": 1.2003185749053955
+ },
+ "probe": {
+  "err_1step": 0.0075372327119112015,
+  "err_k": 0.05962647125124931,
+  "rel_1step_vs_original": 0.6648271679878235,
+  "rel_k_vs_original": 0.4697517454624176,
+  "err_1step_theta_from_other_episode": 0.018532592803239822,
+  "err_k_theta_from_other_episode": 0.21334925293922424,
+  "control_minus_this_1step": {
+   "mean": 0.004242583567975089,
+   "lo": 0.003361886199825676,
+   "hi": 0.005242994332307717,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.09273220108821988,
+   "lo": 0.08255211341800169,
+   "hi": 0.10406914151413367,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.15372278024442493,
+   "lo": 0.1313731886832975,
+   "hi": 0.17707395779201762,
+   "sig": true
+  }
+ },
+ "oracle": {
+  "err_1step": 0.006815999746322632,
+  "err_k": 0.047289542853832245,
+  "rel_1step_vs_original": 0.6012102961540222,
+  "rel_k_vs_original": 0.37255844473838806,
+  "err_1step_theta_from_other_episode": 0.018422670662403107,
+  "err_k_theta_from_other_episode": 0.21429383754730225,
+  "control_minus_this_1step": {
+   "mean": 0.004963815983501263,
+   "lo": 0.003879470736384974,
+   "hi": 0.0062406339548178955,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.10506913118995725,
+   "lo": 0.09432148246048018,
+   "hi": 0.11668477574805729,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.16700429573189468,
+   "lo": 0.14472222765244078,
+   "hi": 0.19072739511390682,
+   "sig": true
+  }
+ },
+ "seconds": 277.7560963630676
+}

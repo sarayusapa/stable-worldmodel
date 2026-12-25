@@ -1,0 +1,38 @@
+{
+ "prop": "friction",
+ "model": "dinov2_s",
+ "seed": 1,
+ "labels_used": false,
+ "n_train": 2903,
+ "val_eq_loss": 2.658175468444824,
+ "abs_test1": {
+  "pearson": 0.144003318172713,
+  "spearman": 0.1350353092588273,
+  "n": 2000,
+  "direct_fit_states": {
+   "pearson": 0.9972299414076997,
+   "spearman": 0.9969144511528927
+  }
+ },
+ "abs_test2": {
+  "pearson": 0.10889619904153384,
+  "spearman": 0.11136030234007559,
+  "n": 2000,
+  "direct_fit_states": {
+   "pearson": 0.9977178982075832,
+   "spearman": 0.9971023577755894
+  }
+ },
+ "rel_test1": {
+  "auc": 0.5605110611617177,
+  "pairs": 186
+ },
+ "rel_test2": {
+  "auc": 0.5597871082199881,
+  "pairs": 184
+ },
+ "rel_test3": {
+  "auc": 0.16097952629466078,
+  "pairs": 100
+ }
+}

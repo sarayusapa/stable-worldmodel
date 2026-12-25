@@ -1,0 +1,78 @@
+{
+ "task": "pendulum",
+ "wm": "ckpt/realwm/dinowm_pendulum",
+ "seed": 1,
+ "theta_names": [
+  "pole_mass",
+  "damping"
+ ],
+ "steps": 3000,
+ "horizon": 5,
+ "probe_r2_log_theta_val": {
+  "pole_mass": 0.17030930519104004,
+  "damping": 0.28464025259017944
+ },
+ "original": {
+  "err_1step": 0.06420540064573288,
+  "err_k": 0.10819431394338608
+ },
+ "control": {
+  "err_1step": 0.04980778694152832,
+  "err_k": 0.09419853985309601,
+  "rel_1step_vs_original": 0.7757569551467896,
+  "rel_k_vs_original": 0.8706422448158264
+ },
+ "probe": {
+  "err_1step": 0.045872762799263,
+  "err_k": 0.07515538483858109,
+  "rel_1step_vs_original": 0.7144688963890076,
+  "rel_k_vs_original": 0.694633424282074,
+  "err_1step_theta_from_other_episode": 0.06392735242843628,
+  "err_k_theta_from_other_episode": 0.11465281248092651,
+  "control_minus_this_1step": {
+   "mean": 0.003935024328529835,
+   "lo": 0.0012795270814094694,
+   "hi": 0.006509189690696076,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.01904314891435206,
+   "lo": 0.01355022418149747,
+   "hi": 0.024620434362208468,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.0394974288251251,
+   "lo": 0.029169888842850922,
+   "hi": 0.049899542263243356,
+   "sig": true
+  }
+ },
+ "oracle": {
+  "err_1step": 0.03080367110669613,
+  "err_k": 0.03802672401070595,
+  "rel_1step_vs_original": 0.4797675907611847,
+  "rel_k_vs_original": 0.35146692395210266,
+  "err_1step_theta_from_other_episode": 0.06996858865022659,
+  "err_k_theta_from_other_episode": 0.12435691803693771,
+  "control_minus_this_1step": {
+   "mean": 0.01900411364622414,
+   "lo": 0.017346766205737368,
+   "hi": 0.02067542347847484,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.05617180707864464,
+   "lo": 0.05244540481432341,
+   "hi": 0.060052525095641615,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.08633019055239856,
+   "lo": 0.0763592960613314,
+   "hi": 0.09729921870282851,
+   "sig": true
+  }
+ },
+ "seconds": 1845.3984429836273
+}

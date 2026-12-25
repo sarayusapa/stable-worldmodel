@@ -1,0 +1,78 @@
+{
+ "task": "pendulum",
+ "wm": "ckpt/realwm/lewm_pendulum",
+ "seed": 0,
+ "theta_names": [
+  "pole_mass",
+  "damping"
+ ],
+ "steps": 6000,
+ "horizon": 5,
+ "probe_r2_log_theta_val": {
+  "pole_mass": 0.6074744462966919,
+  "damping": 0.5067961812019348
+ },
+ "original": {
+  "err_1step": 0.05429546907544136,
+  "err_k": 0.20278839766979218
+ },
+ "control": {
+  "err_1step": 0.04770901799201965,
+  "err_k": 0.21062926948070526,
+  "rel_1step_vs_original": 0.8786924481391907,
+  "rel_k_vs_original": 1.0386652946472168
+ },
+ "probe": {
+  "err_1step": 0.037389740347862244,
+  "err_k": 0.11716490983963013,
+  "rel_1step_vs_original": 0.6886346340179443,
+  "rel_k_vs_original": 0.5777692794799805,
+  "err_1step_theta_from_other_episode": 0.18325817584991455,
+  "err_k_theta_from_other_episode": 0.3810485005378723,
+  "control_minus_this_1step": {
+   "mean": 0.01031927541247569,
+   "lo": 0.002068307592329802,
+   "hi": 0.01858252966980217,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.09346436213701964,
+   "lo": 0.07499076935229823,
+   "hi": 0.11271204655338081,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.26388361662626264,
+   "lo": 0.2264812005579006,
+   "hi": 0.30217497135442684,
+   "sig": true
+  }
+ },
+ "oracle": {
+  "err_1step": 0.003864702070131898,
+  "err_k": 0.015099262818694115,
+  "rel_1step_vs_original": 0.0711790919303894,
+  "rel_k_vs_original": 0.07445821911096573,
+  "err_1step_theta_from_other_episode": 0.21986444294452667,
+  "err_k_theta_from_other_episode": 0.402456134557724,
+  "control_minus_this_1step": {
+   "mean": 0.0438443125388585,
+   "lo": 0.03793566973711131,
+   "hi": 0.050581915428745565,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.19553000886924565,
+   "lo": 0.17942676038993524,
+   "hi": 0.21286497025517748,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.38735689433757214,
+   "lo": 0.3483446005483857,
+   "hi": 0.42700162419746635,
+   "sig": true
+  }
+ },
+ "seconds": 207.3995862007141
+}

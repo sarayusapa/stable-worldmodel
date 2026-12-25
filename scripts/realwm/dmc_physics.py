@@ -208,8 +208,45 @@ def with_dummy(task):
     return Dummy()
 
 
+class PushTSlideSolver(DMCSolver):
+    """R17 PushT-Slide: free sliding of the block under linear / angular floor drag.
+
+    Pymunk sub-step order (cpSpaceStep): positions move with the current velocity, then the
+    velocity function scales velocity by r = exp(-c dt). Over n = 10 sub-steps of dt = 0.01 s
+    (one 10 Hz control step): x' = x + v dt sum_{k<n} r^k, v' = v r^n; same for the angle with the
+    angular coefficient. Exact while the block touches nothing; contact steps are masked (limit=1).
+    State: block x, y (px), cos a, sin a, vx, vy (px/s), w (rad/s). θ scales c_lin = 2 /s, c_ang = 3 /s.
+    """
+    theta_names = ('lin_drag', 'ang_drag')
+    state_names = ('x', 'y', 'cos_a', 'sin_a', 'vx', 'vy', 'w')
+    action_dim = 2
+    frameskip = 1
+    action_repeat = 1
+    dt = 0.01
+    n_sub = 10
+    c0 = (2.0, 3.0)
+    v_max = 5000.0
+
+    def forward(self, state, action_block, theta):
+        s = self.step(state, None, None, theta)[0]
+        return torch.cat([s[..., :4], s[..., 4:].clamp(-self.v_max, self.v_max)], -1)
+
+    def step(self, s, v, u, th):
+        cl, ca = self.c0[0] * th[..., 0], self.c0[1] * th[..., 1]
+        rl, ra = torch.exp(-cl * self.dt), torch.exp(-ca * self.dt)
+        n = self.n_sub
+        gl = (1 - rl ** n) / (1 - rl).clamp_min(1e-9) * self.dt  # dt * sum_{k<n} r^k
+        ga = (1 - ra ** n) / (1 - ra).clamp_min(1e-9) * self.dt
+        x, y, c, sn, vx, vy, w = s.unbind(-1)
+        x, y = x + vx * gl, y + vy * gl
+        da = w * ga
+        c, sn = c * torch.cos(da) - sn * torch.sin(da), sn * torch.cos(da) + c * torch.sin(da)
+        vx, vy, w = vx * rl ** n, vy * rl ** n, w * ra ** n
+        return torch.stack([x, y, c, sn, vx, vy, w], -1), None
+
+
 SOLVERS = {'pendulum': PendulumDMC, 'cartpole': CartpoleDMC,
-           'reacher': ReacherDMC}
+           'reacher': ReacherDMC, 'pusht_slide': PushTSlideSolver}
 ENV_IDS = {'pendulum': 'swm/PendulumDMControl-v0',
            'cartpole': 'swm/CartpoleDMControl-v0',
            'reacher': 'swm/ReacherDMControl-v0'}

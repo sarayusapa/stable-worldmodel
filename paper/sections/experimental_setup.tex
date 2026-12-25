@@ -1,106 +1,52 @@
 \section{Experimental setup}
-\label{sec:experimental-setup}
+\label{sec:setup}
 
-We instantiate \method on three benchmarks sharing the same
-architecture, objective, and training loop, differing only in
-observation, state/action space, and the hand-derived solver $S$.
+\paragraph{Controlled testbed.}
+Three MuJoCo systems from \texttt{dm\_control} \citep{tassa2018dmcontrol,todorov2012mujoco}:
+Pendulum ($\theta$ = pole mass, joint damping), CartPole (cart mass,
+pole mass) and Reacher (upper-arm mass, forearm mass, joint damping).
+Each parameter is scaled by a factor drawn log-uniformly from
+$[0.5,2]$ per episode. We render 1000 episodes of 50 steps at
+224\,px under smooth random actions, split 80/20 by episode. For each
+system we wrote a differentiable replica of MuJoCo's integrator (Euler
+with implicit damping; RK4 for CartPole) that matches MuJoCo to within
+$10^{-6}$ of the copy baseline at the true $\theta$, so the equation is
+exact and any error comes from $\that$. Steps that hit Reacher's joint
+limit or CartPole's rails, which the replica omits, are masked.
 
-\subsection{Benchmarks and physics solvers}
-\label{sec:setup-benchmarks}
+\paragraph{World models.}
+All are frozen when probed.
+LeWM \citep{lewm2026}: ViT-tiny encoder and predictor trained jointly
+from scratch on each task (30 epochs). LeWM-pre: the public
+LeWM Reacher checkpoint, trained by its authors on fixed physics.
+PLDM \citep{sobal2025pldm}: LeWM's network trained with the PLDM
+objective (variance-covariance regularisation and temporal alignment).
+DINO-WM \citep{zhou2024dinowm}: frozen DINOv2-S patches with a trained
+causal predictor. V-JEPA~2 L, H and G \citep{assran2025vjepa2}: frozen
+pretrained encoders, tokens pooled to an $8\times8$ grid, with an
+action-conditioned 6-layer predictor we train on each task.
+A supervised ViT-B/16 \citep{dosovitskiy2021vit} trained on ImageNet
+labels, frozen, with the same predictor. Dreamer: a DreamerV3-style
+recurrent state-space model \citep{hafner2023dreamerv3} (GRU state of 512
+plus $32\times32$ categorical latents) trained to reconstruct $64\times64$
+frames, world model only, 30k steps; its latent is the recurrent state
+with the posterior and its prediction is the prior.
+Controls: an autoencoder with LeWM's encoder trained only to
+reconstruct frames (no dynamics), raw $16\times16$ pixels, an untrained
+LeWM, and LeWM applied to time-scrambled frames.
 
-\paragraph{Fetch push.} Real Gymnasium-Robotics Fetch push (MuJoCo).
-State is a 6-d planar projection (gripper $x,y$; object $x,y,v_x,v_y$);
-the gripper is kinematic (a high-gain joint controller tracks the
-commanded delta), and the object is a true 2nd-order point mass under a
-soft-contact spring and linear friction, $m\,\dot v = F_{\mathrm{contact}}
-- \mathrm{friction}\cdot v$. $\theta=(\mathrm{mass},\mathrm{friction})$,
-the 2-parameter case: Fetch's contact softness is a fixed solver
-constant, not a material property, so there is no stiffness analog to
-identify.
+\paragraph{Benchmarks.}
+PhysVid \citep{zhan2025physvid}: synthetic videos with friction,
+elasticity or viscosity labels (in-distribution test1, out-of-distribution
+test2), and real friction videos (test3). We follow its protocol:
+Pearson correlation for absolute values and pair AUC for relative
+comparisons. Physion++ \citep{tung2023physionpp}: binary outcome
+prediction for scenes whose result depends on mass, friction,
+elasticity or deformability. For both we use frozen V-JEPA~2 and DINOv2
+features with the benchmark's readout, and our attentive probe for the
+label-free runs.
 
-\paragraph{Push-T.} State is the environment's 7-d observation (agent
-and block pose, agent velocity). The agent follows the environment's
-exact PD law, $a=k_p(\mathrm{target}-x)-k_v\dot x$; the block is
-quasi-static, a soft-penetration spring mapping to motion through an
-isotropic limit-surface mobility, with a body-fixed center-of-friction
-offset (zero lever arm otherwise, so the disc would never spin).
-$\theta=(k_p,k_v,r_{\mathrm{agent}},r_{\mathrm{block}},k,\mu_{\mathrm{lin}},\mu_{\mathrm{ang}},c_x,c_y)$,
-nine parameters; only $k_p,k_v$ have a directly recorded ground truth,
-so we additionally randomize object mass/friction per episode (stock
-Push-T has fixed dynamics, which makes a shuffled-$\theta$ control
-vacuous) even though the solver has no exact counterpart for them.
-
-\paragraph{Cart-pole.} \texttt{dm\_control}'s $(x,\phi,\dot x,\dot\phi)$,
-scalar-force action, standard cart-pole equations of motion with a
-uniform-rod pole, semi-implicit Euler. $\theta=(m_c,m_p,\ell,g,k_F,b)$,
-six parameters, \texttt{has\_theta\_true: False} in this repository, no
-ground truth registered at all, so this benchmark tests the label-free
-claim where no $R^2$ certificate is possible even in principle.
-
-All solvers are hand-derived, hardcoded integrators, zero learnable
-parameters, differentiable only in the automatic-differentiation
-sense. $\theta=\mathrm{lo}+(\mathrm{hi}-\mathrm{lo})\cdot\sigma(\theta_{\mathrm{raw}})$
-per \Cref{sec:method}, with $\mathrm{lo},\mathrm{hi}$ fixed per
-parameter (e.g.\ cart mass in $[0.1,5.0]\,\mathrm{kg}$, Fetch mass in
-$[0.01,50]\,\mathrm{kg}$, matching each environment's own sampled
-range).
-
-\subsection{Solver adequacy}
-\label{sec:setup-adequacy}
-
-Before asking whether the probe recovers $\theta$, we ask whether each
-solver's fixed functional form can explain real transitions at all,
-for \emph{some} $\theta$: a null probe result is uninformative without
-this check. We fit a free per-episode $\theta$ directly against real
-transitions by gradient descent, an oracle used only for this
-diagnostic and never during training (\Cref{sec:method}).
-
-\begin{table}[t]
-\centering
-\begin{tabular}{lccc}
-\toprule
-Benchmark & Persistence & Nominal $\theta$ & Fitted $\theta$ (oracle) \\
-\midrule
-Cart-pole & 0.166 & 0.006 & \textbf{0.0025} \\
-Push-T    & 0.352 & 0.031 & \textbf{0.021}  \\
-Fetch push (256ep) & 0.411 & --- & 0.483 \\
-\bottomrule
-\end{tabular}
-\caption{Solver adequacy, scaled RMSE, lower better
-(\texttt{scripts/smoke/validate\_solvers.py}). Cart-pole/Push-T fit to
-near-oracle correctness; Fetch's fitted $\theta$ does \emph{not} beat
-persistence even at its best possible fit (bold marks the winner where
-one exists) -- a solver functional-form gap (fixed contact stiffness,
-point-mass/linear-friction approximation), confirmed not an
-optimization artifact since the oracle fit correctly beats the true
-$\theta$ (1.382). Fetch's nominal-$\theta$ RMSE was not logged at
-matrix scale.}
-\label{tab:solver-adequacy}
-\end{table}
-
-Cart-pole's fit recovers physically correct parameters (gravity
-$\approx9.81\,\mathrm{m/s^2}$, cart mass $\approx1.01\,\mathrm{kg}$),
-and Push-T's fit recovers the environment's exact gains ($k_p{=}100$,
-$k_v{=}20$), confirming those two solvers are not just adequate but
-exactly correct where checkable.
-
-\subsection{Data, architecture, protocol}
-\label{sec:setup-data}
-
-Episodes are live environment rollouts at $64\times64$, sliced into
-overlapping $T{=}8$-frame windows (never straddling an episode
-boundary, since $\theta$ is constant within one). Encoder: a
-dependency-free tiny CNN by default (a frozen DINOv2-small option
-exists for the pretrained-representation setting this paper is
-motivated by). Predictor: 4-layer, 8-head block-causal transformer
-following DINO-WM \citep{zhou2024dinowm}; probe: single linear map by
-default. AdamW, $3\times10^{-4}$, batch 32, $\alpha{=}1,\beta{=}0$
-unless stated.
-
-Two label-free measurements test the central claim, run for all three
-benchmarks: \emph{substitution} (frozen-solver one-step error under
-probe/shuffled-episode/nominal $\theta$, scored against the real
-transition) and, where ground truth exists, \emph{labeled $R^2$}
-(supervised probe fit on the frozen latent, evaluation only, never
-training). \TODO{Out-of-distribution transfer and downstream
-model-predictive control, not yet run.}
+\paragraph{Statistics.}
+Every number is a mean over 3 seeds. On the testbed the seed spread of
+probe error is at most $\pm0.003$, and comparisons marked significant
+use a bootstrap confidence interval over held-out episodes.

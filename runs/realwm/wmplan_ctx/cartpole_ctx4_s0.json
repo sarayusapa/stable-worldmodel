@@ -1,0 +1,44 @@
+{
+ "task": "cartpole",
+ "wm": "ckpt/realwm/lewm_cartpole",
+ "tc_dir": "ckpt/realwm/tc_lewm_cartpole",
+ "seed": 0,
+ "episodes": 100,
+ "horizon": 10,
+ "tolerance": [
+  0.1,
+  0.3
+ ],
+ "theta_names": [
+  "cart_mass",
+  "pole_mass"
+ ],
+ "ctx": 4,
+ "theta_range": [
+  0.5,
+  2.0
+ ],
+ "ood": false,
+ "cem": {
+  "samples": 256,
+  "elites": 25,
+  "iters": 6
+ },
+ "probe_theta_r2": {
+  "cart_mass": 0.7855165591282303,
+  "pole_mass": -0.34655251834519163
+ },
+ "results": {
+  "probe": {
+   "open": {
+    "success": 0.33,
+    "pos_err_median": 0.13616994009144062
+   },
+   "closed": {
+    "success": 0.96,
+    "pos_err_median": 0.00820473242432937
+   }
+  }
+ },
+ "seconds": 301.1
+}

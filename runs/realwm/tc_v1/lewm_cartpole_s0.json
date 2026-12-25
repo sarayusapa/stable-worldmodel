@@ -1,0 +1,78 @@
+{
+ "task": "cartpole",
+ "wm": "ckpt/realwm/lewm_cartpole",
+ "seed": 0,
+ "theta_names": [
+  "cart_mass",
+  "pole_mass"
+ ],
+ "steps": 6000,
+ "horizon": 5,
+ "probe_r2_log_theta_val": {
+  "cart_mass": 0.9500730633735657,
+  "pole_mass": 0.03906971216201782
+ },
+ "original": {
+  "err_1step": 0.011818289756774902,
+  "err_k": 0.11856862157583237
+ },
+ "control": {
+  "err_1step": 0.010957535356283188,
+  "err_k": 0.13992145657539368,
+  "rel_1step_vs_original": 0.9271675944328308,
+  "rel_k_vs_original": 1.1800884008407593
+ },
+ "probe": {
+  "err_1step": 0.006120860110968351,
+  "err_k": 0.04843408986926079,
+  "rel_1step_vs_original": 0.5179141759872437,
+  "rel_k_vs_original": 0.4084899425506592,
+  "err_1step_theta_from_other_episode": 0.019251685589551926,
+  "err_k_theta_from_other_episode": 0.20383046567440033,
+  "control_minus_this_1step": {
+   "mean": 0.004836676020058803,
+   "lo": 0.0030511350328015397,
+   "hi": 0.006372311793209519,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.09148738112300635,
+   "lo": 0.08150871571409517,
+   "hi": 0.10184581827512011,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.1553963856678456,
+   "lo": 0.13233330883458255,
+   "hi": 0.1806198215764016,
+   "sig": true
+  }
+ },
+ "oracle": {
+  "err_1step": 0.00532670458778739,
+  "err_k": 0.04422906041145325,
+  "rel_1step_vs_original": 0.450717031955719,
+  "rel_k_vs_original": 0.37302500009536743,
+  "err_1step_theta_from_other_episode": 0.019665569067001343,
+  "err_k_theta_from_other_episode": 0.213715597987175,
+  "control_minus_this_1step": {
+   "mean": 0.005630831163143739,
+   "lo": 0.004605499423400033,
+   "hi": 0.006914976442756597,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.09569241334684193,
+   "lo": 0.08588501437101514,
+   "hi": 0.10603452113713138,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.1694865246769041,
+   "lo": 0.14610637854458763,
+   "hi": 0.1943746074477677,
+   "sig": true
+  }
+ },
+ "seconds": 412.2222409248352
+}

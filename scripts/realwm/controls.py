@@ -45,9 +45,9 @@ def paired(Wd, cs=slice(0, C)):
     return torch.cat([z, Wd['a'][:, cs].to(z.dtype), zn, zn - zh], -1)
 
 
-def train_probe(solver, feats, Wd, scale, steps, seed, raw0, cs=slice(0, C)):
+def train_probe(solver, feats, Wd, scale, steps, seed, raw0, cs=slice(0, C), hidden=256):
     torch.manual_seed(seed)
-    probe = Probe(feats.shape[-1], solver.theta_dim, raw0).to(feats.device)
+    probe = Probe(feats.shape[-1], solver.theta_dim, raw0, hidden=hidden).to(feats.device)
     opt = torch.optim.AdamW(probe.parameters(), lr=1e-3, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps)
     s, a, sn, m = (Wd[k][:, cs] for k in ('s', 'a', 'sn', 'mask'))
@@ -81,6 +81,8 @@ def main():
     ap.add_argument('--probe-steps', type=int, default=3000)
     ap.add_argument('--fit-steps', type=int, default=400)
     ap.add_argument('--dummy', action='store_true')
+    ap.add_argument('--width', type=int, default=256,
+                    help='probe MLP width (R7 selectivity sweep; 256 = the paper)')
     ap.add_argument('--ctx', type=int, default=C,
                     help='context steps the probe reads (the last k before the query)')
     ap.add_argument('--add-train', nargs='*', default=[],
@@ -143,7 +145,7 @@ def main():
     ctx = (Va['s'][:, cs], Va['a'][:, cs], Va['sn'][:, cs], Va['mask'][:, cs])
     th_fit = fit_theta(solver, *ctx, scale, solver.raw_for(nom).clone(), args.fit_steps)
     out = {'task': task, 'wm': kind, 'feats': args.feats, 'seed': args.seed,
-           'ctx': kc, 'n_train_episodes': n_use, 'add_train': args.add_train,
+           'ctx': kc, 'width': args.width, 'n_train_episodes': n_use, 'add_train': args.add_train,
            'theta_names': names, 'n_windows': {'train': len(Tr['s']), 'val': len(Va['s'])},
            'default': float(e_def.mean()), 'true_theta': float(e_true.mean()),
            'best_fit': {'error': float(sub(solver, th_fit).mean()),
@@ -162,7 +164,7 @@ def main():
     x_tr, x_va, x_ex = xs[0], xs[1], xs[2:]
 
     probe = train_probe(solver, x_tr, Tr, scale, args.probe_steps, args.seed,
-                        solver.raw_for(solver.theta_nominal), cs)
+                        solver.raw_for(solver.theta_nominal), cs, hidden=args.width)
     th = predict(solver, probe, x_va)
     e = sub(solver, th)
     out['probe'] = {'error': float(e.mean()),

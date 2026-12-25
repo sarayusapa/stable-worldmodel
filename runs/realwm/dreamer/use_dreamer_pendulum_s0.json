@@ -1,0 +1,60 @@
+{
+ "version": 2,
+ "task": "pendulum",
+ "wm": "dreamer",
+ "feats": "feats/dreamer_pendulum.npz",
+ "seed": 0,
+ "theta_names": [
+  "pole_mass",
+  "damping"
+ ],
+ "latent_dim": 1536,
+ "pcs": 64,
+ "resid_energy_in_pcs": 0.1695084422826767,
+ "A_availability_r2": {
+  "predictor_window_3f": [
+   0.9223567247390747,
+   0.906091034412384
+  ],
+  "probe_window_9f": [
+   0.9156819581985474,
+   0.9053504467010498
+  ]
+ },
+ "B_attribution": {
+  "resid": {
+   "mse_x": 0.06944316625595093,
+   "mse_x_theta": 0.062265630811452866,
+   "mse_x_theta_shuffled": 0.06910181045532227,
+   "var": 0.08528643101453781,
+   "mean_sq": 0.08606448024511337,
+   "r2_given_x": 0.18576538562774658,
+   "theta_gain": 0.10335838794708252,
+   "theta_gain_shuffled": 0.004915595054626465,
+   "theta_gain_ci": {
+    "mean": 0.0071775407444181925,
+    "lo": 0.006126332175252996,
+    "hi": 0.008283733237038739,
+    "sig": true
+   }
+  },
+  "truth": {
+   "mse_x": 4.157351970672607,
+   "mse_x_theta": 4.254031658172607,
+   "mse_x_theta_shuffled": 4.22198486328125,
+   "var": 121.0084228515625,
+   "mean_sq": 121.04676818847656,
+   "r2_given_x": 0.965644121170044,
+   "theta_gain": -0.023255109786987305,
+   "theta_gain_shuffled": -0.015546679496765137,
+   "theta_gain_ci": {
+    "mean": -0.09667995790640513,
+    "lo": -0.14050019349069112,
+    "hi": -0.05262872031801156,
+    "sig": true
+   }
+  }
+ },
+ "B_resid_share_of_theta_effect": null,
+ "seconds": 20.6
+}

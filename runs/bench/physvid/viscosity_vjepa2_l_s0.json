@@ -1,0 +1,32 @@
+{
+ "prop": "viscosity",
+ "model": "vjepa2_l",
+ "seed": 0,
+ "n_train": 3000,
+ "val_mse_std_units": 0.040245573967695236,
+ "log_target": false,
+ "abs_test1": {
+  "pearson": 0.9753347556514167,
+  "n": 934
+ },
+ "abs_test2": {
+  "pearson": 0.8030847423893162,
+  "n": 921
+ },
+ "abs_test3": {
+  "pearson": 0.4935541749188126,
+  "n": 8
+ },
+ "rel_test1": {
+  "auc": 0.992781954887218,
+  "pairs": 200
+ },
+ "rel_test2": {
+  "auc": 0.9666700030027024,
+  "pairs": 200
+ },
+ "rel_test3": {
+  "auc": 0.8647342995169082,
+  "pairs": 100
+ }
+}

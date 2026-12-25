@@ -1,0 +1,93 @@
+\appendix
+\section{Additional results}
+
+\subsection{Probe width}
+\label{app:width}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/results/res_width.pdf}
+\caption{Share of default-physics error removed against the probe's
+hidden width, LeWM and the untrained LeWM. The trained model's gain is
+there at width 16; no width extracts it from the untrained model.}
+\label{fig:width}
+\end{figure}
+
+\subsection{Layer-wise probing of V-JEPA~2-L}
+\label{app:layers}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\linewidth]{figures/results/res_layers.pdf}
+\caption{Probe on the encoder tokens of V-JEPA~2-L at six depths (mean
+of 3 seeds). The probe sees encoder tokens only, with no predictor and
+no surprise term, so the values are lower than in \cref{fig:readable}.
+$\theta$ becomes more readable with depth and shows no middle-layer
+peak.}
+\label{fig:layers}
+\end{figure}
+
+\subsection{How much context the probe needs}
+\label{app:ctx}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/results/res_ctx.pdf}
+\caption{Share of default-physics error removed when the probe sees 1,
+2, 4 or 8 transitions. Two transitions are what the predictors read.
+V-JEPA~2 was probed at 2 and 8 only.}
+\label{fig:ctx}
+\end{figure}
+
+\subsection{Steering and rollouts}
+\label{app:steer}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\linewidth]{figures/results/res_fan.pdf}
+\caption{Gap between two rollouts that differ only in Pendulum damping
+($\times0.5$ against $\times2$), mean of 4 held-out starts. The truth
+separates; the frozen LeWM predicts nearly the same future for both;
+LeWM conditioned on $\theta$ (\cref{sec:res-fix}) separates them as
+the truth does. Right: the same for CartPole pole mass, where the gap
+appears only when the pole falls (text below).}
+\label{fig:fan}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\linewidth]{figures/results/res_steer.pdf}
+\caption{Share of a one-standard-deviation latent shift that the frozen
+predictor carries into its next prediction, along the direction encoding
+each parameter (filled) and along random directions of the same norm
+(open, mean and range of 20 draws). Mean of 3 seeds.}
+\label{fig:steer}
+\end{figure}
+
+The CartPole panel of \cref{fig:fan} is less clean: the gap between low and high pole mass is near zero until
+the pole falls, then spikes. The conditioned model reproduces a spike
+about two steps late, and the frozen model shows none.
+
+\subsection{Real video}
+\label{app:realvideo}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/results/res_realvideo.pdf}
+\caption{PhysVid real friction clips, random half split, 3 seeds per
+encoder. Left: correlation between the probe's $\log k$ (from the
+first three latent steps) and $\log k$ from the optical-flow track.
+Right: change in held-out prediction error when the predictor is given
+the probe's $k$. One DINOv2 seed (+73\%) is off the axis.}
+\label{fig:realvideo}
+\end{figure}
+
+\subsection{Physion++}
+\label{app:physion}
+For context, outcome prediction on Physion++ stays near chance for
+every frozen model we tried (V-JEPA~2-L 0.48--0.59 per property, DINOv2
+about 0.50), as the benchmark's authors report for other models.
+Reading a property is easier than predicting an outcome that depends on
+it.
+

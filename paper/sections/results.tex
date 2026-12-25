@@ -1,71 +1,339 @@
 \section{Results}
 \label{sec:results}
 
-\paragraph{Fetch push.} A solver-adequacy check
-(\Cref{tab:solver-adequacy}) surfaced a bug before any number here
-could be trusted: the frozen solver's gripper term applied its
-per-transition displacement once per integration substep instead of
-once per transition, a $10\times$ overshoot with no dependence on
-$\theta$. Fixed; re-verified at matrix scale (256ep): gripper is clean,
-but the oracle fit still does not beat persistence overall
-(\Cref{tab:solver-adequacy}) and correctly beats the true $\theta$
-(1.382), ruling out an optimization artifact and narrowing the gap to
-the solver's functional form (fixed contact stiffness,
-point-mass/linear-friction). Numbers below use the corrected solver.
+The results follow the three claims. The latent carries $\theta$ and the
+label-free probe reads it (\cref{sec:res-in,sec:res-what,sec:res-bench}).
+The predictor does not use it (\cref{sec:res-use}). Handing the probe's
+$\that$ back to the predictor lowers prediction error on four
+architectures and raises planning success (\cref{sec:res-fix,sec:res-plan}).
 
-\pathA beats persistence cleanly, all 3 seeds ($0.40$--$0.44$ vs
-$0.62$--$0.69$). Theta recovery is not: \Cref{tab:fetch-recovery} is
-negative everywhere, including the supervised ceiling, pointing at a
-data floor above 256 episodes. Fetch has no tactile channel, so only
-friction/mass, not the raw values, should be identifiable from motion
-alone; the eval code does not yet report that ratio. Substituting the
-probe's $\theta$ into the frozen solver gives \emph{lower} one-step
-error (scaled RMSE $1.54$) than the true $\theta$ ($6.98$) at every
-horizon to 7 steps: the solver does not fit real dynamics well even at
-its best, so probe $\theta$ wins by matching \pathA's own accurate
-prediction, not by being more physically correct.
+\subsection{The latent carries $\theta$, and the probe reads it from motion}
+\label{sec:res-in}
+
+On LeWM the probe's held-out error is 0.018, 0.060 and 0.108 on
+Pendulum, CartPole and Reacher, against 0.044, 0.146 and 0.297 for
+default physics (\cref{tab:main}). That is 59--64\% of the default
+error removed, and the off-the-shelf LeWM-pre, which never saw varied
+masses, reaches 0.097 on Reacher. The log-$\theta$ readout has $R^2$
+0.78 for pendulum mass, 0.83 for cart mass and 0.94 for Reacher damping.
+A linear readout of the same latents finds no mass at all ($R^2\approx0$),
+so the information is there but not in a linearly decodable form.
+
+A probe with access to the equation could in principle do system
+identification on its own input. The controls in \cref{fig:readable}
+rule this out. With an untrained encoder the probe gains nothing on
+LeWM. With frames shuffled in time the gain disappears or turns negative
+on Pendulum for every model we scrambled, and falls to between
+$-7$ and 14\% on CartPole. Given a dummy parameter that the data never varied (gravity,
+or Reacher's arm length) and started at twice its true value, every
+probe returns it at the true value (median 0.98--1.00). On passive
+motion, where physics says the overall scale of masses and damping is
+invisible and only their ratios can be recovered, the probe recovers
+ratios ($R^2$ 0.95 Pendulum, 0.77 CartPole) and no scale ($R^2$ 0.00),
+the same as a best fit from true states. Probe capacity is not what
+makes the difference either. On LeWM a probe of hidden width 16 already
+removes 50--66\% of the default error, as does one of width 4096, while
+on the untrained encoder no width removes more than 4\%
+(\cref{app:width}).
+
+The probe also reads parameters in the order that physics makes them
+identifiable. For each parameter we computed the Cram\'er-Rao bound on
+$\log\theta$ from 8 steps of the exact equation. The bound and the
+probe's $R^2$ have Spearman correlation $-0.75$ on LeWM and $-0.72$
+over all models ($-0.91$ for a probe on true states). Reacher damping
+(bound 0.002) is read at $R^2$ 0.94; CartPole pole mass (0.069) is not
+read at all. When true states are available, fitting $\theta$ per
+window by gradient descent matches or beats the probe (0.014 against
+0.020 on Pendulum when both use decoded states). The probe is an
+amortised estimator and a measuring device for the latent, not a better
+system identifier.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/results/res_readable.pdf}
+\caption{The probe reads $\theta$ from every trained world model.
+Share of default-physics error removed on held-out episodes (mean of 3
+seeds). Open circles: the same model on time-scrambled frames;
+diamonds: the untrained model; grey: a probe on raw $16\times16$
+pixels. Scrambled-time and untrained controls were not run for PLDM and
+DINO-WM, which share LeWM's controls.}
+\label{fig:readable}
+\end{figure}
 
 \begin{table}[t]
 \centering
-\begin{tabular}{lcc}
+\small
+\caption{Probe error on held-out episodes (normalised RMSE; copy
+baseline $\approx1$; lower is better). The equation is exact, so true
+$\theta$ gives near-zero error; the true-state row shows what the probe
+reaches without a world model. Mean of 3 seeds, spread $\le0.003$.}
+\label{tab:main}
+\begin{tabular}{llccc}
 \toprule
-Parameter & Predictive ($\alpha{=}0$) & \method \\
+& & Pendulum & CartPole & Reacher \\
 \midrule
-\multicolumn{3}{l}{\textit{decodable (labeled, eval only)}} \\
-Mass     & $-0.89$ & $-0.64$ \\
-Friction & $-1.14$ & $-0.73$ \\
+\multirow{2}{*}{Equation} & default $\theta$ & 0.044 & 0.146 & 0.297 \\
+ & probe on true states (no world model) & 0.018 & 0.024 & 0.065 \\
 \midrule
-\multicolumn{3}{l}{\textit{own\_probe (label-free)}} \\
-Mass     & $-2.07$ & $-2.74$ \\
-Friction & $0.00$  & $-2.78$ \\
+\multirow{3}{*}{Task-trained} & LeWM & \textbf{0.018} & \textbf{0.060} & \textbf{0.108} \\
+ & PLDM & 0.025 & 0.075 & 0.155 \\
+ & DINO-WM & 0.031 & 0.091 & 0.130 \\
+\midrule
+\multirow{3}{*}{Pretrained} & V-JEPA 2-L & 0.035 & 0.093 & 0.161 \\
+ & V-JEPA 2-H & 0.035 & 0.095 & 0.174 \\
+ & V-JEPA 2-G & 0.035 & 0.099 & 0.163 \\
+\midrule
+\multirow{2}{*}{No dynamics} & autoencoder & 0.044 & 0.093 & 0.149 \\
+ & raw pixels ($16\times16$) & 0.034 & 0.111 & 0.189 \\
 \bottomrule
 \end{tabular}
-\caption{Fetch push, val $R^2$, mean over 3 seeds, 256 episodes.}
-\label{tab:fetch-recovery}
 \end{table}
 
-\paragraph{Push-T.} 512 episodes, 3 seeds, two bars. Label-free
-(inferred $\theta$ vs.\ a fixed default): cleared cleanly, probe beats
-a shuffled episode's $\theta$ in all 3 seeds (scaled RMSE gap
-$0.057$--$0.060$) and beats nominal in 2/3 (one seed misses narrowly,
-$0.216$ vs.\ $0.210$). Sensitivity confirms this is physical: the
-solver moves an order of magnitude more from a 10\% bump in $k_p,k_v$
-($0.035$--$0.040$) than any other component ($0.001$--$0.007$).
-Labeled ($\theta$ vs.\ recorded $k_p,k_v$): not cleared at this
-budget, own\_probe $R^2$ negative in most cells. \pathA fails to beat
-persistence in seed 0 (0.620 vs.\ 0.584); that seed's numbers should
-be read with the teacher premise in mind.
+\subsection{What puts $\theta$ in the latent}
+\label{sec:res-what}
 
-\paragraph{Cart-pole.} No ground truth here, so only the label-free
-test applies. Three independent runs (8/32/64 episodes, not cached
-across runs, forced small by GPU/render contention, not by design), 3
-seeds each: probe beats shuffled in a majority of seeds at every scale
-(2/3, 3/3, 2/3), real per-episode information even this early.
-Everything else is noisy -- \pathA never beats persistence (mean
-$0.896\to0.582\to0.792$ against persistence
-$0.192\to0.207\to0.199$, non-monotonic, most likely draw-to-draw
-variance from small independent samples), and probe never beats the
-fixed nominal $\theta$ (RMSE $\approx0.007$--$0.01$ throughout). We
-report this honestly rather than force a smooth story the numbers do
-not support; 512 episodes, matching the other benchmarks, is the open
-re-run.
+The ordering in \cref{fig:readable} follows how directly each model
+learned this system's dynamics. Dreamer, a recurrent model that
+reconstructs pixels, removes 74--83\% of the default error, the most of
+any model; its untrained version already reaches 13--45\%, so the gain
+from training is 29--64 points. LeWM removes 59--64\%. PLDM, the same
+network under a different predictive objective, follows. The
+pretrained encoders sit lower: V-JEPA~2 removes 20--46\%, its three
+sizes are indistinguishable (L, H and G within 0.013 probe error on
+every task, \cref{tab:main}), and an ImageNet-supervised ViT-B with a
+trained predictor removes 29--52\%. Both sit near raw pixels on
+Pendulum. The supervised ViT shows that a video objective is not
+required for $\theta$ to be readable, and its scrambled-time result
+($-19$, 4 and 7\%) shows the reading still comes from motion. The
+autoencoder, which sees the same frames but never predicts, gains
+nothing on Pendulum (\cref{tab:main}).
+
+\citet{joseph2026interpreting} probe frozen V-JEPA~2 encoders with
+labels and find that motion direction and violation-of-expectation
+judgements emerge sharply about one third of the way through the
+network, peak in the middle third and decline toward the output; speed
+is readable from early layers. They hold mass and friction fixed. We
+probed the encoder output of V-JEPA~2-L at layers 4, 8, 12, 16, 20 and
+24 without labels (\cref{app:layers}). Hidden parameters do not follow
+the kinematic profile. The probe reads the most at layers 20--24 on all
+three tasks and shows no decline toward the output: CartPole goes from
+5\% at layer 4 and 7\% at layer 8 to 10--11\% at layers 16--24, Pendulum
+from 2\% to 6\%, Reacher from 32\% to 37\%. The rise is small, and these
+probes see encoder tokens only, without the predictor's surprise term,
+so they are lower than the V-JEPA~2 numbers above by design.
+
+\subsection{A recognised benchmark and real video}
+\label{sec:res-bench}
+
+\paragraph{PhysVid with labels.}
+We first reproduce the benchmark's protocol with label-trained readouts
+on frozen features. V-JEPA~2-L reaches Pearson 0.98 / 0.81 (in /
+out of distribution) on viscosity, 0.83 / 0.66 on friction and
+0.80 / 0.62 on elasticity, in line with the published V-JEPA~2 row.
+Single-frame DINOv2 fails on friction (0.20), which needs motion.
+
+\paragraph{PhysVid without labels.}
+For friction the equation is that a sliding object's speed drops by a
+constant $k$ per frame. Trained only through it on the simulator's
+logged speeds, the probe on frozen V-JEPA~2 reaches 0.82 / 0.67 (L),
+0.83 / 0.67 (H) and 0.82 / 0.45 (G), against 0.83 / 0.66, 0.82 / 0.69
+and 0.79 / 0.66 with labels (\cref{tab:physvid}). Fitting $k$ directly
+from true states gives 0.997, so the equation is not the limit here.
+
+Elasticity is where the equation matters. A bounce-restitution equation
+correlates only 0.48 with the label even when fitted to true states,
+and the probe trained through it reaches 0.38--0.40. We therefore let
+held-out equation error choose among three contact models during the
+compression phase of the bounce,
+$\Delta v=-g-K\,d-C\,v$ (penetration depth $d$), with spring only, damper
+only or both. Spring plus damper won in every seed (held-out error 0.09,
+against 0.14 and 3.99). Its fitted $K$ correlates 0.95 with the label,
+and the probe trained through it reaches 0.69 against 0.73 for a
+readout trained with labels on the same 700 videos. No label was used
+to pick the equation.
+
+\begin{table}[t]
+\centering
+\small
+\caption{PhysVid, Pearson correlation with the property label (in /
+out of distribution for friction; in-distribution for elasticity).
+Frozen V-JEPA~2 features. Label-free probes never see a label.}
+\label{tab:physvid}
+\begin{tabular}{lccc}
+\toprule
+& V-JEPA 2-L & V-JEPA 2-H & V-JEPA 2-G \\
+\midrule
+Friction, readout with labels & 0.83 / 0.66 & 0.82 / 0.69 & 0.79 / 0.66 \\
+Friction, label-free probe & 0.82 / 0.67 & 0.83 / 0.67 & 0.82 / 0.45 \\
+\midrule
+Elasticity, readout with labels & 0.73 & & \\
+Elasticity, label-free (contact equation) & 0.69 & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Real video.}
+Readouts trained on PhysVid's synthetic friction videos fail on its real
+ones (pair AUC 0.18--0.48 in our runs; the benchmark reports 0.48 and
+reaches 0.87 only after adapting with labelled real clips). Our probe
+needs states, not labels, and states can be measured on real video. We
+tracked the object in the 212 real training clips with optical flow
+(\cref{sec:method}), trained the probe on frozen V-JEPA~2-L features so
+that the tracked speeds follow the friction equation, and tested on the
+100 real test pairs. It reaches pair AUC 0.93 (seeds 0.86, 0.95, 0.98).
+Taking $k$ directly from each test clip's track, with no world model,
+gives 0.89; pooling across clips through the latent smooths per-clip
+tracking noise. The reading holds across encoders: on a random half of
+the 448 real clips, a probe that sees only the first three latent steps
+agrees with the tracked $k$ at correlation 0.90--0.97 for all nine
+encoders we tried, from raw pixels to V-JEPA~2-G (\cref{app:realvideo}).
+
+\subsection{World models do not use the $\theta$ they carry}
+\label{sec:res-use}
+
+If the latent carries $\theta$, does the predictor use it? We first
+measured how far LeWM's prediction moves when $\theta$ changes, against
+how far the true next state moves. The correlation is $-0.01$ on
+Pendulum and 0.02 on CartPole, so the predictor outputs average physics.
+Only on Reacher (0.68), where $\theta$'s effect per step is largest,
+does it follow. Training the world model through a physics path, the
+grounding method of our earlier work, moved these numbers no more than
+a control with the same extra training did (Pendulum $-0.01$ to 0.12 in
+both). The same holds on single rollouts (\cref{fig:fan}): two Pendulum
+episodes that differ only in damping (0.5 against 2 times the default)
+drift apart by up to 0.15\,rad within 14 steps, and LeWM's predictions
+for them stay within 0.03\,rad of each other.
+
+Three tests ask why. The first is attribution
+(\cref{sec:method-use}): if the predictor ignores $\theta$, its error
+should still depend on $\theta$ after accounting for everything the
+predictor saw. For LeWM, $\theta$ explains 19\%, 24\% and 7\% of the
+predictor's remaining error on Pendulum, CartPole and Reacher, and
+$\theta$ from another episode explains none (\cref{fig:attr}). Dreamer
+leaves 10\% and 7\% on Pendulum and CartPole, and PLDM 16\% on
+CartPole. For DINO-WM, V-JEPA~2 and the supervised ViT the share is
+below 2\% everywhere. Attribution therefore shows unused $\theta$ for
+the models trained end to end on the task, and is silent for the
+models built on a frozen encoder.
+
+The second test asks whether $\theta$ is even available within the
+predictor's input window, which spans two transitions. Restricted to
+the same two transitions, the probe still removes 27--40\% of the
+default error on LeWM and 15--31\% on PLDM, and Dreamer's probe
+removes 72--74\% from a single transition (\cref{app:ctx}). The
+information the predictor needs is inside what it reads. On the frozen
+encoders it is much scarcer: two transitions give V-JEPA~2 1--9\% on
+Pendulum and CartPole. For those models $\theta$ is present in the
+full context but thin in any short window, which is a weaker form of
+the same gap.
+
+The third test perturbs the latent. Shifting the input history along
+the direction that encodes $\log\theta_j$ by one standard deviation, we
+measure what share of the shift the next prediction carries
+(\cref{app:steer}). On LeWM it carries 40--52\% on CartPole and
+28--33\% on Reacher, against 19--27\% for a random direction of the
+same size; on Pendulum it carries 6--10\%, against 1--2\%. The
+predictor passes $\theta$ forward somewhat better than an arbitrary
+direction, but most of a change in $\theta$ is lost in one step, and
+on Pendulum nearly all of it. PLDM shows the same pattern at half the
+scale.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/results/res_attr.pdf}
+\caption{Share of the frozen predictor's error explained by $\theta$
+beyond the predictor's own input, on held-out episodes (mean of 3
+seeds, whiskers show the seed range). Filled: the episode's true
+$\theta$; open: $\theta$ of another episode. True $\theta$ is used here
+for analysis only.}
+\label{fig:attr}
+\end{figure}
+
+
+\subsection{Conditioning the predictor on the probe's $\that$}
+\label{sec:res-fix}
+
+The probe's estimate fixes the prediction. With $\that$ added to the
+predictor's input (\cref{sec:method-cond}), 5-step latent error on
+LeWM falls to 0.56, 0.51 and 0.36 of the original model on Pendulum,
+CartPole and Reacher (\cref{fig:fix}). The same fine-tuning without
+$\theta$ gives 1.11, 1.16 and 0.87, so the gain is not extra training.
+With the true $\theta$ the error falls to 0.08, 0.41 and 0.10.
+
+The fix carries over to three other architectures. PLDM, the same
+network under a different objective, drops to 0.56 on CartPole and
+0.68 on Reacher (0.95 on Pendulum, the weakest case). DINO-WM, whose
+predictor works on DINOv2 patch tokens, drops to 0.69--0.79 on all three
+tasks, against 0.84--1.00 without $\theta$. This holds although its
+probe reads $\log\theta$ at only $R^2$ 0.21--0.37, so even a rough
+$\that$ is worth giving to the predictor. V-JEPA~2-L, with a frozen
+pretrained encoder and a predictor we trained, gains least (0.84--0.94
+against 0.94--1.06), in line with how little $\theta$ its short windows
+hold. Over 36 task-seed-architecture runs the probe beats the
+no-$\theta$ fine-tune in 35. Giving each episode another episode's
+$\that$ raises the error in all 36, so every fine-tuned predictor
+depends on the $\theta$ it receives.
+
+The gap to true $\theta$ tracks how well $\theta$ is read. CartPole
+comes close to the true-$\theta$ ceiling on every architecture.
+Pendulum damping is read poorly from the first 16 steps, and Pendulum
+keeps the largest gap.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/results/res_fix.pdf}
+\caption{5-step latent prediction error after fine-tuning, divided by
+the original model's error (below 1 is better). Mean of 3 seeds,
+whiskers show the seed range. The probe's $\that$ is read from each
+episode's first 16 steps without labels; predictions are graded from
+step 16 on.}
+\label{fig:fix}
+\end{figure}
+
+\subsection{Planning with the conditioned world model}
+\label{sec:res-plan}
+
+Lower latent error matters only if it changes what the model does.
+We planned through each world model with CEM toward random target
+states and executed the actions in MuJoCo (\cref{sec:method-plan}).
+With re-planning at every step, the probe-conditioned LeWM reaches
+0.92 success on CartPole and 0.85 on Reacher, against 0.74 and 0.63 for
+the frozen model, 0.73 and 0.67 for the no-$\theta$ fine-tune, and
+0.94 and 0.86 with true $\theta$ (\cref{fig:plan}). Pendulum, the
+hardest task for every planner, rises only from 0.28 to 0.33. PLDM gives the same picture (CartPole 0.67--0.74 to
+0.92--0.93, Reacher 0.55--0.61 to 0.69--0.75). Across both models,
+three seeds of planning and two further seeds of the conditioned
+predictor, the probe comes within 0.05 of true $\theta$ on CartPole
+and within 0.10 on Reacher.
+
+The gain grows when it is most needed. With one parameter per episode
+forced outside the training range ($\times0.25$ to $\times4$), the
+frozen models fall to 0.36--0.49 on CartPole and 0.14--0.24 on
+Reacher, and the probe-conditioned models reach 0.64--0.71 and
+0.30--0.46. The gap to true $\theta$ is wider here (CartPole 0.75--0.91),
+since the probe extrapolates only partly. The probe also needs little
+context: read from 2 steps instead of 8, it still lifts CartPole to
+0.83--0.93 on both models and Reacher to 0.60--0.78.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/results/res_plan.pdf}
+\caption{Planning success through the world model, executed in MuJoCo
+with re-planning at every step (100 episodes, mean of 3 seeds, whiskers
+show the seed range). Left: $\theta$ drawn from the training range.
+Middle: one parameter per episode outside it. Right: success of the
+probe-conditioned model when the probe reads 2, 4 or 8 steps.}
+\label{fig:plan}
+\end{figure}
+
+\paragraph{Where the fix did not help.}
+We ran the same test on PhysVid's real friction clips: a frozen encoder,
+a small predictor over 8 latent steps, and the probe's $k$ from the first
+three steps. The probe reads friction well, as above, but conditioning
+on it does not reliably help. Over 27 encoder-seed runs it lowers
+held-out prediction error significantly in 3 (by 7--15\%) and raises
+it significantly in 6 (\cref{app:realvideo}). On these clips the object is already visibly
+slowing within the predictor's own context, so the predictor has little
+to gain from being told $k$. The fix pays off where the parameter shapes
+the future more than the recent past does, as in the actuated systems
+above.

@@ -1,0 +1,148 @@
+\documentclass{article}
+% Working draft for sharing. Same sections as main.tex for method / setup / results,
+% drafty abstract, intro and discussion, plus every run's numbers (draft/tables.tex).
+\usepackage[preprint]{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage[capitalize]{cleveref}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xspace}
+\usepackage{nicefrac}
+\usepackage{multirow}
+\usepackage{float}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, fit, backgrounds, calc, shapes.geometric, decorations.pathreplacing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\newcommand{\method}{\textsc{PhysWM}\xspace}
+\newcommand{\R}{\ensuremath{\mathbb{R}}}
+\newcommand{\loss}{\ensuremath{\mathcal{L}}}
+\newcommand{\that}{\ensuremath{\hat\theta}}
+\newcommand{\TODO}[1]{{\color{red}\textbf{[TODO: #1]}}}
+\newcommand{\note}[1]{{\color{blue!60!black}\textit{[#1]}}}
+\newcommand{\placeholder}[2]{%
+  \begin{center}\fcolorbox{gray!60}{gray!6}{\parbox[c][#1][c]{0.92\linewidth}{\centering\color{gray}\small #2}}\end{center}}
+
+\title{World Models See Physics They Don't Use\\[4pt]
+\large\normalfont working draft, 24 Dec 2026, not for distribution}
+
+\author{Sarayu Anantharaman}
+
+\begin{document}
+\maketitle
+
+\noindent\fcolorbox{blue!40}{blue!3}{\parbox{0.97\linewidth}{\small
+\textbf{Note to the reader.} This is an incomplete draft. Method, setup and results are close to
+final and every number comes from finished runs (full per-run tables in \cref{app:data}). The
+abstract, introduction and discussion are rough notes, and some figures are placeholders. Main text
+is currently over the 9-page limit; cuts are not done yet. Comments on the story and on what is
+missing are the most useful right now.}}
+
+\begin{abstract}
+\note{rough, to be rewritten}
+Latent world models predict the next frame well, but their predictions barely change when a
+physical parameter such as mass or damping changes. We ask whether these parameters are missing
+from the model or present and unused. A small probe reads $\theta$ from a frozen world model's
+latent and is trained without labels, only so that a known physics equation run with $\that$
+reproduces measured motion. On three \texttt{dm\_control} systems the probe reads $\theta$ from
+every trained world model we tried (LeWM, PLDM, DINO-WM, Dreamer, V-JEPA~2 L/H/G, a supervised
+ViT), removing up to 83\% of the error of default physics, while untrained and time-scrambled
+controls gain little or nothing. The predictors do not use it: $\theta$ still explains up to 24\%
+of their error. Giving the probe's $\that$ back to the predictor lowers 5-step error on four
+architectures (35 of 36 runs) and raises planning success, from 0.74 to 0.92 on CartPole and
+0.63 to 0.85 on Reacher, with larger gains for $\theta$ outside the training range. On real
+friction videos the probe reads friction (pair AUC 0.93) but the fix does not reliably help.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+\note{draft: outline + key points, prose to come}
+
+\placeholder{4.2cm}{Figure 1 (teaser, being redrawn).\\[3pt]
+Left: two Pendulum clips that look identical but differ in damping; the frozen world model
+predicts the same future for both, the truth splits.\\
+Right: probe $\to$ $\that$ $\to$ predictor; 5-step error and planning success with no $\theta$ /
+probe $\theta$ / true $\theta$.}
+
+Latent world models \citep{lewm2026,sobal2025pldm,zhou2024dinowm,assran2025vjepa2} predict the
+next latent accurately, and yet their predictions barely move when mass or damping changes. On
+Pendulum, how much LeWM's prediction shifts with $\theta$ is uncorrelated with how much the true
+next state shifts ($-0.01$). Two explanations: the latent never encoded $\theta$, or it did and
+the predictor ignores it. Telling these apart usually needs $\theta$ labels, which real video does
+not have.
+
+\paragraph{What we do.} \note{tighten}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item A label-free probe: read $\that$ from the frozen latent, push it through a known
+  differentiable equation, train only on how well the equation reproduces measured motion
+  (\cref{sec:method}). Controls (untrained encoder, scrambled time, dummy parameter, passive
+  motion) show it reads motion, not appearance.
+\item Claim 1, \emph{readable}: $\theta$ is in every trained world model's latent
+  (\cref{sec:res-in,sec:res-what}), and on PhysVid and real friction video
+  (\cref{sec:res-bench}).
+\item Claim 2, \emph{unused}: the predictor's error still depends on $\theta$; $\theta$ is
+  available in the predictor's own short input window; a shift along $\theta$ mostly vanishes in
+  one step (\cref{sec:res-use}).
+\item Claim 3, \emph{fixable}: conditioning the predictor on the probe's $\that$ lowers prediction
+  error on four architectures and raises planning success, also out of range and from 2 frames
+  (\cref{sec:res-fix,sec:res-plan}).
+\end{itemize}
+
+\TODO{one paragraph on why this matters: planning / adaptation without labels; link to the
+``tall but thin at the bottom'' hierarchy framing or drop it.}
+
+\input{sections/related_work}
+\input{sections/method}
+\input{sections/experimental_setup}
+\input{sections/results}
+
+\section{Discussion and limitations}
+\label{sec:limits}
+\note{notes, not prose yet}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item The probe needs measured states and an equation. On real video the states come from a
+  tracker; elasticity needed choosing among three contact equations (done without labels).
+\item With true states, per-window fitting beats the probe. The probe is a measurement of the
+  latent and a fast amortised estimate, not a better system identifier.
+\item ``Unused'' is clearest for models trained end to end on the task (LeWM, Dreamer, PLDM on
+  CartPole). For frozen-encoder models attribution is near zero and $\theta$ is scarce in short
+  windows; the fix still helps them, but less.
+\item Pendulum is the weak task everywhere: damping is read poorly from 16 steps and planning gains
+  are small.
+\item Real video: the probe reads friction but the $\theta$ fix gives no reliable gain (3 of 27
+  runs better, 6 worse). Probably the clip already shows the slowdown inside the predictor's
+  context.
+\item Planning horizons are short (CEM, horizon 10). \TODO{long-horizon sweep (10 / 25 / 50) planned.}
+\item V-JEPA~2 setup pools tokens to $8\times8$ with our own small predictor, not the released
+  action-conditioned model. V-JEPA~2-G Pendulum has no scrambled-time control.
+\end{itemize}
+
+\placeholder{2.5cm}{Possible extra experiment: manipulation / long-horizon benchmark
+(e.g.\ PushT with varied block mass and damping). Not run.}
+
+\section{Conclusion}
+\label{sec:conclusion}
+\note{to be written}
+\vspace{3cm}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\input{sections/appendix}
+
+\section{All run data}
+\label{app:data}
+Every number below is read directly from the result files by \texttt{paper/draft/make\_tables.py}.
+Cells are mean {\tiny[min, max]} over seeds; $n=3$ unless marked.
+\input{draft/tables}
+
+\end{document}

@@ -1,0 +1,34 @@
+{
+ "prop": "elasticity",
+ "model": "dinov2_s",
+ "seed": 1,
+ "labels_used": false,
+ "n_train": 2910,
+ "val_eq_loss": 0.01851566880941391,
+ "abs_test1": {
+  "pearson": 0.3501970512346086,
+  "spearman": 0.30786276456817535,
+  "n": 999,
+  "direct_fit_states": {
+   "pearson": 0.48207694540591267,
+   "spearman": 0.7437549934704242
+  }
+ },
+ "abs_test2": {
+  "pearson": 0.17475025753480183,
+  "spearman": 0.13833456633456634,
+  "n": 1000,
+  "direct_fit_states": {
+   "pearson": 0.5504783470855377,
+   "spearman": 0.8895369375369375
+  }
+ },
+ "rel_test1": {
+  "auc": 0.8911079887595343,
+  "pairs": 200
+ },
+ "rel_test2": {
+  "auc": 0.8697236562405102,
+  "pairs": 200
+ }
+}

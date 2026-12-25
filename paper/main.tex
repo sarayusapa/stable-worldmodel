@@ -1,17 +1,12 @@
 \documentclass{article}
 
 % ---------------------------------------------------------------------
-% NeurIPS style. "preprint" = non-anonymized, arXiv-style; no workshop
-% title or double-blind line numbers needed at this draft stage. Swap
-% to [dblblindworkshop]/[sglblindworkshop] (with \workshoptitle{...})
-% or [main] when a venue is picked -- see neurips_2026.tex for options.
+% NeurIPS style, "preprint" (non-anonymized). ICWM 2027 is single-blind,
+% 9 pages max; swap the option when the venue's style file is known.
+% geometry is NOT loaded: the style file sets the page geometry.
 % ---------------------------------------------------------------------
 \usepackage[preprint]{neurips_2026}
 
-% ---------------------------------------------------------------------
-% Packages. geometry is NOT loaded here -- neurips_2026.sty sets the
-% page geometry itself and tweaking it is grounds for desk rejection.
-% ---------------------------------------------------------------------
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,amsthm}
@@ -24,6 +19,8 @@
 \usepackage{enumitem}
 \usepackage{xspace}
 \usepackage{nicefrac}
+\usepackage{multirow}
+\usepackage{float}
 
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta, positioning, fit, backgrounds, calc, shapes.geometric, decorations.pathreplacing}
@@ -34,22 +31,15 @@
 % Macros
 % ---------------------------------------------------------------------
 \newcommand{\method}{\textsc{PhysWM}\xspace}
-\newcommand{\pathA}{Path~A\xspace}
-\newcommand{\pathB}{Path~B\xspace}
-\newcommand{\theparam}{\ensuremath{\theta}}
-\newcommand{\stategt}{\ensuremath{s_{\mathrm{next}}}}
-\newcommand{\stateA}{\ensuremath{s_A}}
-\newcommand{\stateB}{\ensuremath{s_B}}
-\newcommand{\stopgrad}[1]{\ensuremath{\mathrm{sg}\!\left[#1\right]}}
 \newcommand{\R}{\ensuremath{\mathbb{R}}}
 \newcommand{\loss}{\ensuremath{\mathcal{L}}}
+\newcommand{\that}{\ensuremath{\hat\theta}}
 \newcommand{\TODO}[1]{{\color{red}\textbf{[TODO: #1]}}}
 
-\title{Filling the Hierarchy from the Top:\\
-Inducing Physical Latents from a World Model's Own Predictions}
+\title{World Models See Physics They Don't Use}
 
 \author{%
-  \TODO{author list} \\
+  Sarayu Anantharaman \\
   \TODO{affiliation} \\
   \texttt{\TODO{email}}
 }
@@ -59,29 +49,33 @@ Inducing Physical Latents from a World Model's Own Predictions}
 
 \begin{abstract}
 Self-supervised visual encoders learn strong high-level semantics but
-underspecify the low-level physical abstractions, mass, drag,
-friction, that support them: latent world models built on these
-encoders predict future states accurately while remaining blind to the
-physics that produced them. We ask whether a model's own reliable
-next-state prediction can supervise the induction of this missing
-physical representation. We introduce a two-path world model: a
-standard latent predictor gives an accurate next-state estimate, and a
-low-capacity probe reads physical parameters $\theta$ from the same
-action-conditioned latent, passes them through a frozen physics
-solver, and is trained to reproduce the predictor's own prediction
-under a stop-gradient, never a dataset or parameter label. We
-instantiate this on three benchmarks with independent hand-derived
-solvers: contact-rich manipulation (Fetch push, real MuJoCo physics),
-Push-T with per-episode randomized ground-truth physics, and an
-analytic control task (cart-pole) with no ground truth at all. Fetch's
-predictive premise holds cleanly (Path A beats persistence in all
-seeds); Push-T's label-free probe beats a shuffled-episode control in
-every seed; cart-pole shows the same directional signal at a data
-scale too small to be conclusive. Labeled $R^2$ against true parameters
-remains negative across benchmarks at current episode budgets, a
-data-floor limitation we report rather than hide. \TODO{Downstream
-control under parameter shift, once run.} The whole study runs on a
-single consumer GPU.
+underspecify the low-level abstractions that support them, a hierarchy
+that is tall but thin at the bottom. Physical parameters such as mass,
+damping and friction are exactly such abstractions, and latent world
+models predict future states accurately while their predictions stay
+insensitive to them. The model knows what happens next but not the
+physics of why it happens. We ask whether that physics is missing from
+the model or present and unused. To answer without parameter labels, a
+low-capacity probe reads physical parameters from a frozen world
+model's latent, passes them through a differentiable physics equation,
+and is trained only so that the equation reproduces measured motion.
+Because the probe is small and the equation is fixed, it can only
+reduce its error by recovering parameters that are physically
+meaningful. The parameters are present. On three \texttt{dm\_control}
+systems and a task-trained world model, the probe removes 59--64\% of
+the error of default physics, and
+controls (untrained encoder, scrambled time, a dummy parameter, passive
+motion) show it reads motion rather than appearance. Generic pretrained
+encoders carry little of this: frozen V-JEPA~2 sits near raw pixels on two
+of three systems and does not improve from L to G, while small models trained on the
+system's dynamics carry the most. The probe transfers to the PhysVid
+benchmark, where it matches readouts trained with labels (friction 0.82
+vs 0.83 Pearson; elasticity 0.69 vs 0.73), and to real friction video,
+where states measured by optical flow give 0.93 pair AUC against 0.87
+for labelled real-video adaptation. The bottom of the hierarchy is
+filled; the top does not read it. Feeding the probe's estimate back
+into the predictor connects the two and cuts 5-step prediction error by
+a factor of two to three.
 \end{abstract}
 
 \input{sections/introduction}
@@ -89,8 +83,11 @@ single consumer GPU.
 \input{sections/method}
 \input{sections/experimental_setup}
 \input{sections/results}
+\input{sections/conclusion}
 
 \bibliographystyle{plainnat}
 \bibliography{refs}
+
+\input{sections/appendix}
 
 \end{document}

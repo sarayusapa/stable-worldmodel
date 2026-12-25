@@ -1,0 +1,12 @@
+
+===== runs/realwm/dreamer (8 groups)
+dreamer_pendulum                   [3] probe 0.010±0.000 default 0.0442 removed 77.403±0.064%  width 256
+dreamer_pendulumrand               [3] probe 0.039±0.001 default 0.0442 removed 12.667±1.153%  width 256
+dreamer_pendulumshuf               [3] probe 0.047±0.000 default 0.0442 removed -6.973±0.923%  width 256
+dreamer_reacher                    [3] probe 0.076±0.001 default 0.2972 removed 74.329±0.182%  width 256
+dreamer_reacherrand                [3] probe 0.162±0.002 default 0.2972 removed 45.498±0.582%  width 256
+dreamer_reachershuf                [3] probe 0.256±0.001 default 0.2972 removed 13.836±0.493%  width 256
+use_dreamer_pendulum               [3] A R² θ | 3 frames {'pole_mass': 0.92, 'damping': 0.9} | 9 frames {'pole_mass': 0.92, 'damping': 0.9}
+                                        B resid: R²|x 0.417±0.003  θ-gain 0.171±0.004 (shuf -0.004±0.005) | truth θ-gain 0.022±0.002 | share of θ effect still in error 0.157±0.015
+use_dreamer_reacher                [3] A R² θ | 3 frames {'arm_mass': -0.08, 'hand_mass': 0.42, 'damping': 0.97} | 9 frames {'arm_mass': -0.15, 'hand_mass': 0.45, 'damping': 0.96}
+                                        B resid: R²|x 0.013±0.000  θ-gain 0.001±0.001 (shuf -0.000±0.001) | truth θ-gain 0.007±0.005 | share of θ effect still in error 0.014±0.006

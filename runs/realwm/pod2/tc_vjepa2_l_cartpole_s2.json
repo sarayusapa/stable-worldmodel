@@ -1,0 +1,78 @@
+{
+ "task": "cartpole",
+ "wm": "ckpt/realwm/vjepa2_l_cartpole",
+ "seed": 2,
+ "theta_names": [
+  "cart_mass",
+  "pole_mass"
+ ],
+ "steps": 3000,
+ "horizon": 5,
+ "probe_r2_log_theta_val": {
+  "cart_mass": 0.8563883900642395,
+  "pole_mass": -0.09883904457092285
+ },
+ "original": {
+  "err_1step": 0.22656913101673126,
+  "err_k": 0.3528543710708618
+ },
+ "control": {
+  "err_1step": 0.21007919311523438,
+  "err_k": 0.37240612506866455,
+  "rel_1step_vs_original": 0.9272189736366272,
+  "rel_k_vs_original": 1.0554102659225464
+ },
+ "probe": {
+  "err_1step": 0.19946475327014923,
+  "err_k": 0.29633763432502747,
+  "rel_1step_vs_original": 0.8803703784942627,
+  "rel_k_vs_original": 0.8398298621177673,
+  "err_1step_theta_from_other_episode": 0.21089261770248413,
+  "err_k_theta_from_other_episode": 0.3638308644294739,
+  "control_minus_this_1step": {
+   "mean": 0.010614441409707069,
+   "lo": 0.00869794861227274,
+   "hi": 0.012735508730635047,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.07606851555407047,
+   "lo": 0.0690356210526079,
+   "hi": 0.08353696029633284,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.0674932249635458,
+   "lo": 0.05599835291877389,
+   "hi": 0.07943203360959888,
+   "sig": true
+  }
+ },
+ "oracle": {
+  "err_1step": 0.19911588728427887,
+  "err_k": 0.290286123752594,
+  "rel_1step_vs_original": 0.87883061170578,
+  "rel_k_vs_original": 0.8226796984672546,
+  "err_1step_theta_from_other_episode": 0.21189415454864502,
+  "err_k_theta_from_other_episode": 0.36980897188186646,
+  "control_minus_this_1step": {
+   "mean": 0.010963311269879341,
+   "lo": 0.009162581373006106,
+   "hi": 0.013009206369519234,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.08211999408900737,
+   "lo": 0.07522994041442871,
+   "hi": 0.08927761166170241,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.07952282153069973,
+   "lo": 0.06715078379958868,
+   "hi": 0.09218710754998029,
+   "sig": true
+  }
+ },
+ "seconds": 2003.3352212905884
+}

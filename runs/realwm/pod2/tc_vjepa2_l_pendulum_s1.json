@@ -1,0 +1,78 @@
+{
+ "task": "pendulum",
+ "wm": "ckpt/realwm/vjepa2_l_pendulum",
+ "seed": 1,
+ "theta_names": [
+  "pole_mass",
+  "damping"
+ ],
+ "steps": 3000,
+ "horizon": 5,
+ "probe_r2_log_theta_val": {
+  "pole_mass": 0.09257763624191284,
+  "damping": 0.35086536407470703
+ },
+ "original": {
+  "err_1step": 0.2035111039876938,
+  "err_k": 0.2629281282424927
+ },
+ "control": {
+  "err_1step": 0.19479574263095856,
+  "err_k": 0.2625961899757385,
+  "rel_1step_vs_original": 0.9571750164031982,
+  "rel_k_vs_original": 0.9987375140190125
+ },
+ "probe": {
+  "err_1step": 0.18571928143501282,
+  "err_k": 0.2397218942642212,
+  "rel_1step_vs_original": 0.9125756621360779,
+  "rel_k_vs_original": 0.9117392301559448,
+  "err_1step_theta_from_other_episode": 0.20495624840259552,
+  "err_k_theta_from_other_episode": 0.2800101041793823,
+  "control_minus_this_1step": {
+   "mean": 0.009076453298330307,
+   "lo": 0.0033828498125076296,
+   "hi": 0.014611537167802453,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.022874274179339408,
+   "lo": 0.01300944204442203,
+   "hi": 0.03267976387217641,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.04028816930949688,
+   "lo": 0.028753890456631778,
+   "hi": 0.052195606308057904,
+   "sig": true
+  }
+ },
+ "oracle": {
+  "err_1step": 0.16427604854106903,
+  "err_k": 0.1913861781358719,
+  "rel_1step_vs_original": 0.8072092533111572,
+  "rel_k_vs_original": 0.7279030084609985,
+  "err_1step_theta_from_other_episode": 0.2120845913887024,
+  "err_k_theta_from_other_episode": 0.29591280221939087,
+  "control_minus_this_1step": {
+   "mean": 0.030519692599773406,
+   "lo": 0.025823893243446947,
+   "hi": 0.03572933807037771,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.07120999813079834,
+   "lo": 0.06326431099884212,
+   "hi": 0.07944605295732618,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.10452661789953709,
+   "lo": 0.09046624972112477,
+   "hi": 0.11864364408887923,
+   "sig": true
+  }
+ },
+ "seconds": 1836.8002669811249
+}

@@ -1,0 +1,78 @@
+{
+ "task": "cartpole",
+ "wm": "ckpt/realwm/dinowm_cartpole",
+ "seed": 0,
+ "theta_names": [
+  "cart_mass",
+  "pole_mass"
+ ],
+ "steps": 200,
+ "horizon": 5,
+ "probe_r2_log_theta_val": {
+  "cart_mass": 0.7745969891548157,
+  "pole_mass": -0.7090404033660889
+ },
+ "original": {
+  "err_1step": 0.11516246199607849,
+  "err_k": 0.24320746958255768
+ },
+ "control": {
+  "err_1step": 0.11544451117515564,
+  "err_k": 0.2622019946575165,
+  "rel_1step_vs_original": 1.0024491548538208,
+  "rel_k_vs_original": 1.0781000852584839
+ },
+ "probe": {
+  "err_1step": 0.11539935320615768,
+  "err_k": 0.2614518404006958,
+  "rel_1step_vs_original": 1.0020570755004883,
+  "rel_k_vs_original": 1.075015664100647,
+  "err_1step_theta_from_other_episode": 0.11543148756027222,
+  "err_k_theta_from_other_episode": 0.2617298364639282,
+  "control_minus_this_1step": {
+   "mean": 4.515845328569412e-05,
+   "lo": 3.381635714322329e-05,
+   "hi": 5.679364409297704e-05,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.0007501791417598724,
+   "lo": 0.0006466446667909622,
+   "hi": 0.0008530304208397866,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.0002780202776193619,
+   "lo": 0.00013892845064401627,
+   "hi": 0.0004194410461932421,
+   "sig": true
+  }
+ },
+ "oracle": {
+  "err_1step": 0.11539933830499649,
+  "err_k": 0.2614692747592926,
+  "rel_1step_vs_original": 1.0020568370819092,
+  "rel_k_vs_original": 1.075087308883667,
+  "err_1step_theta_from_other_episode": 0.11542785912752151,
+  "err_k_theta_from_other_episode": 0.26168546080589294,
+  "control_minus_this_1step": {
+   "mean": 4.5172758400440214e-05,
+   "lo": 2.9321852140128614e-05,
+   "hi": 6.008734554052354e-05,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.0007327435165643692,
+   "lo": 0.0006088778730481863,
+   "hi": 0.0008603625372052193,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.00021617919206619264,
+   "lo": 5.5466923862695696e-05,
+   "hi": 0.00037614139728248125,
+   "sig": true
+  }
+ },
+ "seconds": 604.2268123626709
+}

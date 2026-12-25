@@ -1,0 +1,54 @@
+
+===== runs/realwm/pod2 (41 groups)
+ctx2_vjepa2_g_cartpole             [3] probe 0.139±0.000 default 0.1457 removed 4.265±0.254%  width 256
+ctx2_vjepa2_g_reacher              [3] probe 0.206±0.002 default 0.2972 removed 30.726±0.791%  width 256
+ctx2_vjepa2_h_cartpole             [3] probe 0.138±0.001 default 0.1457 removed 5.312±0.954%  width 256
+ctx2_vjepa2_h_pendulum             [3] probe 0.044±0.000 default 0.0442 removed 1.292±0.952%  width 256
+ctx2_vjepa2_h_reacher              [3] probe 0.213±0.002 default 0.2972 removed 28.259±0.747%  width 256
+ctx2_vjepa2_l_cartpole             [3] probe 0.133±0.000 default 0.1457 removed 8.811±0.279%  width 256
+ctx2_vjepa2_l_pendulum             [3] probe 0.042±0.000 default 0.0442 removed 5.613±0.845%  width 256
+ctx2_vjepa2_l_reacher              [3] probe 0.206±0.001 default 0.2972 removed 30.717±0.441%  width 256
+layer_vjepa2_l_L04_cartpole        [3] probe 0.138±0.001 default 0.1457 removed 4.982±0.547%  width 256
+layer_vjepa2_l_L04_reacher         [3] probe 0.201±0.002 default 0.2972 removed 32.285±0.568%  width 256
+layer_vjepa2_l_L08_cartpole        [2] probe 0.135±0.001 default 0.1457 removed 7.459±0.522%  width 256
+layer_vjepa2_l_L08_reacher         [1] probe 0.194 default 0.2972 removed 34.746%  width 256
+layer_vjepa2_l_L12_reacher         [3] probe 0.193±0.001 default 0.2972 removed 35.038±0.258%  width 256
+layer_vjepa2_l_L16_cartpole        [3] probe 0.131±0.001 default 0.1457 removed 9.988±0.682%  width 256
+layer_vjepa2_l_L16_pendulum        [1] probe 0.041 default 0.0442 removed 7.078%  width 256
+layer_vjepa2_l_L16_reacher         [2] probe 0.195±0.002 default 0.2972 removed 34.413±0.543%  width 256
+layer_vjepa2_l_L20_cartpole        [3] probe 0.130±0.002 default 0.1457 removed 10.782±1.233%  width 256
+layer_vjepa2_l_L20_reacher         [3] probe 0.191±0.001 default 0.2972 removed 35.895±0.402%  width 256
+layer_vjepa2_l_L24_cartpole        [1] probe 0.133 default 0.1457 removed 8.585%  width 256
+layer_vjepa2_l_L24_pendulum        [1] probe 0.041 default 0.0442 removed 6.690%  width 256
+layer_vjepa2_l_L24_reacher         [2] probe 0.185±0.000 default 0.2972 removed 37.817±0.029%  width 256
+shuf_supvit_cartpole               [1] probe 0.140 default 0.1457 removed 3.993%  width 256
+shuf_supvit_pendulum               [1] probe 0.052 default 0.0442 removed -18.571%  width 256
+shuf_supvit_reacher                [1] probe 0.275 default 0.2972 removed 7.394%  width 256
+supvit_cartpole                    [3] probe 0.101±0.001 default 0.1457 removed 30.342±0.550%  width 256
+supvit_pendulum                    [3] probe 0.031±0.000 default 0.0442 removed 29.236±0.944%  width 256
+supvit_reacher                     [3] probe 0.142±0.003 default 0.2972 removed 52.340±0.853%  width 256
+tc_vjepa2_l_cartpole               [3] 5-step rel: control 1.024±0.027 probe 0.883±0.031 oracle 0.855±0.027 | uses θ (probe) 0.063±0.003
+tc_vjepa2_l_pendulum               [3] 5-step rel: control 0.963±0.026 probe 0.912±0.021 oracle 0.744±0.041 | uses θ (probe) 0.041±0.004
+tc_vjepa2_l_reacher                [3] 5-step rel: control 0.991±0.014 probe 0.844±0.006 oracle 0.794±0.007 | uses θ (probe) 0.158±0.006
+use_supvit_cartpole                [3] A R² θ | 3 frames {'cart_mass': 0.1, 'pole_mass': -0.02} | 9 frames {'cart_mass': 0.17, 'pole_mass': -0.09}
+                                        B resid: R²|x -0.001±0.000  θ-gain 0.000±0.000 (shuf 0.000±0.000) | truth θ-gain 0.001±0.004 | share of θ effect still in error -0.091±0.123
+use_supvit_pendulum                [3] A R² θ | 3 frames {'pole_mass': 0.03, 'damping': 0.19} | 9 frames {'pole_mass': 0.4, 'damping': 0.1}
+                                        B resid: R²|x -0.003±0.000  θ-gain 0.000±0.000 (shuf -0.000±0.000) | truth θ-gain -0.008±0.018 | share of θ effect still in error -0.004
+use_supvit_reacher                 [3] A R² θ | 3 frames {'arm_mass': -0.08, 'hand_mass': -0.05, 'damping': 0.45} | 9 frames {'arm_mass': -0.09, 'hand_mass': -0.06, 'damping': 0.44}
+                                        B resid: R²|x -0.002±0.000  θ-gain 0.000±0.000 (shuf -0.000±0.000) | truth θ-gain 0.014±0.005 | share of θ effect still in error 0.002±0.008
+use_vjepa2_g_cartpole              [3] A R² θ | 3 frames {'cart_mass': 0.1, 'pole_mass': -0.03} | 9 frames {'cart_mass': 0.18, 'pole_mass': -0.1}
+                                        B resid: R²|x 0.015±0.000  θ-gain 0.000±0.000 (shuf -0.000±0.000) | truth θ-gain -0.013±0.008 | share of θ effect still in error n/a
+use_vjepa2_g_reacher               [3] A R² θ | 3 frames {'arm_mass': -0.09, 'hand_mass': -0.05, 'damping': 0.42} | 9 frames {'arm_mass': -0.1, 'hand_mass': -0.08, 'damping': 0.43}
+                                        B resid: R²|x -0.002±0.000  θ-gain 0.000±0.000 (shuf -0.000±0.000) | truth θ-gain 0.056±0.017 | share of θ effect still in error 0.001±0.003
+use_vjepa2_h_cartpole              [3] A R² θ | 3 frames {'cart_mass': 0.11, 'pole_mass': -0.03} | 9 frames {'cart_mass': 0.18, 'pole_mass': -0.09}
+                                        B resid: R²|x -0.000±0.000  θ-gain 0.000±0.000 (shuf 0.000±0.000) | truth θ-gain 0.005±0.004 | share of θ effect still in error 0.160±0.190
+use_vjepa2_h_pendulum              [3] A R² θ | 3 frames {'pole_mass': 0.02, 'damping': 0.18} | 9 frames {'pole_mass': 0.29, 'damping': 0.08}
+                                        B resid: R²|x -0.002±0.000  θ-gain 0.010±0.001 (shuf 0.000±0.000) | truth θ-gain 0.007±0.024 | share of θ effect still in error 0.090
+use_vjepa2_h_reacher               [3] A R² θ | 3 frames {'arm_mass': -0.08, 'hand_mass': -0.04, 'damping': 0.43} | 9 frames {'arm_mass': -0.11, 'hand_mass': -0.09, 'damping': 0.44}
+                                        B resid: R²|x -0.002±0.000  θ-gain 0.000±0.000 (shuf -0.000±0.000) | truth θ-gain 0.077±0.013 | share of θ effect still in error 0.001±0.000
+use_vjepa2_l_cartpole              [3] A R² θ | 3 frames {'cart_mass': 0.12, 'pole_mass': -0.02} | 9 frames {'cart_mass': 0.18, 'pole_mass': -0.08}
+                                        B resid: R²|x 0.024±0.001  θ-gain 0.008±0.000 (shuf -0.000±0.000) | truth θ-gain 0.006±0.006 | share of θ effect still in error 1.372±0.895
+use_vjepa2_l_pendulum              [3] A R² θ | 3 frames {'pole_mass': 0.02, 'damping': 0.18} | 9 frames {'pole_mass': 0.31, 'damping': 0.1}
+                                        B resid: R²|x 0.007±0.000  θ-gain 0.001±0.000 (shuf -0.000±0.000) | truth θ-gain -0.001±0.014 | share of θ effect still in error 0.022
+use_vjepa2_l_reacher               [3] A R² θ | 3 frames {'arm_mass': -0.08, 'hand_mass': -0.05, 'damping': 0.43} | 9 frames {'arm_mass': -0.1, 'hand_mass': -0.08, 'damping': 0.44}
+                                        B resid: R²|x -0.002±0.000  θ-gain 0.001±0.000 (shuf 0.000±0.000) | truth θ-gain 0.046±0.010 | share of θ effect still in error 0.009±0.005

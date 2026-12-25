@@ -1,0 +1,44 @@
+{
+ "prop": "friction",
+ "model": "vjepa2_g",
+ "seed": 0,
+ "labels_used": false,
+ "n_train": 2903,
+ "val_eq_loss": 1.9814950227737427,
+ "lr_selected": 0.0001,
+ "val_eq_loss_by_lr": {
+  "0.001": 2.025848865509033,
+  "0.0003": 1.9884601831436157,
+  "0.0001": 1.9814950227737427
+ },
+ "abs_test1": {
+  "pearson": 0.8111610741162041,
+  "spearman": 0.8178487579621894,
+  "n": 2000,
+  "direct_fit_states": {
+   "pearson": 0.9972299414076997,
+   "spearman": 0.9969144511528927
+  }
+ },
+ "abs_test2": {
+  "pearson": 0.4741030847766464,
+  "spearman": 0.4953761693440423,
+  "n": 2000,
+  "direct_fit_states": {
+   "pearson": 0.9977178982075832,
+   "spearman": 0.9971023577755894
+  }
+ },
+ "rel_test1": {
+  "auc": 0.9171891636105525,
+  "pairs": 186
+ },
+ "rel_test2": {
+  "auc": 0.9272619751626258,
+  "pairs": 184
+ },
+ "rel_test3": {
+  "auc": 0.0,
+  "pairs": 100
+ }
+}

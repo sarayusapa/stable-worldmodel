@@ -1,62 +1,118 @@
 \section{Method}
 \label{sec:method}
 
-\Cref{fig:overview} (right) lays out the two-path world model
-(\method).
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{\input{figures/probe}}
+\caption{The label-free physical probe. A frozen world model encodes
+two consecutive frames and predicts the next latent. For each context
+step the probe sees the current latent, the action, the observed next
+latent and the model's surprise (observed minus predicted), averages a
+per-step MLP over the context, and outputs $\that$. A known equation
+turns $\that$ into a predicted next state, compared with the measured
+next state from a simulator or a tracker. Gradients pass through the equation
+into the probe only. The world model is never updated and no $\theta$
+label is used.}
+\label{fig:method}
+\end{figure}
 
-\paragraph{Shared latent, two heads.} A single encoder $f_\phi$
-produces per-frame patch tokens $z_t=f_\phi(o_t)$. A block-causal
-spatio-temporal transformer $g_\psi$ \citep{zhou2024dinowm} attends
-over frames $\le t$ and predicts a residual update,
-$\hat z_{t+1}=z_t+g_\psi(z_{1:t},a_{1:t})$. \pathA decodes
-$s_{A,t+1}=d_\chi(\hat z_{t+1})$, an ordinary next-state predictor,
-trained the way any DINO-WM-style predictor is trained. \pathB reads
-the \emph{same} $\hat z_{1:t}$ (not the raw encoder output $z$;
-reading $z$ directly is kept only as a falsifying ablation,
-\Cref{sec:setup-benchmarks}) with a deliberately low-capacity probe
-$h_\rho$, restricted to frames the solver steps \emph{from}, never the
-predicted frame:
+\paragraph{Setting.}
+An episode gives frames $o_{0:T}$, actions $a_{0:T-1}$ and measured
+states $s_{0:T}$ (joint angles and velocities from a simulator, or
+object speed from a tracker). The dynamics depend on parameters
+$\theta\in\R^k_{>0}$ that are fixed within an episode and vary across
+episodes. A frozen world model gives latents $z_t=E(o_t)$ and
+predictions $\hat z_{t+1}=P(z_{\le t},a_{\le t})$. We assume a
+differentiable equation $s_{t+1}\approx f(s_t,a_t;\theta)$ is known up
+to $\theta$.
+
+\paragraph{Probe.}
+For a context window of $C=8$ steps the probe computes
 \begin{equation}
-  \theta = \mathrm{lo} + (\mathrm{hi}-\mathrm{lo})\odot\sigma\big(h_\rho(\hat z_{1:t})\big)
-  \in[\mathrm{lo},\mathrm{hi}]^K,
-  \qquad
-  s_{B,t+1}=S(s_t,a_t,\theta),
+\that=b\Big(u\Big(\frac{1}{C}\sum_{t\in\text{ctx}} g\big([z_t,\,a_t,\,z_{t+1},\,z_{t+1}-\hat z_{t+1}]\big)\Big)\Big),
+\label{eq:probe}
 \end{equation}
-with $\mathrm{lo},\mathrm{hi}$ fixed, not learned, and $S$ a
-hand-derived, zero-parameter integrator per benchmark
-(\Cref{sec:experimental-setup}), never trained.
+with $g$ a two-layer MLP (width 256), $u$ a linear head initialised to
+zero so that training starts at default physics, and $b$ a map onto the
+allowed parameter range. The pair $(z_t,z_{t+1})$ with $a_t$ exposes
+the response to a push, which is where mass shows; the surprise term
+$z_{t+1}-\hat z_{t+1}$ exposes where the model's average physics went
+wrong. For video benchmarks without actions we replace the mean with
+attentive pooling over frozen tokens.
 
-\paragraph{Objective.} All losses are computed in a normalized state
-space:
+\paragraph{Training signal.}
+The probe is trained so that the equation, run with $\that$,
+reproduces the measured transitions of its context:
 \begin{equation}
-  \label{eq:loss}
-  \mathcal L = \underbrace{\|s_A-s_{\mathrm{next}}\|^2}_{\mathcal L_A}
-  + \alpha\underbrace{\|s_B-\mathrm{sg}[s_A]\|^2}_{\mathcal L_B}
-  + \beta\underbrace{\|s_A-s_B\|^2}_{\mathcal L_{\mathrm{consistency}}},
+\loss=\frac{1}{C}\sum_{t\in\text{ctx}}\big\lVert \big(f(s_t,a_t;\that)-s_{t+1}\big)\oslash\sigma\big\rVert^2,
+\label{eq:loss}
 \end{equation}
-$\beta=0$ by default. $\mathcal L_B$'s target is $\mathrm{sg}[s_A]$,
-\pathA's own prediction with gradient stopped, never the dataset label
-$s_{\mathrm{next}}$: fitting $S(\cdot,\cdot,\theta)$ directly to
-$s_{\mathrm{next}}$ tests whether the solver can match a transition
-for some $\theta$, a question $\mathcal L_A$ already answers with a
-higher-capacity function class; targeting $\mathrm{sg}[s_A]$ instead
-asks whether a near-zero-capacity, physically-constrained probe can
-recover the compact parameterization underneath a prediction the
-model already trusts. The stop-gradient keeps this well-posed: $\mathcal
-L_B$ never moves \pathA's decoder or predictor, so the pressure runs
-one way, general prediction onto the physics probe, rather than
-letting \pathA drift toward whatever \pathB finds easiest.
+where $\sigma$ is the per-dimension standard deviation of
+$s_{t+1}-s_t$ over the training set. Gradients flow through $f$ into
+$g$ and $u$; $E$ and $P$ are frozen. We grade on held-out episodes, on
+query steps after the context, with the root of the same normalised
+error. In these units the copy baseline $s_{t+1}=s_t$ scores about 1.
+We compare against default $\theta$, true $\theta$ and direct
+per-window fitting of $\theta$ by gradient descent.
 
-\paragraph{Design invariants (checked, not conventions).} (1) $s_A$,
-$s_B$ branch from the same $z$ and are compared only at the loss,
-neither fit to the other after the fact. (2) $\mathcal L_A$'s gradient
-into the predictor is the only one that originates from
-$s_{\mathrm{next}}$; with $\beta=0$, $\mathcal L_B$'s gradient never
-reaches \pathA. (3) $\theta$ is always a forward-pass probe output,
-never a free variable optimized directly to a target, so $\mathcal
-L_B$ cannot be driven to zero by memorizing a per-episode value
-independent of $z$. (4) $S$ owns zero learnable parameters, so the
-only way to lower $\mathcal L_B$ is to move $\theta$ in a direction
-$S$'s fixed equations turn into a better match for \pathA, whether or
-not that direction is physically meaningful is exactly what
-\Cref{sec:results} tests.
+\paragraph{Choosing without labels.}
+Two choices could leak labels: the probe's learning rate and, where the
+physics is uncertain, the equation itself. We pick both by the
+held-out value of \cref{eq:loss}. For elasticity, for example, three
+contact equations (spring, damper, spring plus damper) are fitted
+directly to states on a validation split and the one with the lowest
+one-step error is used (\cref{sec:res-bench}).
+
+\paragraph{Real video.}
+On real clips the state is measured from the video. A fixed camera and
+a single moving object let us find the object by frame differencing,
+follow corner features with Lucas-Kanade optical flow
+\citep{lucas1981lk}, and express speed in object sizes per frame so
+that clips filmed at different distances are comparable. No labels and
+no learned tracker are involved.
+
+\paragraph{Conditioning the predictor on $\that$.}
+\label{sec:method-cond}
+To test whether a predictor can use what its latent holds, we add the
+probe's estimate to the action embedding,
+$e_t=\mathrm{emb}(a_t)+h(\log\that)$, where $h$ is a two-layer MLP whose
+last layer is initialised to zero, so training starts exactly at the
+original model. The predictor, action embedding and $h$ are fine-tuned
+on next-latent error with the encoder frozen. $\that$ is read from each
+episode's first 16 steps only, and predictions are graded from step 16
+onward, so the predictor never receives information about the future it
+is graded on.
+For predictors that work on patch tokens (DINO-WM, V-JEPA~2), $h(\log\that)$
+is added to the per-frame action embedding that is attached to every
+patch.
+
+\paragraph{Does the predictor use $\theta$?}
+\label{sec:method-use}
+These tests use true $\theta$ for analysis only. Let $x_t$ be the
+predictor's input (the last three latents and their actions) and
+$r_t=z_{t+1}-\hat z_{t+1}$ its error. For attribution we train two
+heads on the training episodes, $g_0(x_t)$ and
+$g_1(x_t,\log\theta)$, to predict $r_t$, and report
+$1-\mathrm{MSE}(g_1)/\mathrm{MSE}(g_0)$ on held-out episodes: the share
+of the remaining error that $\theta$ explains beyond what the predictor
+already saw. The same head given $\theta$ of another episode is the
+control. For steering we shift every latent in $x_t$ along the
+direction that linearly encodes $\log\theta_j$, by one standard
+deviation of $\log\theta_j$, re-run the frozen predictor, and measure
+how much of the shift appears in $\hat z_{t+1}$ along the same
+direction, relative to how much the true $z_{t+1}$ moves per standard
+deviation. A random direction of the same norm (20 draws) is the
+control.
+
+\paragraph{Planning through the world model.}
+\label{sec:method-plan}
+To plan, a small decoder trained on the training episodes maps
+$(z_t,a_t,z_{t+1})$ to the state. CEM (256 samples, 25 elites, 6
+iterations, horizon 10) rolls the predictor forward from the encoded
+frames and scores the decoded final state against a random target.
+Actions are executed in MuJoCo, either all at once (open loop) or one
+at a time with re-planning from a newly rendered and encoded frame
+(closed loop). An episode succeeds when the final position and velocity
+are within a fixed tolerance of the target. We compare the frozen
+model, the no-$\theta$ fine-tune, the model conditioned on the probe's
+$\that$ read from the filmed context, and the model given true $\theta$.

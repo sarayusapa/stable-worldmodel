@@ -13,8 +13,12 @@ of the MuJoCo equation reproduce the next state. Results:
    - `--theta-ood`: θ outside the training range.
    - `--unmodelled {friction,lag,gear}`: physics the solver can't
      express.
-2. `train_wm.py`, `wm_models.py`: train / load the world models (LeWM,
-   DINO-WM, off-the-shelf LeWM-Reacher).
+2. `train_wm.py`, `wm_models.py`: train / load the world models:
+   - LeWM, DINO-WM, off-the-shelf LeWM-Reacher
+   - `pldm`: LeWM's network with the VCReg objective
+   - `vjepa2_l` / `_h` / `_g`: frozen V-JEPA 2 plus a trained
+     action-conditioned predictor. Frame latents are cached to
+     `zcache.pt` and reused by `extract.py`.
 3. `extract.py`: run a frozen world model over a dataset → latents `z`
    and predicted latents `zh` (`feats/*.npz`).
    - Stress flags: `--shuffle-frames`, `--pixel-noise`, `--drop-frames`.
@@ -29,6 +33,11 @@ of the MuJoCo equation reproduce the next state. Results:
 - `controls.py`: all "is it real" controls and stress tests (E8, E9):
   `--dummy`, `--ctx k`, `--add-train`, `--extra-eval`.
 - `pixel_feats.py`: raw-pixel and untrained-LeWM baselines.
+- `ae_feats.py`: the no-dynamics control (LeWM encoder trained as a frame
+  autoencoder; E12).
+- `identifiability.py`: the Cramér-Rao bound vs probe R² (E11).
+- `theta_cond.py`: θ-conditioned predictor (control / probe θ / true θ),
+  1- and 5-step error, wrong-θ test (E13).
 - `ground_wm.py`: claim B grounding fine-tune (E7). Modes
   control / pathA / data.
 - `plan.py`: planning with probe / default / fitted / true θ (E10).
@@ -37,7 +46,9 @@ of the MuJoCo equation reproduce the next state. Results:
   seeds.
 
 ## Where things are
-- Results (JSON, small): `runs/realwm/{ctrl,ctrl2,g,plan,v7}/`.
+- Results (JSON, small): `runs/realwm/{ctrl,ctrl2,g,plan,v7,pod,tc}/`
+  (`pod` = the Dec 11 pod runs; `tc` = θ-conditioning).
+- Pod / omen queue scripts: `runs/pod_*.sh`, `runs/omen_*.sh`.
 - Data, features and checkpoints: on omen only
   (`~/sarayu/stable-worldmodel/{data,feats,ckpt}/realwm`).
 

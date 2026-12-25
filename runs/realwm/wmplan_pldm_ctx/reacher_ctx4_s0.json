@@ -1,0 +1,46 @@
+{
+ "task": "reacher",
+ "wm": "ckpt/realwm/pldm_reacher",
+ "tc_dir": "ckpt/realwm/tc_pldm_reacher",
+ "seed": 0,
+ "episodes": 100,
+ "horizon": 10,
+ "tolerance": [
+  0.2,
+  1.0
+ ],
+ "theta_names": [
+  "arm_mass",
+  "hand_mass",
+  "damping"
+ ],
+ "ctx": 4,
+ "theta_range": [
+  0.5,
+  2.0
+ ],
+ "ood": false,
+ "cem": {
+  "samples": 256,
+  "elites": 25,
+  "iters": 6
+ },
+ "probe_theta_r2": {
+  "arm_mass": -0.21784264031874434,
+  "hand_mass": -0.6970075773180127,
+  "damping": 0.6128108367340119
+ },
+ "results": {
+  "probe": {
+   "open": {
+    "success": 0.29,
+    "pos_err_median": 0.3268934040510547
+   },
+   "closed": {
+    "success": 0.72,
+    "pos_err_median": 0.13485192969219817
+   }
+  }
+ },
+ "seconds": 343.1
+}

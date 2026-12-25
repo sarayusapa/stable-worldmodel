@@ -1,0 +1,78 @@
+{
+ "task": "pendulum",
+ "wm": "ckpt/realwm/dinowm_pendulum",
+ "seed": 0,
+ "theta_names": [
+  "pole_mass",
+  "damping"
+ ],
+ "steps": 3000,
+ "horizon": 5,
+ "probe_r2_log_theta_val": {
+  "pole_mass": 0.21501034498214722,
+  "damping": 0.3091062307357788
+ },
+ "original": {
+  "err_1step": 0.06420540064573288,
+  "err_k": 0.10819431394338608
+ },
+ "control": {
+  "err_1step": 0.048069220036268234,
+  "err_k": 0.09367172420024872,
+  "rel_1step_vs_original": 0.7486787438392639,
+  "rel_k_vs_original": 0.86577308177948
+ },
+ "probe": {
+  "err_1step": 0.04720165207982063,
+  "err_k": 0.08067959547042847,
+  "rel_1step_vs_original": 0.7351663708686829,
+  "rel_k_vs_original": 0.7456916570663452,
+  "err_1step_theta_from_other_episode": 0.06624489277601242,
+  "err_k_theta_from_other_episode": 0.11881885677576065,
+  "control_minus_this_1step": {
+   "mean": 0.0008675607107579708,
+   "lo": -0.001580472725443542,
+   "hi": 0.00324937201384455,
+   "sig": false
+  },
+  "control_minus_this_k": {
+   "mean": 0.01299211209639907,
+   "lo": 0.007335475815460086,
+   "hi": 0.018629802697803826,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.03813924500718713,
+   "lo": 0.02869706253800541,
+   "hi": 0.04777981321886182,
+   "sig": true
+  }
+ },
+ "oracle": {
+  "err_1step": 0.03360595181584358,
+  "err_k": 0.045277174562215805,
+  "rel_1step_vs_original": 0.5234131813049316,
+  "rel_k_vs_original": 0.41848015785217285,
+  "err_1step_theta_from_other_episode": 0.07056495547294617,
+  "err_k_theta_from_other_episode": 0.1256062388420105,
+  "control_minus_this_1step": {
+   "mean": 0.014463266218081116,
+   "lo": 0.012968675438314675,
+   "hi": 0.016032791246660055,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.04839454239234328,
+   "lo": 0.0440376143977046,
+   "hi": 0.05308186435792595,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.08032907242886722,
+   "lo": 0.07060282180062495,
+   "hi": 0.0909344755273778,
+   "sig": true
+  }
+ },
+ "seconds": 3346.2286994457245
+}

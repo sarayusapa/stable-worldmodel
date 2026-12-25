@@ -1,0 +1,80 @@
+{
+ "task": "reacher",
+ "wm": "ckpt/realwm/pldm_reacher",
+ "seed": 1,
+ "theta_names": [
+  "arm_mass",
+  "hand_mass",
+  "damping"
+ ],
+ "steps": 6000,
+ "horizon": 5,
+ "probe_r2_log_theta_val": {
+  "arm_mass": -0.303691029548645,
+  "hand_mass": -0.2820042371749878,
+  "damping": 0.8553949594497681
+ },
+ "original": {
+  "err_1step": 0.2404659241437912,
+  "err_k": 0.6847272515296936
+ },
+ "control": {
+  "err_1step": 0.2625077962875366,
+  "err_k": 0.720399022102356,
+  "rel_1step_vs_original": 1.0916632413864136,
+  "rel_k_vs_original": 1.0520963668823242
+ },
+ "probe": {
+  "err_1step": 0.16844892501831055,
+  "err_k": 0.4663499891757965,
+  "rel_1step_vs_original": 0.700510561466217,
+  "rel_k_vs_original": 0.6810740828514099,
+  "err_1step_theta_from_other_episode": 0.5753844976425171,
+  "err_k_theta_from_other_episode": 1.102672815322876,
+  "control_minus_this_1step": {
+   "mean": 0.09405883515253663,
+   "lo": 0.06941666746442206,
+   "hi": 0.1187503503037151,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.2540489822626114,
+   "lo": 0.20642233296111226,
+   "hi": 0.29875652972608807,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.6363228411227465,
+   "lo": 0.551778985677287,
+   "hi": 0.7179460867494345,
+   "sig": true
+  }
+ },
+ "oracle": {
+  "err_1step": 0.05156295374035835,
+  "err_k": 0.1414812207221985,
+  "rel_1step_vs_original": 0.2144293636083603,
+  "rel_k_vs_original": 0.20662419497966766,
+  "err_1step_theta_from_other_episode": 0.5657620429992676,
+  "err_k_theta_from_other_episode": 1.0925010442733765,
+  "control_minus_this_1step": {
+   "mean": 0.2109448131453246,
+   "lo": 0.18918435738701375,
+   "hi": 0.23440026619425045,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.5789177659898996,
+   "lo": 0.5465688710920513,
+   "hi": 0.6130714470976963,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.9510198066569865,
+   "lo": 0.8769180095926858,
+   "hi": 1.0249863198697569,
+   "sig": true
+  }
+ },
+ "seconds": 196.42133736610413
+}

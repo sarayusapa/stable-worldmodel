@@ -1,0 +1,78 @@
+{
+ "task": "cartpole",
+ "wm": "ckpt/realwm/vjepa2_l_cartpole",
+ "seed": 0,
+ "theta_names": [
+  "cart_mass",
+  "pole_mass"
+ ],
+ "steps": 3000,
+ "horizon": 5,
+ "probe_r2_log_theta_val": {
+  "cart_mass": 0.8540988564491272,
+  "pole_mass": -0.1811288595199585
+ },
+ "original": {
+  "err_1step": 0.22656913101673126,
+  "err_k": 0.3528543710708618
+ },
+ "control": {
+  "err_1step": 0.20682963728904724,
+  "err_k": 0.3622261881828308,
+  "rel_1step_vs_original": 0.9128764867782593,
+  "rel_k_vs_original": 1.0265600681304932
+ },
+ "probe": {
+  "err_1step": 0.20076316595077515,
+  "err_k": 0.31634005904197693,
+  "rel_1step_vs_original": 0.8861011266708374,
+  "rel_k_vs_original": 0.8965173363685608,
+  "err_1step_theta_from_other_episode": 0.21170398592948914,
+  "err_k_theta_from_other_episode": 0.3795817196369171,
+  "control_minus_this_1step": {
+   "mean": 0.006066468209028244,
+   "lo": 0.004146516498178244,
+   "hi": 0.008188875811174513,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.04588613770902157,
+   "lo": 0.03824785800650716,
+   "hi": 0.05357803056016565,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.06324168071150779,
+   "lo": 0.05224791783094406,
+   "hi": 0.07476163626089692,
+   "sig": true
+  }
+ },
+ "oracle": {
+  "err_1step": 0.1999402493238449,
+  "err_k": 0.31354790925979614,
+  "rel_1step_vs_original": 0.8824690580368042,
+  "rel_k_vs_original": 0.8886042833328247,
+  "err_1step_theta_from_other_episode": 0.21293844282627106,
+  "err_k_theta_from_other_episode": 0.3901279866695404,
+  "control_minus_this_1step": {
+   "mean": 0.006889416053891182,
+   "lo": 0.005115831876173616,
+   "hi": 0.00890917794406414,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.0486782793700695,
+   "lo": 0.0407597024794668,
+   "hi": 0.05672027855738997,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.07658006899058818,
+   "lo": 0.06510741203650833,
+   "hi": 0.0889593451358378,
+   "sig": true
+  }
+ },
+ "seconds": 2253.284543991089
+}

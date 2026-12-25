@@ -1,0 +1,78 @@
+{
+ "task": "cartpole",
+ "wm": "ckpt/realwm/vjepa2_l_cartpole",
+ "seed": 1,
+ "theta_names": [
+  "cart_mass",
+  "pole_mass"
+ ],
+ "steps": 3000,
+ "horizon": 5,
+ "probe_r2_log_theta_val": {
+  "cart_mass": 0.8481252789497375,
+  "pole_mass": -0.06442105770111084
+ },
+ "original": {
+  "err_1step": 0.22656913101673126,
+  "err_k": 0.3528543710708618
+ },
+ "control": {
+  "err_1step": 0.2076292634010315,
+  "err_k": 0.3489307165145874,
+  "rel_1step_vs_original": 0.9164057970046997,
+  "rel_k_vs_original": 0.9888802170753479
+ },
+ "probe": {
+  "err_1step": 0.20105472207069397,
+  "err_k": 0.32173988223075867,
+  "rel_1step_vs_original": 0.8873879909515381,
+  "rel_k_vs_original": 0.9118205904960632,
+  "err_1step_theta_from_other_episode": 0.2120443731546402,
+  "err_k_theta_from_other_episode": 0.38074830174446106,
+  "control_minus_this_1step": {
+   "mean": 0.006574543192982674,
+   "lo": 0.004817337509244681,
+   "hi": 0.008501280469819905,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.027190824672579765,
+   "lo": 0.019904230210930112,
+   "hi": 0.03440925192832947,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.059008411839604376,
+   "lo": 0.047345942130312325,
+   "hi": 0.07103963646478952,
+   "sig": true
+  }
+ },
+ "oracle": {
+  "err_1step": 0.19882597029209137,
+  "err_k": 0.3013111352920532,
+  "rel_1step_vs_original": 0.8775510191917419,
+  "rel_k_vs_original": 0.8539249300956726,
+  "err_1step_theta_from_other_episode": 0.21248804032802582,
+  "err_k_theta_from_other_episode": 0.37926799058914185,
+  "control_minus_this_1step": {
+   "mean": 0.00880331091582775,
+   "lo": 0.0069462926145643,
+   "hi": 0.01079501160234213,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.047619551047682764,
+   "lo": 0.03981434292159975,
+   "hi": 0.055513482019305234,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.07795684836804867,
+   "lo": 0.0649931398127228,
+   "hi": 0.09158985865674912,
+   "sig": true
+  }
+ },
+ "seconds": 2081.603840112686
+}

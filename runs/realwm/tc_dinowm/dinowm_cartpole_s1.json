@@ -1,0 +1,78 @@
+{
+ "task": "cartpole",
+ "wm": "ckpt/realwm/dinowm_cartpole",
+ "seed": 1,
+ "theta_names": [
+  "cart_mass",
+  "pole_mass"
+ ],
+ "steps": 3000,
+ "horizon": 5,
+ "probe_r2_log_theta_val": {
+  "cart_mass": 0.871820867061615,
+  "pole_mass": -0.13344049453735352
+ },
+ "original": {
+  "err_1step": 0.115167036652565,
+  "err_k": 0.24305467307567596
+ },
+ "control": {
+  "err_1step": 0.09276338666677475,
+  "err_k": 0.23253627121448517,
+  "rel_1step_vs_original": 0.8054682016372681,
+  "rel_k_vs_original": 0.9567241072654724
+ },
+ "probe": {
+  "err_1step": 0.08808676898479462,
+  "err_k": 0.19095736742019653,
+  "rel_1step_vs_original": 0.7648609280586243,
+  "rel_k_vs_original": 0.7856560349464417,
+  "err_1step_theta_from_other_episode": 0.09700290858745575,
+  "err_k_theta_from_other_episode": 0.24200069904327393,
+  "control_minus_this_1step": {
+   "mean": 0.004676624145358801,
+   "lo": 0.0038632424003444614,
+   "hi": 0.0055101786977611485,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.04157890617847443,
+   "lo": 0.03534196724649519,
+   "hi": 0.04789020159561187,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.05104335740208626,
+   "lo": 0.04220208438299596,
+   "hi": 0.060488459158688786,
+   "sig": true
+  }
+ },
+ "oracle": {
+  "err_1step": 0.08747795224189758,
+  "err_k": 0.18452958762645721,
+  "rel_1step_vs_original": 0.7595745921134949,
+  "rel_k_vs_original": 0.7592102289199829,
+  "err_1step_theta_from_other_episode": 0.09748601913452148,
+  "err_k_theta_from_other_episode": 0.2434592843055725,
+  "control_minus_this_1step": {
+   "mean": 0.0052854392118752,
+   "lo": 0.004454167162068188,
+   "hi": 0.00613505603466183,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.04800667218863964,
+   "lo": 0.041970769580453635,
+   "hi": 0.05421628855355084,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.05892969351261854,
+   "lo": 0.05003904866799712,
+   "hi": 0.06853957983013242,
+   "sig": true
+  }
+ },
+ "seconds": 2925.876007080078
+}

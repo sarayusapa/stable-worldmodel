@@ -231,3 +231,14 @@ results/
 local_scripts/
 CLAUDE.md
 uv.lock
+
+# pod checkpoints (large; kept locally only)
+ckpt_pod/
+
+# run scripts and results are tracked; large binaries are not
+!runs/*.sh
+feats/
+.DS_Store
+paper/*.blg
+paper/*.log
+paper/*.aux

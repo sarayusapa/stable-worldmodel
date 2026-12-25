@@ -1,0 +1,78 @@
+{
+ "task": "cartpole",
+ "wm": "ckpt/realwm/lewm_cartpole",
+ "seed": 0,
+ "theta_names": [
+  "cart_mass",
+  "pole_mass"
+ ],
+ "steps": 6000,
+ "horizon": 5,
+ "probe_r2_log_theta_val": {
+  "cart_mass": 0.9204210042953491,
+  "pole_mass": -0.18161165714263916
+ },
+ "original": {
+  "err_1step": 0.011337131261825562,
+  "err_k": 0.12693187594413757
+ },
+ "control": {
+  "err_1step": 0.011779893189668655,
+  "err_k": 0.15235720574855804,
+  "rel_1step_vs_original": 1.0390541553497314,
+  "rel_k_vs_original": 1.2003068923950195
+ },
+ "probe": {
+  "err_1step": 0.00753743015229702,
+  "err_k": 0.059624381363391876,
+  "rel_1step_vs_original": 0.6648445725440979,
+  "rel_k_vs_original": 0.4697352945804596,
+  "err_1step_theta_from_other_episode": 0.018532726913690567,
+  "err_k_theta_from_other_episode": 0.2133471816778183,
+  "control_minus_this_1step": {
+   "mean": 0.004242464223643765,
+   "lo": 0.0033618102695618293,
+   "hi": 0.0052426146758079994,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.09273283451329917,
+   "lo": 0.08255299402726815,
+   "hi": 0.10406964341085405,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.15372277178801597,
+   "lo": 0.1313727953718044,
+   "hi": 0.1770742668013554,
+   "sig": true
+  }
+ },
+ "oracle": {
+  "err_1step": 0.006814740132540464,
+  "err_k": 0.04727407544851303,
+  "rel_1step_vs_original": 0.6010991930961609,
+  "rel_k_vs_original": 0.3724365830421448,
+  "err_1step_theta_from_other_episode": 0.018421625718474388,
+  "err_k_theta_from_other_episode": 0.21428291499614716,
+  "control_minus_this_1step": {
+   "mean": 0.004965153825469315,
+   "lo": 0.0038813211882370528,
+   "hi": 0.006241163892496843,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.10508314148988575,
+   "lo": 0.0943337243013084,
+   "hi": 0.11669610900990665,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.16700882923789323,
+   "lo": 0.14472670540655966,
+   "hi": 0.19073366882861592,
+   "sig": true
+  }
+ },
+ "seconds": 426.17333364486694
+}

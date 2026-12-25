@@ -1,0 +1,29 @@
+\section{Limitations}
+\label{sec:limits}
+
+The probe needs measured states and an equation. States came from a
+simulator or, on real video, from a tracker; the equation can be chosen
+among candidates without labels, but some candidate must be right, and
+the probe is only as accurate as the best of them. Given true states,
+direct fitting is the better estimator, so the probe's value is as a
+measurement of the latent and as a fast amortised estimate. The real
+video result covers one property (friction), one encoder (V-JEPA~2-L)
+and 100 test pairs with a wide seed spread (0.86 to 0.98). Our V-JEPA~2
+setup pools tokens to $8\times8$ and trains a small predictor, not the
+released 300M action-conditioned one. Pixel noise the world model never
+saw costs much of the gain on CartPole (0.060 to 0.129), and some
+parameters, such as CartPole pole mass, are not read at all, although
+their Cram\'er-Rao bounds say 8 steps would suffice in principle.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+World models trained to predict a system's dynamics encode the physical
+parameters of each scene, and a probe trained only to make a physics
+equation reproduce measured motion can read them, on synthetic
+benchmarks and on real video, as well as readouts trained with labels.
+The models do not use what they encode. Their predictors average over
+mass and damping until the probe's own reading is handed back to them,
+after which multi-step error falls two- to threefold. A model's latent
+can know more than its predictions show, and the gap can be measured
+and closed without labels.

@@ -1,0 +1,14 @@
+{
+ "model": "vjepa2_l",
+ "seed": 2,
+ "labels_used": false,
+ "n_train_tracked": 204,
+ "n_train_videos": 212,
+ "n_test_tracked": 200,
+ "n_test_videos": 200,
+ "lr_selected": 0.0001,
+ "val_eq_loss": 464.8931884765625,
+ "auc_probe_real_test": 0.9787234042553191,
+ "pairs": 100,
+ "auc_tracking_only": 0.8912083500602168
+}

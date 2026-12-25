@@ -1,5 +1,13 @@
 # Benchmark data on disk (started 2026-11-26)
 
+**Update 2026-12-12:** the Mac download below was superseded.
+- Benchmarks were downloaded on the pod (Dec 11, now gone).
+- Then onto omen (Dec 12): PhysVid real friction (test3) plus elasticity
+  test1, in `~/sarayu/bench/physvid` (5.2 GB, straight from Hugging
+  Face).
+- The Mac copy (`/Users/sarayu/misstech/physwm-bench-data/`, ~25 GB) isn't
+  needed any more and can be deleted.
+
 **Status (2026-11-26 17:50): stopped.** It shouldn't have run on the Mac,
 and the network was slow (0.2–6 MB/s). To be resumed on the pod
 (`notes/pod-plan.md`).

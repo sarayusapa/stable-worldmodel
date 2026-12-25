@@ -1,0 +1,34 @@
+{
+ "prop": "elasticity",
+ "model": "vjepa2_l",
+ "seed": 1,
+ "labels_used": false,
+ "n_train": 2910,
+ "val_eq_loss": 0.009452014230191708,
+ "abs_test1": {
+  "pearson": 0.38809361724230323,
+  "spearman": 0.42726802554057053,
+  "n": 999,
+  "direct_fit_states": {
+   "pearson": 0.48207694540591267,
+   "spearman": 0.7437549934704242
+  }
+ },
+ "abs_test2": {
+  "pearson": 0.4448254999103593,
+  "spearman": 0.4042849282849283,
+  "n": 1000,
+  "direct_fit_states": {
+   "pearson": 0.5504783470855377,
+   "spearman": 0.8895369375369375
+  }
+ },
+ "rel_test1": {
+  "auc": 0.8828783621035728,
+  "pairs": 200
+ },
+ "rel_test2": {
+  "auc": 0.9131491041603401,
+  "pairs": 200
+ }
+}

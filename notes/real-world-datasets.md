@@ -1,5 +1,13 @@
 # Real-world testing grounds: dataset shortlist (2026-11-24)
 
+**Update 2026-12-12, what was actually used:**
+- PhysVid: synthetic and real friction; elasticity; viscosity.
+- Physion++.
+- Results: `notes/realwm-findings.md` B1–B5.
+- Real video works label-free for friction (B4).
+- Not yet used: Omnipush (Dropbox links dead), Physics 101, comma, VehDyn
+  (not released).
+
 **What a dataset needs for our test.** The probe is never trained on θ;
 it is trained by making the equation reproduce the next *measured* state.
 So:

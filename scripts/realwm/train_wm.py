@@ -45,7 +45,7 @@ def episode_split(n, val_frac=0.2):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--kind', required=True, choices=['lewm', 'dinowm'])
+    ap.add_argument('--kind', required=True, choices=['lewm', 'pldm', 'dinowm'] + sorted(wm_models.FROZEN))
     ap.add_argument('--data', required=True)
     ap.add_argument('--out', required=True)
     ap.add_argument('--init', default=None, help='checkpoint dir to start from')
@@ -57,6 +57,7 @@ def main():
     args = ap.parse_args()
 
     torch.manual_seed(args.seed)
+    t_start = time.time()
     dev = torch.device('cuda')
     d, L, O, task = load_h5(args.data, args.max_episodes)
     tr_eps, _ = episode_split(len(L))
@@ -66,15 +67,29 @@ def main():
     a_mean, a_std = act[starts].mean(0), act[starts].std(0) + 1e-6
     act_n = torch.tensor((act - a_mean) / a_std)
     pix = torch.from_numpy(d['pixels'])  # uint8, kept on CPU
+    frozen = args.kind in wm_models.FROZEN
 
     if args.init:
         wm = wm_models.load(args.init)
     else:
         wm = wm_models.build(args.kind, act.shape[1])
     wm = wm.to(dev)
-    lr = args.lr or (5e-4 if args.kind == 'dinowm' else 1e-4)
+    zc = None
+    if frozen:  # frozen encoder: encode every frame once, keep in RAM
+        wm.eval()
+        zs = []
+        with torch.autocast('cuda', dtype=torch.bfloat16):
+            for i in range(0, len(pix), 1024):
+                zs.append(wm.encode(pix[i:i + 1024][None].to(dev))[0].half().cpu())
+                if i % 10240 == 0:
+                    print(f'[train] cache {i}/{len(pix)} {time.time() - t_start:.0f}s', flush=True)
+        zc = torch.cat(zs)
+        del zs
+        os.makedirs(args.out, exist_ok=True)  # reused by extract.py (frozen, per-frame encoder)
+        torch.save(zc, os.path.join(args.out, 'zcache.pt'))
+    lr = args.lr or (1e-4 if args.kind in ('lewm', 'pldm') else 5e-4)
     opt = torch.optim.AdamW(wm.trainable(), lr=lr,
-                            weight_decay=1e-3 if args.kind == 'lewm' else 0.0)
+                            weight_decay=1e-3 if args.kind in ('lewm', 'pldm') else 0.0)
     steps_per_epoch = len(starts) // args.batch_size
     sched = torch.optim.lr_scheduler.OneCycleLR(
         opt, max_lr=lr, total_steps=args.epochs * steps_per_epoch,
@@ -85,17 +100,20 @@ def main():
     log = []
     for ep in range(args.epochs):
         wm.train()
-        if args.kind == 'dinowm':
+        if args.kind not in ('lewm', 'pldm'):
             wm.m.backbone.eval()
         perm = rng.permutation(starts)
         run = []
         for i in range(steps_per_epoch):
             s = perm[i * args.batch_size:(i + 1) * args.batch_size]
             idx = torch.tensor(s[:, None] + np.arange(H + 1)[None])
-            px = pix[idx].to(dev, non_blocking=True)
             a = act_n[idx].to(dev)
+            if zc is not None:
+                px, zb = None, zc[idx].to(dev, non_blocking=True).float()
+            else:
+                px, zb = pix[idx].to(dev, non_blocking=True), None
             with torch.autocast('cuda', dtype=torch.bfloat16):
-                loss, parts = wm.loss(px, a, sigreg=sigreg)
+                loss, parts = wm.loss(px, a, sigreg=sigreg, z=zb)
             opt.zero_grad(set_to_none=True)
             loss.backward()
             torch.nn.utils.clip_grad_norm_(wm.trainable(), 1.0)

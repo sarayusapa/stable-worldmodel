@@ -1,0 +1,124 @@
+{
+ "task": "pendulum",
+ "wm": "ckpt/realwm/lewm_pendulum",
+ "tc_dir": "ckpt/realwm/tc_lewm_pendulum",
+ "seed": 2,
+ "episodes": 100,
+ "horizon": 10,
+ "tolerance": [
+  0.2,
+  1.0
+ ],
+ "theta_names": [
+  "pole_mass",
+  "damping"
+ ],
+ "cem": {
+  "samples": 256,
+  "elites": 25,
+  "iters": 6
+ },
+ "probe_theta_r2": {
+  "pole_mass": 0.6737818713371717,
+  "damping": 0.5046335119307079
+ },
+ "results": {
+  "frozen": {
+   "open": {
+    "success": 0.14,
+    "pos_err_median": 0.8451354205384991
+   },
+   "closed": {
+    "success": 0.31,
+    "pos_err_median": 0.6358049934130774
+   }
+  },
+  "control": {
+   "open": {
+    "success": 0.13,
+    "pos_err_median": 1.0282284682558718
+   },
+   "closed": {
+    "success": 0.23,
+    "pos_err_median": 0.7476408519523603
+   }
+  },
+  "probe": {
+   "open": {
+    "success": 0.18,
+    "pos_err_median": 0.8689327766169592
+   },
+   "closed": {
+    "success": 0.35,
+    "pos_err_median": 0.5161623230468844
+   }
+  },
+  "oracle": {
+   "open": {
+    "success": 0.2,
+    "pos_err_median": 0.8627162205637289
+   },
+   "closed": {
+    "success": 0.36,
+    "pos_err_median": 0.5729280208268184
+   }
+  },
+  "probe_minus_frozen": {
+   "open": {
+    "mean": 0.04,
+    "lo": 0.01,
+    "hi": 0.08,
+    "sig": true
+   },
+   "closed": {
+    "mean": 0.04,
+    "lo": 0.0,
+    "hi": 0.09,
+    "sig": false
+   }
+  },
+  "probe_minus_control": {
+   "open": {
+    "mean": 0.05,
+    "lo": 0.01,
+    "hi": 0.1,
+    "sig": true
+   },
+   "closed": {
+    "mean": 0.12,
+    "lo": 0.06,
+    "hi": 0.19,
+    "sig": true
+   }
+  },
+  "oracle_minus_probe": {
+   "open": {
+    "mean": 0.02,
+    "lo": 0.0,
+    "hi": 0.05,
+    "sig": false
+   },
+   "closed": {
+    "mean": 0.01,
+    "lo": 0.0,
+    "hi": 0.03,
+    "sig": false
+   }
+  },
+  "control_minus_frozen": {
+   "open": {
+    "mean": -0.01,
+    "lo": -0.05,
+    "hi": 0.02,
+    "sig": false
+   },
+   "closed": {
+    "mean": -0.08,
+    "lo": -0.14,
+    "hi": -0.02,
+    "sig": true
+   }
+  }
+ },
+ "seconds": 298.2
+}
