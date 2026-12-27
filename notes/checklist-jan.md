@@ -1,8 +1,16 @@
-# Checklist for the Jan 6, 2027 deadline (updated 2026-12-22 16:20)
+# Checklist for the Jan 6, 2027 deadline (updated 2026-12-28)
 
 Details for each run: `notes/run-plan-jan.md`.
 - `[x]` done, results on the Mac in `runs/`.
 - `[ ]` still to do.
+
+## Status (2026-12-28): Round 3 moves to a pod, driven from omen
+- **Next step: `notes/HANDOFF-POD-R3.md`** (for a Claude session on omen: pull, check what omen
+  finished, copy models/features/data to a rented pod, run the rest with `BG=1 SLOTS=10`, sync back).
+- omen ran Round 3 from 2026-12-26 00:00 (laneA + laneB, then laneD / laneC via `runs/omen_r3_after.sh`).
+  The Mac lost access ~Dec 26 (ZeroTier compromised), so those results are only on omen.
+- Models, features and dm_control data exist only on omen (the Mac has result JSONs to Dec 22,
+  pod results, PhysVid real-video features).
 
 ## Status (2026-12-22 16:20 IST)
 - **Pod (A100 80 GB, Dec 22): all done, copied to the Mac, safe to stop.** 132 / 132 results in

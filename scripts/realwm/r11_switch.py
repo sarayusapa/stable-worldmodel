@@ -145,7 +145,7 @@ def main():
             return solver.bound(probe((f_ - mu) / sd))
 
     true_at = lambda t: torch.tensor(th1 if t < a.pre else th2, dtype=torch.float32, device=dev)  # noqa: E731
-    offsets = list(range(-8, a.post - a.horizon + 1))
+    offsets = list(range(max(-8, C - a.pre), a.post - a.horizon + 1))
     track, est = {}, {}
     for off in offsets:  # window ending at pre + off (covers transitions pre+off-C .. pre+off-1)
         t_end = a.pre + off

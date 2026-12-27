@@ -241,7 +241,7 @@ def main():
                 c = torch.cat([plan_cost(v, zhist[i:i + 32], ahist[i:i + 32], U[i:i + 32],
                                          None if l is None else l[i:i + 32], tgt[i:i + 32])
                                for i in range(0, B, 32)])
-                el = U[torch.arange(B)[:, None], c.topk(args.elites, 1, largest=False).indices]
+                el = U[torch.arange(B)[:, None], c.topk(min(args.elites, S), 1, largest=False).indices]
                 m, s = el.mean(1), el.std(1).clamp_min(0.05)
         return m
 

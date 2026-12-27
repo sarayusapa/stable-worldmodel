@@ -281,7 +281,7 @@ def main():
                         zs.append(nxt)
                     cs.append((cost(task, s, goal[i:i + 16].repeat_interleave(a.samples, 0)) + pen).view(-1, a.samples))
                 c = torch.cat(cs)
-                el = U[torch.arange(B)[:, None], c.topk(a.elites, 1, largest=False).indices]
+                el = U[torch.arange(B)[:, None], c.topk(min(a.elites, a.samples), 1, largest=False).indices]
                 m, sdv = el.mean(1), el.std(1).clamp_min(0.05)
             # waypoint: decoded imagined state after K steps (or the goal on the last segment)
             zs, acts = list(zhist.unbind(1)), list(ahist.unbind(1))
