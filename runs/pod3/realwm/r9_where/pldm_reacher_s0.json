@@ -1,0 +1,160 @@
+{
+ "task": "reacher",
+ "wm": "ckpt/realwm/pldm_reacher",
+ "kind": "pldm",
+ "seed": 0,
+ "theta_names": [
+  "arm_mass",
+  "hand_mass",
+  "damping"
+ ],
+ "default_error": 0.28944042325019836,
+ "layers": {
+  "input": {
+   "probe_removed_pct": 31.21283721923828,
+   "probe_error": 0.19909785687923431,
+   "default_error": 0.28944042325019836,
+   "r2_log_theta": {
+    "arm_mass": -0.7313302755355835,
+    "hand_mass": -0.7237697839736938,
+    "damping": 0.43947291374206543
+   },
+   "n_val_windows": 600
+  },
+  "block1": {
+   "probe_removed_pct": 32.234962463378906,
+   "probe_error": 0.1961394101381302,
+   "default_error": 0.28944042325019836,
+   "r2_log_theta": {
+    "arm_mass": -0.625391960144043,
+    "hand_mass": -0.6193971633911133,
+    "damping": 0.5409945845603943
+   },
+   "n_val_windows": 600
+  },
+  "block2": {
+   "probe_removed_pct": 41.74665069580078,
+   "probe_error": 0.16860873997211456,
+   "default_error": 0.28944042325019836,
+   "r2_log_theta": {
+    "arm_mass": -0.6330875158309937,
+    "hand_mass": -0.6006695032119751,
+    "damping": 0.6267668008804321
+   },
+   "n_val_windows": 600
+  },
+  "block3": {
+   "probe_removed_pct": 48.350830078125,
+   "probe_error": 0.14949357509613037,
+   "default_error": 0.28944042325019836,
+   "r2_log_theta": {
+    "arm_mass": -0.6888126134872437,
+    "hand_mass": -0.6363056898117065,
+    "damping": 0.7543096542358398
+   },
+   "n_val_windows": 600
+  },
+  "block4": {
+   "probe_removed_pct": 52.33830261230469,
+   "probe_error": 0.13795222342014313,
+   "default_error": 0.28944042325019836,
+   "r2_log_theta": {
+    "arm_mass": -0.8840439319610596,
+    "hand_mass": -0.5681523084640503,
+    "damping": 0.8321263790130615
+   },
+   "n_val_windows": 600
+  },
+  "block5": {
+   "probe_removed_pct": 55.329872131347656,
+   "probe_error": 0.12929339706897736,
+   "default_error": 0.28944042325019836,
+   "r2_log_theta": {
+    "arm_mass": -0.777665376663208,
+    "hand_mass": -0.5306425094604492,
+    "damping": 0.8603888154029846
+   },
+   "n_val_windows": 600
+  },
+  "block6": {
+   "probe_removed_pct": 53.431095123291016,
+   "probe_error": 0.13478922843933105,
+   "default_error": 0.28944042325019836,
+   "r2_log_theta": {
+    "arm_mass": -0.5997204780578613,
+    "hand_mass": -0.5575600862503052,
+    "damping": 0.8502457737922668
+   },
+   "n_val_windows": 600
+  },
+  "output": {
+   "probe_removed_pct": 35.901302337646484,
+   "probe_error": 0.18552754819393158,
+   "default_error": 0.28944042325019836,
+   "r2_log_theta": {
+    "arm_mass": -0.609306812286377,
+    "hand_mass": -0.6615569591522217,
+    "damping": 0.35854649543762207
+   },
+   "n_val_windows": 600
+  }
+ },
+ "rollout": {
+  "0": {
+   "probe_removed_pct": 50.936744689941406,
+   "probe_error": 0.14165088534355164,
+   "default_error": 0.2887107729911804,
+   "r2_log_theta": {
+    "arm_mass": -0.8355438709259033,
+    "hand_mass": -1.0286433696746826,
+    "damping": 0.3521782159805298
+   },
+   "n_val_windows": 400
+  },
+  "1": {
+   "probe_removed_pct": 36.68074035644531,
+   "probe_error": 0.182809516787529,
+   "default_error": 0.2887107729911804,
+   "r2_log_theta": {
+    "arm_mass": -1.1484689712524414,
+    "hand_mass": -1.0243558883666992,
+    "damping": 0.17398834228515625
+   },
+   "n_val_windows": 400
+  },
+  "2": {
+   "probe_removed_pct": 26.55828094482422,
+   "probe_error": 0.21203415095806122,
+   "default_error": 0.2887107729911804,
+   "r2_log_theta": {
+    "arm_mass": -1.2600042819976807,
+    "hand_mass": -1.185509204864502,
+    "damping": -0.011312484741210938
+   },
+   "n_val_windows": 400
+  },
+  "4": {
+   "probe_removed_pct": 7.04195499420166,
+   "probe_error": 0.26837989687919617,
+   "default_error": 0.2887107729911804,
+   "r2_log_theta": {
+    "arm_mass": -1.1685106754302979,
+    "hand_mass": -1.0135455131530762,
+    "damping": -0.4703582525253296
+   },
+   "n_val_windows": 400
+  },
+  "8": {
+   "probe_removed_pct": -6.282627582550049,
+   "probe_error": 0.3068493902683258,
+   "default_error": 0.2887107729911804,
+   "r2_log_theta": {
+    "arm_mass": -1.1847546100616455,
+    "hand_mass": -1.002549648284912,
+    "damping": -0.8243026733398438
+   },
+   "n_val_windows": 400
+  }
+ },
+ "seconds": 7735.2
+}

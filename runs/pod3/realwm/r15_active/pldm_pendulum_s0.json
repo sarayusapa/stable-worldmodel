@@ -1,0 +1,84 @@
+{
+ "task": "pendulum",
+ "seed": 0,
+ "episodes": 100,
+ "theta_names": [
+  "pole_mass",
+  "damping"
+ ],
+ "results": {
+  "random": {
+   "probe_r2": {
+    "pole_mass": 0.5517128285501314,
+    "damping": 0.10383991478109733
+   },
+   "probe_abs_log_err_median": 0.16869417388370161,
+   "fit_r2": {
+    "pole_mass": 0.9999999996196207,
+    "damping": 0.999999965732929
+   },
+   "fit_abs_log_err_median": 4.985706796439837e-07,
+   "crlb_std_log_theta": {
+    "pole_mass": 0.01874365843832493,
+    "damping": 0.03510246053338051
+   },
+   "action_rms": 0.6083855032920837,
+   "task_success": 0.41
+  },
+  "zero": {
+   "probe_r2": {
+    "pole_mass": 0.2185177743359965,
+    "damping": -0.10842826395182148
+   },
+   "probe_abs_log_err_median": 0.2797263922863957,
+   "fit_r2": {
+    "pole_mass": 0.5296512988539003,
+    "damping": 0.379701979200203
+   },
+   "fit_abs_log_err_median": 0.20749440477391817,
+   "crlb_std_log_theta": {
+    "pole_mass": NaN,
+    "damping": NaN
+   },
+   "action_rms": 0.0,
+   "task_success": 0.42
+  },
+  "designed": {
+   "probe_r2": {
+    "pole_mass": 0.5144541860643357,
+    "damping": 0.12382194682437975
+   },
+   "probe_abs_log_err_median": 0.17842370935821145,
+   "fit_r2": {
+    "pole_mass": 0.9999999999993645,
+    "damping": 0.9999999999885237
+   },
+   "fit_abs_log_err_median": 3.067175543998435e-07,
+   "crlb_std_log_theta": {
+    "pole_mass": 0.00819746870547533,
+    "damping": 0.02117765136063099
+   },
+   "action_rms": 0.9952120780944824,
+   "task_success": 0.43
+  },
+  "designed_minus_random_success": {
+   "mean": 0.02,
+   "lo": -0.05,
+   "hi": 0.09,
+   "sig": false
+  },
+  "designed_minus_zero_success": {
+   "mean": 0.01,
+   "lo": -0.05,
+   "hi": 0.07025000000000092,
+   "sig": false
+  },
+  "random_minus_zero_success": {
+   "mean": -0.01,
+   "lo": -0.06,
+   "hi": 0.04,
+   "sig": false
+  }
+ },
+ "seconds": 1001.4
+}

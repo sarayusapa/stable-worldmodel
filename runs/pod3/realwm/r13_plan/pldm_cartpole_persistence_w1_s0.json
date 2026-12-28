@@ -1,0 +1,70 @@
+{
+ "task": "cartpole",
+ "wm": "ckpt/realwm/pldm_cartpole",
+ "tc_dir": "ckpt/realwm/aux_pldm_cartpole_persistence_w1_s0",
+ "seed": 0,
+ "episodes": 100,
+ "horizon": 10,
+ "tolerance": [
+  0.1,
+  0.3
+ ],
+ "theta_names": [
+  "cart_mass",
+  "pole_mass"
+ ],
+ "ctx": 8,
+ "theta_range": [
+  0.5,
+  2.0
+ ],
+ "ood": false,
+ "replan_every": 1,
+ "switch": false,
+ "cem": {
+  "samples": 256,
+  "elites": 25,
+  "iters": 6
+ },
+ "probe_theta_r2": {
+  "cart_mass": 0.9035424357566927,
+  "pole_mass": -0.34838906372398704
+ },
+ "results": {
+  "frozen": {
+   "open": {
+    "success": 0.25,
+    "pos_err_median": 0.1790831467752105
+   },
+   "closed": {
+    "success": 0.77,
+    "pos_err_median": 0.01411093746381964
+   }
+  },
+  "control": {
+   "open": {
+    "success": 0.07,
+    "pos_err_median": 0.38087885357648504
+   },
+   "closed": {
+    "success": 0.26,
+    "pos_err_median": 0.12507233028806142
+   }
+  },
+  "control_minus_frozen": {
+   "open": {
+    "mean": -0.18,
+    "lo": -0.26,
+    "hi": -0.1,
+    "sig": true
+   },
+   "closed": {
+    "mean": -0.51,
+    "lo": -0.61,
+    "hi": -0.41,
+    "sig": true
+   }
+  }
+ },
+ "seconds": 620.6
+}

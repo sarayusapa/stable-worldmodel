@@ -1,0 +1,78 @@
+{
+ "task": "cartpole",
+ "wm": "ckpt/realwm/pldm_cartpole",
+ "seed": 0,
+ "theta_names": [
+  "cart_mass",
+  "pole_mass"
+ ],
+ "steps": 6000,
+ "horizon": 5,
+ "probe_r2_log_theta_val": {
+  "cart_mass": 0.8766946792602539,
+  "pole_mass": -0.23284435272216797
+ },
+ "original": {
+  "err_1step": 0.03203252702951431,
+  "err_k": 0.2653745412826538
+ },
+ "control": {
+  "err_1step": 0.031043969094753265,
+  "err_k": 0.306163489818573,
+  "rel_1step_vs_original": 0.9691389203071594,
+  "rel_k_vs_original": 1.1537033319473267
+ },
+ "probe": {
+  "err_1step": 0.020118923857808113,
+  "err_k": 0.14941388368606567,
+  "rel_1step_vs_original": 0.6280779242515564,
+  "rel_k_vs_original": 0.5630301833152771,
+  "err_1step_theta_from_other_episode": 0.04343361407518387,
+  "err_k_theta_from_other_episode": 0.3816664516925812,
+  "control_minus_this_1step": {
+   "mean": 0.01092504732310772,
+   "lo": 0.009146732922759838,
+   "hi": 0.012927163266693242,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.1567496296018362,
+   "lo": 0.13722061661910265,
+   "hi": 0.17632354108430445,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.23225259844213725,
+   "lo": 0.19435699389409275,
+   "hi": 0.2712278502238914,
+   "sig": true
+  }
+ },
+ "oracle": {
+  "err_1step": 0.017945267260074615,
+  "err_k": 0.11425233632326126,
+  "rel_1step_vs_original": 0.5602201819419861,
+  "rel_k_vs_original": 0.43053239583969116,
+  "err_1step_theta_from_other_episode": 0.043615225702524185,
+  "err_k_theta_from_other_episode": 0.3869245648384094,
+  "control_minus_this_1step": {
+   "mean": 0.013098703976720572,
+   "lo": 0.01110649082972668,
+   "hi": 0.015441118946881034,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.19191117788664996,
+   "lo": 0.17224197976873257,
+   "hi": 0.21220395473949613,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.2726721865683794,
+   "lo": 0.2359512069071643,
+   "hi": 0.30974109650449827,
+   "sig": true
+  }
+ },
+ "seconds": 3019.291971921921
+}

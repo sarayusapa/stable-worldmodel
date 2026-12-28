@@ -1,0 +1,19 @@
+{
+ "task": "pusht_slide",
+ "kind": "pldm",
+ "seed": 1,
+ "n_windows": {
+  "in": 600,
+  "out": 600
+ },
+ "auroc_window": {
+  "probe_range": 0.064425,
+  "probe_resid": 0.6133,
+  "wm_surprise": 0.4986305555555556
+ },
+ "auroc_episode": {
+  "probe_range": 0.196575,
+  "probe_resid": 0.7283,
+  "wm_surprise": 0.49895
+ }
+}

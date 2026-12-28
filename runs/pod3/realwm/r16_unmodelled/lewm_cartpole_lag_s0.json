@@ -1,0 +1,19 @@
+{
+ "task": "cartpole",
+ "kind": "lewm",
+ "seed": 0,
+ "n_windows": {
+  "in": 600,
+  "out": 600
+ },
+ "auroc_window": {
+  "probe_range": 0.10023611111111111,
+  "probe_resid": 0.9464444444444444,
+  "wm_surprise": 0.6658194444444444
+ },
+ "auroc_episode": {
+  "probe_range": 0.268875,
+  "probe_resid": 0.982675,
+  "wm_surprise": 0.72015
+ }
+}

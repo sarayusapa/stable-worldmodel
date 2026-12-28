@@ -55,7 +55,7 @@ def boot(d, n=4000, seed=0):
 def pw_rmse(pred, tgt, scale, mask):
     e = (((pred - tgt) / scale) ** 2).mean(-1)
     e = torch.where(mask > 0, e, torch.zeros_like(e))  # NaN-safe masking
-    return ((e * mask).sum(-1) / mask.sum(-1).clamp_min(1)).sqrt()
+    return ((e * mask).sum(-1) / mask.sum(-1).clamp_min(1)).clamp_min(1e-12).sqrt()  # finite grad at 0 (PushT rests)
 
 
 def r2(pred, y):

@@ -1,0 +1,78 @@
+{
+ "task": "cartpole",
+ "wm": "ckpt/realwm/lewm_cartpole",
+ "seed": 0,
+ "theta_names": [
+  "cart_mass",
+  "pole_mass"
+ ],
+ "steps": 6000,
+ "horizon": 5,
+ "probe_r2_log_theta_val": {
+  "cart_mass": 0.9191532731056213,
+  "pole_mass": -0.17073774337768555
+ },
+ "original": {
+  "err_1step": 0.01162287499755621,
+  "err_k": 0.12357009202241898
+ },
+ "control": {
+  "err_1step": 0.011111416853964329,
+  "err_k": 0.1498483419418335,
+  "rel_1step_vs_original": 0.9559955596923828,
+  "rel_k_vs_original": 1.2126586437225342
+ },
+ "probe": {
+  "err_1step": 0.007151752710342407,
+  "err_k": 0.06055226922035217,
+  "rel_1step_vs_original": 0.6153169870376587,
+  "rel_k_vs_original": 0.490023672580719,
+  "err_1step_theta_from_other_episode": 0.01837741583585739,
+  "err_k_theta_from_other_episode": 0.2119836062192917,
+  "control_minus_this_1step": {
+   "mean": 0.003959664674475789,
+   "lo": 0.003015373757603811,
+   "hi": 0.004990779105137335,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.08929608691483736,
+   "lo": 0.07911476930486969,
+   "hi": 0.09955569318309426,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.15143133028410374,
+   "lo": 0.12914393528620713,
+   "hi": 0.1749197978375014,
+   "sig": true
+  }
+ },
+ "oracle": {
+  "err_1step": 0.007557796314358711,
+  "err_k": 0.05305071175098419,
+  "rel_1step_vs_original": 0.6502518653869629,
+  "rel_k_vs_original": 0.42931675910949707,
+  "err_1step_theta_from_other_episode": 0.01978934556245804,
+  "err_k_theta_from_other_episode": 0.21741655468940735,
+  "control_minus_this_1step": {
+   "mean": 0.0035536213178420438,
+   "lo": 0.0026108314637385776,
+   "hi": 0.004509657490401878,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.09679763410240412,
+   "lo": 0.08576103159040213,
+   "hi": 0.10813960955198855,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.1643658373784274,
+   "lo": 0.14205842980579472,
+   "hi": 0.18770096229785124,
+   "sig": true
+  }
+ },
+ "seconds": 920.3467171192169
+}

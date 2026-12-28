@@ -1,0 +1,70 @@
+{
+ "task": "pendulum",
+ "wm": "ckpt/realwm/pldm_pendulum",
+ "tc_dir": "ckpt/realwm/aux_pldm_pendulum_utilisation_w1_s0",
+ "seed": 0,
+ "episodes": 100,
+ "horizon": 10,
+ "tolerance": [
+  0.2,
+  1.0
+ ],
+ "theta_names": [
+  "pole_mass",
+  "damping"
+ ],
+ "ctx": 8,
+ "theta_range": [
+  0.5,
+  2.0
+ ],
+ "ood": false,
+ "replan_every": 1,
+ "switch": false,
+ "cem": {
+  "samples": 256,
+  "elites": 25,
+  "iters": 6
+ },
+ "probe_theta_r2": {
+  "pole_mass": 0.3970073328482978,
+  "damping": 0.11432600679618199
+ },
+ "results": {
+  "frozen": {
+   "open": {
+    "success": 0.11,
+    "pos_err_median": 0.7350912160346619
+   },
+   "closed": {
+    "success": 0.28,
+    "pos_err_median": 0.37812031182017014
+   }
+  },
+  "control": {
+   "open": {
+    "success": 0.14,
+    "pos_err_median": 0.7091173720407951
+   },
+   "closed": {
+    "success": 0.26,
+    "pos_err_median": 0.4246654040671183
+   }
+  },
+  "control_minus_frozen": {
+   "open": {
+    "mean": 0.03,
+    "lo": 0.0,
+    "hi": 0.07,
+    "sig": false
+   },
+   "closed": {
+    "mean": -0.02,
+    "lo": -0.08,
+    "hi": 0.04,
+    "sig": false
+   }
+  }
+ },
+ "seconds": 446.9
+}

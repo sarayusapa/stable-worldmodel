@@ -1,0 +1,19 @@
+{
+ "task": "cartpole",
+ "kind": "vjepa2_l",
+ "seed": 0,
+ "n_windows": {
+  "in": 600,
+  "out": 600
+ },
+ "auroc_window": {
+  "probe_range": 0.374225,
+  "probe_resid": 0.8766777777777778,
+  "wm_surprise": 0.8221527777777777
+ },
+ "auroc_episode": {
+  "probe_range": 0.630575,
+  "probe_resid": 0.955575,
+  "wm_surprise": 0.940525
+ }
+}

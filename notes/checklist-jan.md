@@ -344,3 +344,33 @@ coded in time) → figures → paper.
 - [ ] R16 unfamiliar-physics flag (AUROC, in vs out of range).
 - [ ] R17 PushT-Slide (stretch).
 - [ ] Paper: claim 3 section "what θ is good for"; final pass from Jan 2.
+
+## Pod 3 (Dec 28 01:30–07:30 IST, A100, no omen): Round 3 seed-0 results
+Results in `runs/pod3/realwm/` (logs `runs/logs_pod/pod3/`), summary: `python3 runs/pod3_summary.py`.
+Scheduler `runs/pod3_sched.py` + job list `runs/pod3_jobs.py` (priority DAG; MPS needed for GPU sharing).
+- Models: PLDM = paper checkpoints (θ fix reproduces: Pendulum 1-step 0.2934 vs 0.2932). LeWM retrained with the
+  original recipe (final loss 0.26311 vs 0.26306; θ fix probe 0.0371 vs 0.0374), saved to `ckpt_pod3/`, `feats/pod3/`.
+- PushT-Slide: solver bug fixed (state must be the block's centre of gravity, not `body.position`); now exact
+  (median 2e-6). Data generated; models not trained in time.
+- θ fix (5-step rel. error, no-θ = 1): LeWM probe 0.37–0.61, PLDM 0.56–0.93; control 0.94–1.21.
+- R9: θ peaks in the middle predictor blocks (36–61% removed) and drops at the output (10–36%); in imagined
+  rollouts it decays within 2–8 steps (Pendulum negative by k=2).
+- R10: counterfactual direction (cosine) frozen 0.16–0.48 -> probe 0.49–0.93 (oracle 0.56–0.96); same at x0.25/x4.
+- R11: after a switch, re-reading θ halves 5-step error vs stale θ (e.g. LeWM Pendulum 0.17 vs 0.36);
+  planning after the switch: probe beats frozen by +0.04 to +0.26 (PLDM Reacher +0.26*).
+- R16: out-of-range θ flagged, episode AUROC 0.90–0.97 (probe residual), also V-JEPA-L 0.97. Unmodelled physics:
+  actuator lag flagged (0.87–0.99); dry friction and gear NOT (0.48–0.73): the probe absorbs them into θ
+  (friction episodes: probe still removes 46–59% of default error).
+- Planning (retrained LeWM): CartPole +0.21*, Reacher +0.10, Pendulum +0.04*; out of range: CartPole +0.30*,
+  Reacher +0.22*, PLDM Reacher +0.19*; 2-step context keeps most of the gain.
+- R12: Pendulum saturated (all ~0.97). Reacher: θ matters at the low level: wm+default 0.93 vs wm+probe 1.00*
+  (line high level 0.83 vs 0.97). CartPole runs did not finish (partial success lines in the job logs:
+  wm+default 0.73–0.75). Harder variant (`_ol`: re-plan every 5, tolerance x0.5) queued, not reached.
+- R13/R14: aux losses do NOT help: 5-step error 1.05–1.69x the original (vs 1.08–1.25x for matched extra
+  training); imagined-rollout θ R² stays negative. Supports conditioning over auxiliary losses.
+- Later the same morning (two pods, stopped 09:30 IST): PushT-Slide done for both models x3 seeds but NULL
+  (oracle θ x1.06–1.15, probe worse than default; see HANDOFF-POD4). R15: random probing already
+  identifies θ well (fit R² ~1 on Pendulum/CartPole mass); designed probing results in r15_active.
+  R13 planning: persistence-loss models plan much worse (PLDM CartPole 0.77 -> 0.26). Many seed-1/2
+  cheap runs done. V-JEPA-L: probe 23% removed (Pendulum), out-of-range flag AUROC 0.97.
+- **Remaining 448 jobs and how to finish them on a fresh pod: `notes/HANDOFF-POD4.md`.**

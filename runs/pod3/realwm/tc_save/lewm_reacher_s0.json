@@ -1,0 +1,80 @@
+{
+ "task": "reacher",
+ "wm": "ckpt/realwm/lewm_reacher",
+ "seed": 0,
+ "theta_names": [
+  "arm_mass",
+  "hand_mass",
+  "damping"
+ ],
+ "steps": 6000,
+ "horizon": 5,
+ "probe_r2_log_theta_val": {
+  "arm_mass": -0.10625362396240234,
+  "hand_mass": 0.262658953666687,
+  "damping": 0.9358689188957214
+ },
+ "original": {
+  "err_1step": 0.042880818247795105,
+  "err_k": 0.18515151739120483
+ },
+ "control": {
+  "err_1step": 0.03959633782505989,
+  "err_k": 0.17432712018489838,
+  "rel_1step_vs_original": 0.9234044551849365,
+  "rel_k_vs_original": 0.941537618637085
+ },
+ "probe": {
+  "err_1step": 0.02141289971768856,
+  "err_k": 0.0680411159992218,
+  "rel_1step_vs_original": 0.49935847520828247,
+  "rel_k_vs_original": 0.367488831281662,
+  "err_1step_theta_from_other_episode": 0.15976035594940186,
+  "err_k_theta_from_other_episode": 0.4962419867515564,
+  "control_minus_this_1step": {
+   "mean": 0.018183437464758753,
+   "lo": 0.014188595609739422,
+   "hi": 0.022373917231394445,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.10628602464683354,
+   "lo": 0.09086335490131751,
+   "hi": 0.12238947407365776,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.42820086708758026,
+   "lo": 0.37323039867146873,
+   "hi": 0.4841793617357035,
+   "sig": true
+  }
+ },
+ "oracle": {
+  "err_1step": 0.009195761755108833,
+  "err_k": 0.021131958812475204,
+  "rel_1step_vs_original": 0.21444930136203766,
+  "rel_k_vs_original": 0.1141333281993866,
+  "err_1step_theta_from_other_episode": 0.1545855551958084,
+  "err_k_theta_from_other_episode": 0.48370495438575745,
+  "control_minus_this_1step": {
+   "mean": 0.03040057569509372,
+   "lo": 0.02609470338711981,
+   "hi": 0.03500846913590795,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.15319517908617855,
+   "lo": 0.13661335443449207,
+   "hi": 0.17039310343074612,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.4625729873054661,
+   "lo": 0.4113712813592865,
+   "hi": 0.5155447636098834,
+   "sig": true
+  }
+ },
+ "seconds": 753.8494913578033
+}

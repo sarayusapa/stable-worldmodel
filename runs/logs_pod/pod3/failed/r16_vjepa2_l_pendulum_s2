@@ -1,0 +1,1 @@
+rc=1 after 0.2 min: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.30 GiB. GPU 0 has a total capacity of 79.25 GiB of which 1.61 GiB is free. Process 3080 has 32.00 MiB memory in use. Process 6013 has 1.58 GiB memory in use. Process 6045 has 1.63 GiB memory in use. Process 7015 has 1.58 GiB memory in u

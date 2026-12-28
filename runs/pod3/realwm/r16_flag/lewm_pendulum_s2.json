@@ -1,0 +1,19 @@
+{
+ "task": "pendulum",
+ "kind": "lewm",
+ "seed": 2,
+ "n_windows": {
+  "in": 600,
+  "out": 600
+ },
+ "auroc_window": {
+  "probe_range": 0.44611944444444446,
+  "probe_resid": 0.9042805555555555,
+  "wm_surprise": 0.9105027777777778
+ },
+ "auroc_episode": {
+  "probe_range": 0.7882,
+  "probe_resid": 0.943775,
+  "wm_surprise": 0.941675
+ }
+}

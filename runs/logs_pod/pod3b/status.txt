@@ -1,0 +1,16 @@
+2026-12-28 03:50:25  slots=14 running=14 done=281 failed=0 waiting=266
+  RUN pod3_wmplan_lewm_cartpole_s1 53 min
+  RUN pod3_wmplan_lewm_cartpole_s2 53 min
+  RUN r11_plan_pldm_cartpole_s1 52 min
+  RUN r11_plan_pldm_reacher_s1 52 min
+  RUN r11_plan_lewm_cartpole_s1 46 min
+  RUN r11_plan_lewm_reacher_s1 42 min
+  RUN r11_plan_pldm_cartpole_s2 31 min
+  RUN r11_plan_pldm_reacher_s2 29 min
+  RUN r11_plan_lewm_cartpole_s2 26 min
+  RUN r11_plan_lewm_reacher_s2 23 min
+  RUN r15_lewm_pendulum_s1 22 min
+  RUN r15_lewm_cartpole_s1 12 min
+  RUN r15_lewm_reacher_s1 11 min
+  RUN r15_lewm_pendulum_s2 2 min
+  next: r15_lewm_cartpole_s2 r15_lewm_reacher_s2 r9_lewm_pendulum_s1 r9_lewm_cartpole_s1 r9_lewm_reacher_s1 r9_pldm_pendulum_s1 r9_pldm_cartpole_s1 r9_pldm_reacher_s1 r9_lewm_pendulum_s2 r9_lewm_cartpole_s2 r9_lewm_reacher_s2 r9_pldm_pendulum_s2 r9_pldm_cartpole_s2 r9_pldm_reacher_s2 r12_lewm_pendulum_s1_wm

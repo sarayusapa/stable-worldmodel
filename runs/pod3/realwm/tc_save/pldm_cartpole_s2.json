@@ -1,0 +1,78 @@
+{
+ "task": "cartpole",
+ "wm": "ckpt/realwm/pldm_cartpole",
+ "seed": 2,
+ "theta_names": [
+  "cart_mass",
+  "pole_mass"
+ ],
+ "steps": 6000,
+ "horizon": 5,
+ "probe_r2_log_theta_val": {
+  "cart_mass": 0.8823747038841248,
+  "pole_mass": -0.22003674507141113
+ },
+ "original": {
+  "err_1step": 0.03203253448009491,
+  "err_k": 0.2653745412826538
+ },
+ "control": {
+  "err_1step": 0.029050691053271294,
+  "err_k": 0.2908865213394165,
+  "rel_1step_vs_original": 0.9069120287895203,
+  "rel_k_vs_original": 1.0961357355117798
+ },
+ "probe": {
+  "err_1step": 0.0183500237762928,
+  "err_k": 0.14626725018024445,
+  "rel_1step_vs_original": 0.5728558301925659,
+  "rel_k_vs_original": 0.5511728525161743,
+  "err_1step_theta_from_other_episode": 0.04271024838089943,
+  "err_k_theta_from_other_episode": 0.38815322518348694,
+  "control_minus_this_1step": {
+   "mean": 0.010700667607598007,
+   "lo": 0.008132027248269879,
+   "hi": 0.014403706422308461,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.14461925195530057,
+   "lo": 0.12771922693634405,
+   "hi": 0.16300399435544385,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.24188597684726118,
+   "lo": 0.2058188688578084,
+   "hi": 0.2802308289459907,
+   "sig": true
+  }
+ },
+ "oracle": {
+  "err_1step": 0.016571948304772377,
+  "err_k": 0.115636445581913,
+  "rel_1step_vs_original": 0.5173473954200745,
+  "rel_k_vs_original": 0.43574807047843933,
+  "err_1step_theta_from_other_episode": 0.043056584894657135,
+  "err_k_theta_from_other_episode": 0.3942154347896576,
+  "control_minus_this_1step": {
+   "mean": 0.012478742136154323,
+   "lo": 0.009868696573481429,
+   "hi": 0.01610932996578049,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.17525007236748935,
+   "lo": 0.1587977357832715,
+   "hi": 0.19328346973843874,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.2785789886303246,
+   "lo": 0.24255679109040648,
+   "hi": 0.31501364830741657,
+   "sig": true
+  }
+ },
+ "seconds": 1812.489829301834
+}

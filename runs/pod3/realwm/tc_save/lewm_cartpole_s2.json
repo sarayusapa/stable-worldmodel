@@ -1,0 +1,78 @@
+{
+ "task": "cartpole",
+ "wm": "ckpt/realwm/lewm_cartpole",
+ "seed": 2,
+ "theta_names": [
+  "cart_mass",
+  "pole_mass"
+ ],
+ "steps": 6000,
+ "horizon": 5,
+ "probe_r2_log_theta_val": {
+  "cart_mass": 0.9096935391426086,
+  "pole_mass": -0.14668822288513184
+ },
+ "original": {
+  "err_1step": 0.01162287499755621,
+  "err_k": 0.12357010692358017
+ },
+ "control": {
+  "err_1step": 0.010669485665857792,
+  "err_k": 0.1343555450439453,
+  "rel_1step_vs_original": 0.9179730415344238,
+  "rel_k_vs_original": 1.0872819423675537
+ },
+ "probe": {
+  "err_1step": 0.0068262540735304356,
+  "err_k": 0.05235970392823219,
+  "rel_1step_vs_original": 0.5873119831085205,
+  "rel_k_vs_original": 0.4237246811389923,
+  "err_1step_theta_from_other_episode": 0.018376601859927177,
+  "err_k_theta_from_other_episode": 0.20817634463310242,
+  "control_minus_this_1step": {
+   "mean": 0.0038432307861512526,
+   "lo": 0.003113041412027087,
+   "hi": 0.004664077726309188,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.08199585259892046,
+   "lo": 0.07346935944934375,
+   "hi": 0.09069172485801391,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.1558166566444561,
+   "lo": 0.1326038896541577,
+   "hi": 0.17974391673097853,
+   "sig": true
+  }
+ },
+ "oracle": {
+  "err_1step": 0.006524014286696911,
+  "err_k": 0.03939490392804146,
+  "rel_1step_vs_original": 0.5613081455230713,
+  "rel_k_vs_original": 0.31880611181259155,
+  "err_1step_theta_from_other_episode": 0.01863892376422882,
+  "err_k_theta_from_other_episode": 0.2060070037841797,
+  "control_minus_this_1step": {
+   "mean": 0.004145471552037634,
+   "lo": 0.0034741175526723962,
+   "hi": 0.004843170147476486,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.09496065085753798,
+   "lo": 0.08629586202418431,
+   "hi": 0.10393039544462226,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.1666121070412919,
+   "lo": 0.1444426978760166,
+   "hi": 0.19050605004432147,
+   "sig": true
+  }
+ },
+ "seconds": 1816.9134392738342
+}

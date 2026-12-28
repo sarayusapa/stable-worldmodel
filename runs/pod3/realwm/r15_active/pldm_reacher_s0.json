@@ -1,0 +1,94 @@
+{
+ "task": "reacher",
+ "seed": 0,
+ "episodes": 100,
+ "theta_names": [
+  "arm_mass",
+  "hand_mass",
+  "damping"
+ ],
+ "results": {
+  "random": {
+   "probe_r2": {
+    "arm_mass": -0.48751599361694353,
+    "hand_mass": -0.44018068985383274,
+    "damping": 0.8969067291280036
+   },
+   "probe_abs_log_err_median": 0.20513870608928111,
+   "fit_r2": {
+    "arm_mass": -0.8191699720063479,
+    "hand_mass": 0.1995532545656047,
+    "damping": 0.8743967431305038
+   },
+   "fit_abs_log_err_median": 0.0003792714236952044,
+   "crlb_std_log_theta": {
+    "arm_mass": 0.0411607064306736,
+    "hand_mass": 0.012246557511389256,
+    "damping": 0.0021656020544469357
+   },
+   "action_rms": 0.6084009408950806,
+   "task_success": 0.94
+  },
+  "zero": {
+   "probe_r2": {
+    "arm_mass": -0.41544820244460956,
+    "hand_mass": -1.2552098374536511,
+    "damping": -1.0719370881305776
+   },
+   "probe_abs_log_err_median": 0.33784225639778387,
+   "fit_r2": {
+    "arm_mass": NaN,
+    "hand_mass": NaN,
+    "damping": NaN
+   },
+   "fit_abs_log_err_median": NaN,
+   "crlb_std_log_theta": {
+    "arm_mass": 1000.0,
+    "hand_mass": 1000.0,
+    "damping": 1000.0
+   },
+   "action_rms": 0.0,
+   "task_success": 0.69
+  },
+  "designed": {
+   "probe_r2": {
+    "arm_mass": -0.7867766530217266,
+    "hand_mass": -1.2732647894007894,
+    "damping": 0.5209808088103665
+   },
+   "probe_abs_log_err_median": 0.28959896146629727,
+   "fit_r2": {
+    "arm_mass": 0.7069681372429399,
+    "hand_mass": 0.9775182575048835,
+    "damping": 0.9824039218203123
+   },
+   "fit_abs_log_err_median": 7.286875658152336e-07,
+   "crlb_std_log_theta": {
+    "arm_mass": 0.017729945480823517,
+    "hand_mass": 0.004486015532165766,
+    "damping": 0.0014515519142150879
+   },
+   "action_rms": 0.9633346796035767,
+   "task_success": 0.75
+  },
+  "designed_minus_random_success": {
+   "mean": -0.19,
+   "lo": -0.28,
+   "hi": -0.1,
+   "sig": true
+  },
+  "designed_minus_zero_success": {
+   "mean": 0.06,
+   "lo": -0.06,
+   "hi": 0.18,
+   "sig": false
+  },
+  "random_minus_zero_success": {
+   "mean": 0.25,
+   "lo": 0.16,
+   "hi": 0.35,
+   "sig": true
+  }
+ },
+ "seconds": 2776.7
+}

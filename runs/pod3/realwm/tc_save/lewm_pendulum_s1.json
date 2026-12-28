@@ -1,0 +1,78 @@
+{
+ "task": "pendulum",
+ "wm": "ckpt/realwm/lewm_pendulum",
+ "seed": 1,
+ "theta_names": [
+  "pole_mass",
+  "damping"
+ ],
+ "steps": 6000,
+ "horizon": 5,
+ "probe_r2_log_theta_val": {
+  "pole_mass": 0.6001870632171631,
+  "damping": 0.49862146377563477
+ },
+ "original": {
+  "err_1step": 0.05351758003234863,
+  "err_k": 0.201898455619812
+ },
+ "control": {
+  "err_1step": 0.051205653697252274,
+  "err_k": 0.23173582553863525,
+  "rel_1step_vs_original": 0.956800639629364,
+  "rel_k_vs_original": 1.1477839946746826
+ },
+ "probe": {
+  "err_1step": 0.039580006152391434,
+  "err_k": 0.12343266606330872,
+  "rel_1step_vs_original": 0.7395702004432678,
+  "rel_k_vs_original": 0.6113601326942444,
+  "err_1step_theta_from_other_episode": 0.17830762267112732,
+  "err_k_theta_from_other_episode": 0.37670281529426575,
+  "control_minus_this_1step": {
+   "mean": 0.011625645554158837,
+   "lo": 0.0037772029595216747,
+   "hi": 0.01902203090366675,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.10830315103754401,
+   "lo": 0.0886407071305439,
+   "hi": 0.1276155531005934,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.25327017340809105,
+   "lo": 0.21508238221541978,
+   "hi": 0.2899303119014949,
+   "sig": true
+  }
+ },
+ "oracle": {
+  "err_1step": 0.005050135310739279,
+  "err_k": 0.03452075645327568,
+  "rel_1step_vs_original": 0.09436404705047607,
+  "rel_k_vs_original": 0.1709807813167572,
+  "err_1step_theta_from_other_episode": 0.22094707190990448,
+  "err_k_theta_from_other_episode": 0.40619930624961853,
+  "control_minus_this_1step": {
+   "mean": 0.04615551724680699,
+   "lo": 0.040681187070818844,
+   "hi": 0.051980565902864324,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.19721506569534542,
+   "lo": 0.17957767564384267,
+   "hi": 0.21548528627399355,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.37167855906765906,
+   "lo": 0.33338784967863466,
+   "hi": 0.4117905832680408,
+   "sig": true
+  }
+ },
+ "seconds": 1089.0231218338013
+}

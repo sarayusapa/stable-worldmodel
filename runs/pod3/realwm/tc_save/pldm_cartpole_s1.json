@@ -1,0 +1,78 @@
+{
+ "task": "cartpole",
+ "wm": "ckpt/realwm/pldm_cartpole",
+ "seed": 1,
+ "theta_names": [
+  "cart_mass",
+  "pole_mass"
+ ],
+ "steps": 6000,
+ "horizon": 5,
+ "probe_r2_log_theta_val": {
+  "cart_mass": 0.8810634613037109,
+  "pole_mass": -0.24648940563201904
+ },
+ "original": {
+  "err_1step": 0.03203253448009491,
+  "err_k": 0.2653745412826538
+ },
+ "control": {
+  "err_1step": 0.030555156990885735,
+  "err_k": 0.3020130395889282,
+  "rel_1step_vs_original": 0.9538788199424744,
+  "rel_k_vs_original": 1.1380633115768433
+ },
+ "probe": {
+  "err_1step": 0.02049504593014717,
+  "err_k": 0.15937618911266327,
+  "rel_1step_vs_original": 0.6398196816444397,
+  "rel_k_vs_original": 0.6005707383155823,
+  "err_1step_theta_from_other_episode": 0.04402845725417137,
+  "err_k_theta_from_other_episode": 0.39731085300445557,
+  "control_minus_this_1step": {
+   "mean": 0.010060111668426543,
+   "lo": 0.008153526125999634,
+   "hi": 0.012233200251183008,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.1426368715800345,
+   "lo": 0.12517246481822805,
+   "hi": 0.16089029311249034,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.23793468572199344,
+   "lo": 0.20127898373221978,
+   "hi": 0.276780824795831,
+   "sig": true
+  }
+ },
+ "oracle": {
+  "err_1step": 0.018592840060591698,
+  "err_k": 0.12699925899505615,
+  "rel_1step_vs_original": 0.580436110496521,
+  "rel_k_vs_original": 0.47856611013412476,
+  "err_1step_theta_from_other_episode": 0.04455375671386719,
+  "err_k_theta_from_other_episode": 0.4037388861179352,
+  "control_minus_this_1step": {
+   "mean": 0.011962315801065415,
+   "lo": 0.010042549987672829,
+   "hi": 0.014151809627539478,
+   "sig": true
+  },
+  "control_minus_this_k": {
+   "mean": 0.17501380763947963,
+   "lo": 0.1582615659143776,
+   "hi": 0.19310807514097542,
+   "sig": true
+  },
+  "uses_theta_k": {
+   "mean": 0.27673962868750096,
+   "lo": 0.24125173750007525,
+   "hi": 0.31366585816862064,
+   "sig": true
+  }
+ },
+ "seconds": 1817.5772700309753
+}

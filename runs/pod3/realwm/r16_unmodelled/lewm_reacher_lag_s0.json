@@ -1,0 +1,19 @@
+{
+ "task": "reacher",
+ "kind": "lewm",
+ "seed": 0,
+ "n_windows": {
+  "in": 600,
+  "out": 600
+ },
+ "auroc_window": {
+  "probe_range": 0.2898472222222222,
+  "probe_resid": 0.9506722222222223,
+  "wm_surprise": 0.7935777777777778
+ },
+ "auroc_episode": {
+  "probe_range": 0.50075,
+  "probe_resid": 0.9888,
+  "wm_surprise": 0.8169
+ }
+}

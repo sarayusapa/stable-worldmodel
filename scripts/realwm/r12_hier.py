@@ -94,11 +94,14 @@ def main():
     ap.add_argument('--ood', action='store_true')
     ap.add_argument('--unmodelled', default=None, choices=['friction'],
                     help='per-episode dry joint friction in MuJoCo that the solver does not model')
+    ap.add_argument('--exec-every', type=int, default=1, help='low level re-plans every R steps (R = seg-len: open loop per segment)')
+    ap.add_argument('--tol-scale', type=float, default=1.0, help='multiply the success tolerances')
     ap.add_argument('--no-shadow', action='store_true', help='skip the feasibility shadow runs')
     ap.add_argument('--seed', type=int, default=0)
     a = ap.parse_args()
     t0 = time.time()
     task, M, K = a.task, a.segments, a.seg_len
+    TOLS = (TOL[task][0] * a.tol_scale, TOL[task][1] * a.tol_scale)
     Ttot = M * K
     wm_path = a.wm or f'ckpt/realwm/lewm_{task}'
     feats = a.feats or f'feats/lewm_{task}.npz'
@@ -239,18 +242,22 @@ def main():
         Th = Th or K
         prev = None
         frames = [[] for _ in range(N)]
+        j = 0
         for k in range(K):
-            U = low_plan(s_cur, th, wp, Th - k, final, a.iters if k == 0 else a.iters // 3, init=prev)
-            Un = U.detach().cpu().numpy()
+            if k % a.exec_every == 0:  # re-plan from the measured state (every step by default)
+                U = low_plan(s_cur, th, wp, Th - k, final, a.iters if k == 0 else a.iters // 3, init=prev)
+                Un = U.detach().cpu().numpy()
+                j = 0
             nxt = []
             for e in range(N):
-                st_e, snaps_cur[e], fr = exec_steps(e, snaps_cur[e], Un[e, :1], render=render)
+                st_e, snaps_cur[e], fr = exec_steps(e, snaps_cur[e], Un[e, j:j + 1], render=render)
                 nxt.append(st_e)
                 if render:
                     frames[e] = (frames[e] + fr)[-H:]
-                    hist_a[e] = (hist_a[e] + [Un[e, 0]])[-(H - 1):]
+                    hist_a[e] = (hist_a[e] + [Un[e, j]])[-(H - 1):]
             s_cur = torch.tensor(np.stack(nxt), dtype=torch.float32, device=dev)
-            prev = U[:, 1:] if Th - k > 1 else None
+            j += 1
+            prev = U[:, j:] if U.shape[1] > j else None
         return s_cur, snaps_cur, frames
 
     def seg_err(s, wp, final):
@@ -306,7 +313,7 @@ def main():
 
     # ---- run every (high, low) pair on the same episodes
     out = {'task': task, 'wm': wm_path, 'seed': a.seed, 'episodes': N, 'segments': M, 'seg_len': K,
-           'tolerance': TOL[task], 'theta_names': names, 'ood': a.ood, 'unmodelled': a.unmodelled,
+           'tolerance': TOLS, 'theta_names': names, 'ood': a.ood, 'unmodelled': a.unmodelled,
            'probe_theta_r2': dict(zip(names, r2(np.log(th_probe.cpu().numpy()), np.log(thetas)))),
            'probe_theta_rel_err': (th_probe.cpu().numpy() / thetas - 1).tolist(),
            'results': {}, 'per_episode': {}}
@@ -341,7 +348,7 @@ def main():
                 seg_final = final or hl == 'none'
                 if not a.no_shadow and not seg_final and ll != 'true':  # can the true-θ executor reach wp?
                     sh_s, _, _ = run_segment(s_cur, list(snaps_cur), TH['true'], wp, False, render=False)
-                    log['feasible'].append((seg_err(sh_s, wp, False) < TOL[task][0]).tolist())
+                    log['feasible'].append((seg_err(sh_s, wp, False) < TOLS[0]).tolist())
                 s_new, snaps_cur, frames = run_segment(s_cur, snaps_cur, TH[ll], wp, seg_final, render=(hl == 'wm'),
                                                        Th=Trem if hl == 'none' else K)
                 if not seg_final:
@@ -351,10 +358,10 @@ def main():
                     zhist = enc(np.stack([np.stack(fr) for fr in frames]))
                     ahist = torch.tensor(np.stack([np.stack(h) for h in hist_a]), dtype=torch.float32, device=dev)
             pe, ve = final_errors(task, s_cur.cpu().numpy(), goal.cpu().numpy())
-            ok = (pe < TOL[task][0]) & (ve < TOL[task][1])
+            ok = (pe < TOLS[0]) & (ve < TOLS[1])
             name = f'{hl}+{ll}'
             okmap[name] = ok.astype(float)
-            seg_ok = np.asarray(log['seg_err']) < TOL[task][0] if log['seg_err'] else np.zeros((0, N))
+            seg_ok = np.asarray(log['seg_err']) < TOLS[0] if log['seg_err'] else np.zeros((0, N))
             out['results'][name] = {
                 'success': float(ok.mean()), 'pos_err_median': float(np.median(pe)),
                 'seg_reached': float(seg_ok.mean()) if seg_ok.size else None,

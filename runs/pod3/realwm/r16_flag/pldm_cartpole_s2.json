@@ -1,0 +1,19 @@
+{
+ "task": "cartpole",
+ "kind": "pldm",
+ "seed": 2,
+ "n_windows": {
+  "in": 600,
+  "out": 600
+ },
+ "auroc_window": {
+  "probe_range": 0.5374833333333333,
+  "probe_resid": 0.8463472222222223,
+  "wm_surprise": 0.9005611111111111
+ },
+ "auroc_episode": {
+  "probe_range": 0.81575,
+  "probe_resid": 0.91895,
+  "wm_surprise": 0.958025
+ }
+}

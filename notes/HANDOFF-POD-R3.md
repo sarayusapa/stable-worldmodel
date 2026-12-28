@@ -1,5 +1,8 @@
 # Handoff: finish Round 3 on a rented pod (written 2026-12-28 on the Mac)
 
+> **Superseded (Dec 28 09:45 IST): use `notes/HANDOFF-POD4.md`.** omen is no longer needed; the
+> Round 3 runs moved to pods without it.
+
 For a Claude Code session running **on omen** (`~/sarayu/stable-worldmodel`). The user (Sarayu) will
 give you the SSH details of a rented GPU pod. Your job: get everything Round 3 needs from omen onto
 the pod, run every remaining Round 3 job there as fast as possible, and bring all results back to

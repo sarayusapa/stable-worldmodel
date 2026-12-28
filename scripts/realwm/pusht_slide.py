@@ -45,8 +45,9 @@ def set_drag(env, theta):
 
 
 def block_state(env):
-    b = env.block
-    return np.array([b.position[0], b.position[1], math.cos(b.angle), math.sin(b.angle),
+    b = env.block  # centre of gravity (pymunk integrates it; b.position is the shape origin, offset for the T)
+    p = b.local_to_world(b.center_of_gravity)
+    return np.array([p[0], p[1], math.cos(b.angle), math.sin(b.angle),
                      b.velocity[0], b.velocity[1], b.angular_velocity], np.float32)
 
 

@@ -1,0 +1,70 @@
+{
+ "task": "cartpole",
+ "wm": "ckpt/realwm/pldm_cartpole",
+ "tc_dir": "ckpt/realwm/aux_pldm_cartpole_none_s0",
+ "seed": 0,
+ "episodes": 100,
+ "horizon": 10,
+ "tolerance": [
+  0.1,
+  0.3
+ ],
+ "theta_names": [
+  "cart_mass",
+  "pole_mass"
+ ],
+ "ctx": 8,
+ "theta_range": [
+  0.5,
+  2.0
+ ],
+ "ood": false,
+ "replan_every": 1,
+ "switch": false,
+ "cem": {
+  "samples": 256,
+  "elites": 25,
+  "iters": 6
+ },
+ "probe_theta_r2": {
+  "cart_mass": 0.9024629244837132,
+  "pole_mass": -0.3585582925808486
+ },
+ "results": {
+  "frozen": {
+   "open": {
+    "success": 0.24,
+    "pos_err_median": 0.17522473172611663
+   },
+   "closed": {
+    "success": 0.75,
+    "pos_err_median": 0.011406838162910604
+   }
+  },
+  "control": {
+   "open": {
+    "success": 0.16,
+    "pos_err_median": 0.20619568722823609
+   },
+   "closed": {
+    "success": 0.79,
+    "pos_err_median": 0.018015126688572358
+   }
+  },
+  "control_minus_frozen": {
+   "open": {
+    "mean": -0.08,
+    "lo": -0.18,
+    "hi": 0.02,
+    "sig": false
+   },
+   "closed": {
+    "mean": 0.04,
+    "lo": -0.05,
+    "hi": 0.13,
+    "sig": false
+   }
+  }
+ },
+ "seconds": 627.4
+}

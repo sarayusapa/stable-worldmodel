@@ -1,0 +1,134 @@
+{
+ "task": "reacher",
+ "wm": "ckpt/realwm/lewm_reacher",
+ "tc_dir": "ckpt/realwm/tc_lewm_reacher",
+ "seed": 0,
+ "episodes": 100,
+ "horizon": 10,
+ "tolerance": [
+  0.2,
+  1.0
+ ],
+ "theta_names": [
+  "arm_mass",
+  "hand_mass",
+  "damping"
+ ],
+ "ctx": 8,
+ "theta_range": [
+  0.25,
+  4.0
+ ],
+ "ood": true,
+ "replan_every": 1,
+ "switch": false,
+ "cem": {
+  "samples": 256,
+  "elites": 25,
+  "iters": 6
+ },
+ "probe_theta_r2": {
+  "arm_mass": -0.12219046236486997,
+  "hand_mass": 0.1418052911326252,
+  "damping": 0.8388489469022566
+ },
+ "results": {
+  "frozen": {
+   "open": {
+    "success": 0.06,
+    "pos_err_median": 1.1133410158195294
+   },
+   "closed": {
+    "success": 0.21,
+    "pos_err_median": 0.30585927725290585
+   }
+  },
+  "control": {
+   "open": {
+    "success": 0.07,
+    "pos_err_median": 1.1323250641359244
+   },
+   "closed": {
+    "success": 0.28,
+    "pos_err_median": 0.2978742230765785
+   }
+  },
+  "probe": {
+   "open": {
+    "success": 0.12,
+    "pos_err_median": 0.5448802173803862
+   },
+   "closed": {
+    "success": 0.43,
+    "pos_err_median": 0.13166413311331104
+   }
+  },
+  "oracle": {
+   "open": {
+    "success": 0.38,
+    "pos_err_median": 0.268742678494458
+   },
+   "closed": {
+    "success": 0.58,
+    "pos_err_median": 0.08279148871259112
+   }
+  },
+  "probe_minus_frozen": {
+   "open": {
+    "mean": 0.06,
+    "lo": -0.01,
+    "hi": 0.13,
+    "sig": false
+   },
+   "closed": {
+    "mean": 0.22,
+    "lo": 0.12,
+    "hi": 0.32,
+    "sig": true
+   }
+  },
+  "probe_minus_control": {
+   "open": {
+    "mean": 0.05,
+    "lo": -0.01,
+    "hi": 0.12,
+    "sig": false
+   },
+   "closed": {
+    "mean": 0.15,
+    "lo": 0.04,
+    "hi": 0.26,
+    "sig": true
+   }
+  },
+  "oracle_minus_probe": {
+   "open": {
+    "mean": 0.26,
+    "lo": 0.17,
+    "hi": 0.35,
+    "sig": true
+   },
+   "closed": {
+    "mean": 0.15,
+    "lo": 0.05,
+    "hi": 0.25,
+    "sig": true
+   }
+  },
+  "control_minus_frozen": {
+   "open": {
+    "mean": 0.01,
+    "lo": -0.04,
+    "hi": 0.06,
+    "sig": false
+   },
+   "closed": {
+    "mean": 0.07,
+    "lo": -0.01,
+    "hi": 0.15,
+    "sig": false
+   }
+  }
+ },
+ "seconds": 1497.0
+}

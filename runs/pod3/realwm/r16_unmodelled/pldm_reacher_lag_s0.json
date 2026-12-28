@@ -1,0 +1,19 @@
+{
+ "task": "reacher",
+ "kind": "pldm",
+ "seed": 0,
+ "n_windows": {
+  "in": 600,
+  "out": 600
+ },
+ "auroc_window": {
+  "probe_range": 0.23978888888888888,
+  "probe_resid": 0.9104916666666667,
+  "wm_surprise": 0.7290944444444445
+ },
+ "auroc_episode": {
+  "probe_range": 0.419525,
+  "probe_resid": 0.957675,
+  "wm_surprise": 0.756975
+ }
+}

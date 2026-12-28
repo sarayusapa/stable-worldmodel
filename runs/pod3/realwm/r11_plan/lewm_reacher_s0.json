@@ -1,0 +1,141 @@
+{
+ "task": "reacher",
+ "wm": "ckpt/realwm/lewm_reacher",
+ "tc_dir": "ckpt/realwm/tc_lewm_reacher",
+ "seed": 0,
+ "episodes": 100,
+ "horizon": 10,
+ "tolerance": [
+  0.2,
+  1.0
+ ],
+ "theta_names": [
+  "arm_mass",
+  "hand_mass",
+  "damping"
+ ],
+ "ctx": 8,
+ "theta_range": [
+  0.5,
+  2.0
+ ],
+ "ood": false,
+ "replan_every": 1,
+ "switch": true,
+ "cem": {
+  "samples": 256,
+  "elites": 25,
+  "iters": 6
+ },
+ "probe_theta_r2": {
+  "arm_mass": -0.09012139432938615,
+  "hand_mass": 0.22599013492937714,
+  "damping": 0.9155049315090402
+ },
+ "probe_stale_theta_r2": {
+  "arm_mass": -0.04508167580064204,
+  "hand_mass": 0.2189538234840327,
+  "damping": 0.3926927568802966
+ },
+ "probe_rel_err_after_switch": 0.19339492671525244,
+ "stale_rel_err_after_switch": 0.3057936968182596,
+ "results": {
+  "frozen": {
+   "open": {
+    "success": 0.19,
+    "pos_err_median": 0.5652337537688297
+   },
+   "closed": {
+    "success": 0.64,
+    "pos_err_median": 0.12372963944995896
+   }
+  },
+  "probe_stale": {
+   "open": {
+    "success": 0.27,
+    "pos_err_median": 0.3860436975754189
+   },
+   "closed": {
+    "success": 0.63,
+    "pos_err_median": 0.09583023322772255
+   }
+  },
+  "probe": {
+   "open": {
+    "success": 0.43,
+    "pos_err_median": 0.2413369315583327
+   },
+   "closed": {
+    "success": 0.84,
+    "pos_err_median": 0.07880913213417062
+   }
+  },
+  "oracle": {
+   "open": {
+    "success": 0.67,
+    "pos_err_median": 0.13659647536994157
+   },
+   "closed": {
+    "success": 0.92,
+    "pos_err_median": 0.06057749345103791
+   }
+  },
+  "probe_minus_frozen": {
+   "open": {
+    "mean": 0.24,
+    "lo": 0.13,
+    "hi": 0.36,
+    "sig": true
+   },
+   "closed": {
+    "mean": 0.2,
+    "lo": 0.09,
+    "hi": 0.31,
+    "sig": true
+   }
+  },
+  "oracle_minus_probe": {
+   "open": {
+    "mean": 0.24,
+    "lo": 0.13,
+    "hi": 0.35,
+    "sig": true
+   },
+   "closed": {
+    "mean": 0.08,
+    "lo": 0.02,
+    "hi": 0.14,
+    "sig": true
+   }
+  },
+  "probe_minus_probe_stale": {
+   "open": {
+    "mean": 0.16,
+    "lo": 0.06,
+    "hi": 0.26,
+    "sig": true
+   },
+   "closed": {
+    "mean": 0.21,
+    "lo": 0.11,
+    "hi": 0.31,
+    "sig": true
+   }
+  },
+  "probe_stale_minus_frozen": {
+   "open": {
+    "mean": 0.08,
+    "lo": -0.02,
+    "hi": 0.18,
+    "sig": false
+   },
+   "closed": {
+    "mean": -0.01,
+    "lo": -0.11,
+    "hi": 0.09,
+    "sig": false
+   }
+  }
+ },
+ "seconds": 668.1
+}

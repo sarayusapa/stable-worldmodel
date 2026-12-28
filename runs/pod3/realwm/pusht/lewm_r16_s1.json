@@ -1,0 +1,19 @@
+{
+ "task": "pusht_slide",
+ "kind": "lewm",
+ "seed": 1,
+ "n_windows": {
+  "in": 600,
+  "out": 600
+ },
+ "auroc_window": {
+  "probe_range": 0.03573333333333333,
+  "probe_resid": 0.6176722222222222,
+  "wm_surprise": 0.4941305555555556
+ },
+ "auroc_episode": {
+  "probe_range": 0.1332,
+  "probe_resid": 0.7199,
+  "wm_surprise": 0.49035
+ }
+}

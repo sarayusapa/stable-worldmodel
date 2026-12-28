@@ -1,0 +1,19 @@
+{
+ "task": "pendulum",
+ "kind": "vjepa2_l",
+ "seed": 1,
+ "n_windows": {
+  "in": 600,
+  "out": 600
+ },
+ "auroc_window": {
+  "probe_range": 0.4138472222222222,
+  "probe_resid": 0.9193861111111111,
+  "wm_surprise": 0.8388805555555555
+ },
+ "auroc_episode": {
+  "probe_range": 0.596975,
+  "probe_resid": 0.971725,
+  "wm_surprise": 0.9033
+ }
+}
